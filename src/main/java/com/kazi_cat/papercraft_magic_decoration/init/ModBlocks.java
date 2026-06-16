@@ -638,7 +638,10 @@ public interface ModBlocks {
                             .sound(SoundType.WOOD)
                             .mapColor(MapColor.COLOR_BROWN)
                             .strength(2f, 10f),
-                    Block.box(0, 0, 0, 14, 16, 16)));
+                    Block.box(0, 0, 0, 14, 16, 16)) {
+        @Override
+        public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) { return 2.0F; }
+    });
 
     RegistryObject<Block> WOODWORKING_TABLE = BLOCKS.register("woodworking_table", () -> new AnimatedOneByTwoBlock(
                     BlockBehaviour.Properties.of()

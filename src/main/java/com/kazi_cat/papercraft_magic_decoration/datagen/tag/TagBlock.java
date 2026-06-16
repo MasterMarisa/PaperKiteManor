@@ -23,6 +23,9 @@ public class TagBlock extends BlockTagsProvider {
         tag(TagMod.HEAT_SOURCE_WITHOUT_LIT)
                 .add(Blocks.MAGMA_BLOCK);
 
+        tag(BlockTags.ENCHANTMENT_POWER_PROVIDER)
+                .add(ModBlocks.WOODEN_BARREL_BOOKSHELF.get());
+
         tag(BlockTags.CROPS)
                 .add(ModBlocks.COFFEE_PASTINACA_SATIVA.get());
 
