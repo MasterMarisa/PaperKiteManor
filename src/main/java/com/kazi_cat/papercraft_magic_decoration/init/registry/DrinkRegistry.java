@@ -1,5 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.init.registry;
 
+import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
 import com.kazi_cat.papercraft_magic_decoration.init.ModFoods;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.registries.ForgeRegistries;
-import org.apache.commons.compress.utils.Lists;
 
 import java.util.Arrays;
 import java.util.List;
