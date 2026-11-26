@@ -53,7 +53,6 @@ public class PaperCuttingTableBlock extends HorizontalDirectionalBlock implement
         }
 
         ItemStack itemInHand = player.getItemInHand(hand);
-        // 如果不是空手，尝试裁剪或放入材料
         if (!itemInHand.isEmpty()) {
             if (table.cut(player, itemInHand, hand)) {
                 return InteractionResult.SUCCESS;

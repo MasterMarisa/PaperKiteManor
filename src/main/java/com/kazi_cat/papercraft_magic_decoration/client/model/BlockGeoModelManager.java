@@ -45,9 +45,6 @@ public class BlockGeoModelManager {
         return transformations.getOrDefault(BlockModelShaper.stateToModelLocation(blockState), null);
     }
 
-    /**
-     * 加载BlockState -> GeoModel映射
-     */
     public static void loadModelMappings() {
         models.clear();
         ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();
@@ -84,15 +81,13 @@ public class BlockGeoModelManager {
                 if (root.has("models") && root.get("models").isJsonObject()) {
                     JsonObject modelsObj = root.getAsJsonObject("models");
                     for (Map.Entry<String, JsonElement> entry : modelsObj.entrySet()) {
-                        String id = entry.getKey(); // 如 "0"
+                        String id = entry.getKey();
                         JsonObject modelObj = entry.getValue().getAsJsonObject();
 
-                        // 解析 model 字段
                         String modelPath = getStringOrEmpty(modelObj, "model");
                         String texturePath = getStringOrEmpty(modelObj, "texture");
                         String animationPath = getStringOrEmpty(modelObj, "animation");
 
-                        // 创建 ResourceLocation
                         ResourceLocation modelLoc = ResourceLocation.tryParse(modelPath);
                         ResourceLocation textureLoc = ResourceLocation.tryParse(texturePath);
                         ResourceLocation animationLoc = ResourceLocation.tryParse(animationPath);
@@ -131,9 +126,6 @@ public class BlockGeoModelManager {
         PaperKiteManor.LOGGER.info("已加载完成BlockState -> GeoModel映射, 共成功加载 {} / {} 个 JSON 文件, {} 条映射", jsonLoaded, resources.size(), models.size());
     }
 
-    /**
-     * 将无序的BlockState变种字符串转换为ModelResourceLocation
-     */
     public static @Nullable ModelResourceLocation convertToModelLocation(ResourceLocation blockLocation, String stateString) {
         Map<String, String> propertyMap = parseStateString(stateString);
         if (propertyMap.isEmpty()) {
@@ -148,9 +140,6 @@ public class BlockGeoModelManager {
         return new ModelResourceLocation(blockLocation, sortedVariant);
     }
 
-    /**
-     * 将无序的状态字符串解析为 Map
-     */
     private static Map<String, String> parseStateString(String stateString) {
         Map<String, String> map = new HashMap<>();
         if (stateString.isEmpty()) {

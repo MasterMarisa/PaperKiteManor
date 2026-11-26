@@ -47,7 +47,6 @@ public class TemplateSaplingBlock extends SaplingBlock {
             }
             StructureTemplate template = templateOptional.get();
 
-            // 检查空间是否足够
             for (int y = 0; y < Math.min(data.crownHeight, template.getSize().getY()); y++) {
                 for (int x = -data.trunkRadius; x <= data.trunkRadius; x++) {
                     for (int z = -data.trunkRadius; z <= data.trunkRadius; z++) {

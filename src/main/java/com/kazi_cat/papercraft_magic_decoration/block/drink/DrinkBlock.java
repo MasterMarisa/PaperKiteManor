@@ -109,10 +109,8 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
 
             int count = state.getValue(this.countProperty);
             if (count > 1) {
-                // 如果数量大于 1，那么就减少数量
                 level.setBlockAndUpdate(pos, state.setValue(this.countProperty, count - 1));
             } else {
-                // 否则就直接破坏
                 level.removeBlock(pos, false);
             }
             ItemHandlerHelper.giveItemToPlayer(player, this.asItem().getDefaultInstance());

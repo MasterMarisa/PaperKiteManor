@@ -3,9 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.block.decoration;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.OldOrganBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModSounds;
-import com.kazi_cat.papercraft_magic_decoration.utils.AABBUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,7 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
@@ -36,16 +33,8 @@ public class OldOrganBlock extends AnimatedTwoByThreeVerticalBlock {
     }
 
     @Override
-    public AABB getRenderBoundingBox(BlockState state, BlockPos pos) {
-        Direction facing = state.getValue(FACING);
-        Direction left = facing.getClockWise();
-        Direction right = facing.getCounterClockWise();
-        return AABBUtils.fromTo(pos.relative(left), pos.relative(right).above(3));
-    }
-
-    @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return state.getValue(partProperty) == 1 ? new OldOrganBlockEntity(pos, state) : null;
+        return isAnchor(state) ? new OldOrganBlockEntity(pos, state) : null;
     }
 
     @Nullable
@@ -56,8 +45,7 @@ public class OldOrganBlock extends AnimatedTwoByThreeVerticalBlock {
     }
 
     @Override
-    @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
         return createTickerHelper(blockEntityType, ModBlocks.OLD_ORGAN_BE.get(),
                 (levelIn, blockPos, blockState, organ) -> organ.tick(levelIn));
     }

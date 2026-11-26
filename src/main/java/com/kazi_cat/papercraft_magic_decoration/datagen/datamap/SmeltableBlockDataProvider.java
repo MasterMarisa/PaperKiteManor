@@ -86,9 +86,6 @@ public class SmeltableBlockDataProvider implements DataProvider {
         ));
     }
 
-    /**
-     * 使用物品注册名的 path 部分作为文件名
-     */
     public void add(Block key, SmeltableBlockData data) {
         var blockKey = ForgeRegistries.BLOCKS.getKey(key);
         if (blockKey == null) {
@@ -97,9 +94,6 @@ public class SmeltableBlockDataProvider implements DataProvider {
         this.add(blockKey.getPath(), data);
     }
 
-    /**
-     * 使用自定义文件名
-     */
     public final void add(String fileName, SmeltableBlockData data) {
         this.data.put(fileName, data);
     }

@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.common.IPlantable;
 
-// TODO 泡沫种植箱的连接材质
 @SuppressWarnings("deprecation")
 public class FoamBoxWithDirtBlock extends FarmBlock {
     public FoamBoxWithDirtBlock(Properties properties) {

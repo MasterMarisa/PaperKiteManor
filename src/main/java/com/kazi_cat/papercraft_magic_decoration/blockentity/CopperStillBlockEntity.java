@@ -60,7 +60,6 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
                         2, 0.1, 0.08, 0.1, 0.02);
             }
 
-            // 播放炼药台音效
             if (this.currentTick % 20 == 0) {
                 level.playSound(null, this.worldPosition,
                         SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS,
@@ -152,7 +151,6 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
             return false;
         }
 
-        // TODO 使用tag来匹配燃料
         if (itemStack.is(Items.COAL) || itemStack.is(Items.CHARCOAL)) {
             itemStack.shrink(1);
             quickCheck.getRecipeFor(getContainer(), level).ifPresentOrElse(recipe -> {

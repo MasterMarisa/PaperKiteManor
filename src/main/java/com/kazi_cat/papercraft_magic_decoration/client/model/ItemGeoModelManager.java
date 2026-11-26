@@ -50,12 +50,10 @@ public class ItemGeoModelManager {
             try (InputStream is = resource.open(); InputStreamReader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
                 JsonObject root = GsonHelper.parse(reader);
 
-                // 解析 model 字段
                 String modelPath = getStringOrEmpty(root, "model");
                 String texturePath = getStringOrEmpty(root, "texture");
                 String animationPath = getStringOrEmpty(root, "animation");
 
-                // 创建 ResourceLocation
                 ResourceLocation modelLoc = ResourceLocation.tryParse(modelPath);
                 ResourceLocation textureLoc = ResourceLocation.tryParse(texturePath);
                 ResourceLocation animationLoc = ResourceLocation.tryParse(animationPath);

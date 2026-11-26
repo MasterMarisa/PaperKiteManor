@@ -30,7 +30,6 @@ public class AmethystScissorsItem extends ShearsItem {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         BlockState state = level.getBlockState(pos);
-        // 如果为紫水晶母岩，破坏并掉落
         if (state.is(Blocks.BUDDING_AMETHYST)) {
             Player player = context.getPlayer();
             if (player != null && !player.isCreative()) {

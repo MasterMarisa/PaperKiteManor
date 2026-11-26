@@ -14,7 +14,6 @@ public class CatEyeEffect extends BaseEffect {
 
     @Override
     public boolean isDurationEffectTick(int duration, int amplifier) {
-        // 为了避免卡顿，每秒检查一次
         return duration % 20 == 0;
     }
 

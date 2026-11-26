@@ -66,7 +66,6 @@ public class BlockGeoModelGenerator implements DataProvider {
         simple(ModBlocks.EDGED_CHALKBOARD);
         simple(ModBlocks.OLD_ORGAN);
 
-        // 狼牙棒火腿肠
         ModelData sausage = ModelData.simple("0", "sausage_mace_weapon");
         ModelData rawSausage = ModelData.simple("1", "sausage_mace_weapon", "raw_sausage_mace_weapon", "sausage_mace_weapon");
         ModelData sausageFloor = ModelData.simple("2", "sausage_mace_weapon_floor", "sausage_mace_weapon", "sausage_mace_weapon");
@@ -83,7 +82,6 @@ public class BlockGeoModelGenerator implements DataProvider {
             };
         }));
 
-        // 漫画肉
         ModelData rawMangaMeat = ModelData.simple("0", "manga_meat", "raw_manga_meat_grill", "manga_meat_grill");
         ModelData mangaMeat = ModelData.simple("1", "manga_meat", "manga_meat_grill", "manga_meat_grill");
         ModelData rawMangaMeatGrill = ModelData.simple("2", "manga_meat_grill", "raw_manga_meat_grill", "manga_meat_grill");
@@ -113,9 +111,6 @@ public class BlockGeoModelGenerator implements DataProvider {
         this.add(blockKey.getPath(), builder);
     }
 
-    /**
-     * 使用方块注册名的 path 部分作为文件名
-     */
     public final void add(RegistryObject<Block> key, MappingBuilder value) {
         var blockKey = ForgeRegistries.BLOCKS.getKey(key.get());
         if (blockKey == null) {

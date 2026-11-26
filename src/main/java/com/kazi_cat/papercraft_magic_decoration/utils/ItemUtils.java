@@ -27,7 +27,6 @@ public class ItemUtils {
         } else if (entity instanceof Player player) {
             ItemHandlerHelper.giveItemToPlayer(player, stack, preferredSlot);
         } else {
-            // 否则直接在实体所处位置生成物品
             ItemEntity dropItem = entity.spawnAtLocation(stack);
             if (dropItem != null) {
                 dropItem.setPickUpDelay(0);

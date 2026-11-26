@@ -14,7 +14,6 @@ public class BloodThirstyDevilEffect extends BaseEffect {
 
     @Override
     public boolean isDurationEffectTick(int duration, int amplifier) {
-        // 为了避免卡顿，每半秒检查一次
         return duration % 10 == 0;
     }
 

@@ -45,7 +45,6 @@ public interface ModBlocks {
     DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, PaperKiteManor.MOD_ID);
     DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, PaperKiteManor.MOD_ID);
 
-    // 可烤制食物
     RegistryObject<Block> SAUSAGE_MACE_WEAPON_BLOCK = BLOCKS.register("sausage_mace_weapon", () -> new SausageMaceWeaponBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SHROOMLIGHT)
@@ -93,7 +92,6 @@ public interface ModBlocks {
                             MANGA_MEAT.get()
                     ).build(null));
 
-    // 炸鸡桶
     RegistryObject<Block> BUCKET_OF_FRIED_CHICKEN = BLOCKS.register("bucket_of_fried_chicken", () -> new PickableDecorationBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SNOW)
@@ -102,7 +100,6 @@ public interface ModBlocks {
             () -> List.of(new ItemStack(ModItems.FRIED_CHICKEN_LEG.get(), 4)),
             Block.box(2, 0, 2, 14, 14, 14)));
 
-    // 大瓶酒方块
     RegistryObject<Block> BOTTLE_OF_BLAZE_WHISKEY = BLOCKS.register("bottle_of_blaze_whiskey", () -> new BottleDrinkBlock(
             () -> Collections.singletonList(new ItemStack(DrinkRegistry.getItem(DrinkRegistry.BLAZE_WHISKEY), 4)),
             Block.box(2, 0, 2, 14, 22, 14)));
@@ -127,7 +124,6 @@ public interface ModBlocks {
             () -> Collections.singletonList(new ItemStack(DrinkRegistry.getItem(DrinkRegistry.POISON_RUM), 4)),
             Block.box(2, 0, 2, 14, 20, 14)));
 
-    // 功能方块
     RegistryObject<Block> COPPER_BARTENDER = BLOCKS.register("copper_bartender", CopperBartenderBlock::new);
 
     RegistryObject<BlockEntityType<CopperBartenderBlockEntity>> COPPER_BARTENDER_BE = BLOCK_ENTITIES.register("copper_bartender_block", () -> BlockEntityType.Builder.of(CopperBartenderBlockEntity::new, COPPER_BARTENDER.get()).build(null));
@@ -146,7 +142,6 @@ public interface ModBlocks {
 
     RegistryObject<BlockEntityType<MochaPotBlockEntity>> MOCHA_POT_BE = BLOCK_ENTITIES.register("mocha_pot", () -> BlockEntityType.Builder.of(MochaPotBlockEntity::new, MOCHA_POT.get()).build(null));
 
-    // 巧克力
     RegistryObject<Block> TRUFFLE_CHOCOLATE = BLOCKS.register("truffle_chocolate", () -> new PickableDecorationBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
@@ -206,7 +201,6 @@ public interface ModBlocks {
                             PRALINE_CHOCOLATE_IN_MOLD.get()
                     ).build(null));
 
-    // 纸块
     RegistryObject<Block> WHITE_PAPER_BLOCK = BLOCKS.register("white_paper_block", () -> new Block(
             BlockBehaviour.Properties.of()
                     .instabreak()
@@ -270,7 +264,6 @@ public interface ModBlocks {
                     .sound(SoundType.SNOW)
                     .instabreak()));
 
-    // 咖啡欧防风
     RegistryObject<Block> COFFEE_PASTINACA_SATIVA = BLOCKS.register("coffee_pastinaca_sativa", CoffeePastinacaSativaCropBlock::new);
 
     RegistryObject<Block> COFFEE_PASTINACA_SATIVA_FRUITING_STEM = BLOCKS.register("coffee_pastinaca_sativa_fruiting_stem", () -> new SimpleDecorationBlock(
@@ -321,7 +314,6 @@ public interface ModBlocks {
         }
     });
 
-    // 棕榈树
     RegistryObject<Block> MINI_PALM_TREE = BLOCKS.register("mini_palm_tree", () -> new TemplateSaplingBlock(
             BlockBehaviour.Properties.of()
                     .instabreak()
@@ -391,7 +383,6 @@ public interface ModBlocks {
                     .strength(2f, 10f),
             Block.box(2, 0, 2, 14, 16, 14)));
 
-    // 阴幕树
     RegistryObject<Block> UMBRELLA_CASHEW = BLOCKS.register("umbrella_cashew", UmbrellaCashewBlock::new);
 
     RegistryObject<Block> MINI_CANOPY_TREE = BLOCKS.register("mini_canopy_tree", () -> new TemplateSaplingBlock(
@@ -469,7 +460,6 @@ public interface ModBlocks {
                     .strength(0.5f, 10f)));
 
 
-    // 装饰方块
     RegistryObject<Block> DIRT_HOLE = BLOCKS.register("dirt_hole", DirtHoleBlock::new);
 
     RegistryObject<BlockEntityType<DirtHoleBlockEntity>> DIRT_HOLE_BE = BLOCK_ENTITIES.register("dirt_hole", () -> BlockEntityType.Builder.of(DirtHoleBlockEntity::new, DIRT_HOLE.get()).build(null));
@@ -733,7 +723,6 @@ public interface ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(1f, 10f)));
 
-    // 仅用于投掷物
     RegistryObject<Block> VODKA = BLOCKS.register("vodka", () -> new Block(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GLASS).strength(1f, 10f).noOcclusion()));
     RegistryObject<Block> FIRE_WHISKEY = BLOCKS.register("fire_whiskey", () -> new Block(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GLASS).strength(1f, 10f).noOcclusion()));
 

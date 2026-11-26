@@ -1,6 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.block.utility;
 
-import com.kazi_cat.papercraft_magic_decoration.block.base.MultipartBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.base.MultipartLayouts;
+import com.kazi_cat.papercraft_magic_decoration.block.base.WaterloggedMultipartBlock;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.CopperStillBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
@@ -9,15 +10,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -25,30 +23,21 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
 
-@SuppressWarnings({"deprecation","unchecked"})
-public class CopperStillBlock extends MultipartBlock implements SimpleWaterloggedBlock, EntityBlock {
+@SuppressWarnings("unchecked")
+public class CopperStillBlock extends WaterloggedMultipartBlock implements EntityBlock {
     public static final IntegerProperty STATUS = IntegerProperty.create("status", 0, 3);
-    public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final EnumMap<Direction, VoxelShape>[] SHAPE_MAP = new EnumMap[] {
             VoxelShapeUtils.horizontalShapes(Shapes.or(
@@ -72,35 +61,28 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
                 .noOcclusion()
                 .sound(SoundType.LANTERN)
                 .requiresCorrectToolForDrops()
-                .strength(4f, 20f), 4);
-
-        StateDefinition.Builder<Block, BlockState> builder = new StateDefinition.Builder<>(this);
-        this.overrideBlockStateDefinition(builder);
-        this.stateDefinition = builder.create(Block::defaultBlockState, BlockState::new);
-
-        this.registerDefaultState(this.stateDefinition.any()
-                .setValue(partProperty, 0)
-                .setValue(STATUS, 0)
-                .setValue(FACING, Direction.NORTH)
-                .setValue(WATERLOGGED, false));
+                .strength(4f, 20f), MultipartLayouts.STILL_4);
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected void createMultipartStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, STATUS, WATERLOGGED, partProperty);
+    }
+
+    @Override
+    protected BlockState defaultState(BlockState state) {
+        return super.defaultState(state).setValue(STATUS, 0);
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
+                                 InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) {
             return InteractionResult.PASS;
         }
 
-        int part = state.getValue(partProperty);
-        Direction facing = state.getValue(FACING);
-        BlockPos ep = switch (part) {
-            case 0 -> pos;
-            case 1 -> pos.relative(facing.getClockWise());
-            case 2 -> pos.below();
-            case 3 -> pos.relative(facing.getClockWise()).below();
-            default -> BlockPos.ZERO;
-        };
-
+        int part = part(state);
+        BlockPos ep = anchorPos(pos, state);
         if (!(level.getBlockEntity(ep) instanceof CopperStillBlockEntity be)) {
             return InteractionResult.PASS;
         }
@@ -142,54 +124,6 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
         return InteractionResult.PASS;
     }
 
-    protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, STATUS, WATERLOGGED, partProperty);
-    }
-
-    @Nullable
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        BlockState state = this.defaultBlockState().setValue(FACING, facing);
-        for (var part : getOrderedParts(pos, state)) {
-            if (!level.getBlockState(part).canBeReplaced(context)) {
-                return null;
-            }
-        }
-        FluidState fluidState = level.getFluidState(pos);
-        return state.setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
-    }
-
-    @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
-        List<BlockPos> parts = getOrderedParts(pos, state);
-        for (int i = 1; i < parts.size(); i++) {
-            FluidState fluidState = level.getFluidState(parts.get(i));
-            level.setBlockAndUpdate(parts.get(i), state.setValue(partProperty, i)
-                    .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER));
-        }
-    }
-
-    @Override
-    public List<BlockPos> getOrderedParts(BlockPos pos, BlockState state) {
-        Direction facing = state.getValue(FACING);
-        BlockPos start = switch (state.getValue(partProperty)) {
-            case 0 -> pos;
-            case 1 -> pos.relative(facing.getClockWise());
-            case 2 -> pos.below();
-            case 3 -> pos.relative(facing.getClockWise()).below();
-            default -> BlockPos.ZERO;
-        };
-        return List.of(
-                start,
-                start.relative(facing.getCounterClockWise()),
-                start.above(),
-                start.relative(facing.getCounterClockWise()).above()
-        );
-    }
-
     @Nullable
     @SuppressWarnings("all")
     protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(
@@ -199,12 +133,11 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return state.getValue(partProperty) == 0 ? new CopperStillBlockEntity(pos, state) : null;
+        return isAnchor(state) ? new CopperStillBlockEntity(pos, state) : null;
     }
 
     @Override
-    @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
         if (state.getValue(STATUS) != 2) {
             return null;
         }
@@ -214,23 +147,18 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
 
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.getValue(partProperty) == 0 && state.getValue(STATUS) == 2 ? 13 : 0;
+        return isAnchor(state) && state.getValue(STATUS) == 2 ? 13 : 0;
     }
 
     @Override
-    public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-    }
-
-    @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE_MAP[state.getValue(partProperty)].get(state.getValue(FACING));
+    protected VoxelShape shapeFor(int part, BlockState state) {
+        return SHAPE_MAP[part].get(state.getValue(FACING));
     }
 
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        if (state.getValue(partProperty) != 0) {
-            return Collections.emptyList();
+        if (!isAnchor(state)) {
+            return List.of();
         }
         List<ItemStack> stacks = super.getDrops(state, params);
         int status = state.getValue(STATUS);
@@ -258,9 +186,9 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
 
     public static void updateStatus(Level level, BlockPos pos, BlockState state, int status) {
         if (state.getBlock() instanceof CopperStillBlock block) {
-            for (var part : block.getOrderedParts(pos, state)) {
+            for (BlockPos part : block.getOrderedParts(pos, state)) {
                 BlockState origin = level.getBlockState(part);
-                level.setBlockAndUpdate(part ,origin.setValue(STATUS, Mth.clamp(status, 0, 3)));
+                level.setBlockAndUpdate(part, origin.setValue(STATUS, Mth.clamp(status, 0, 3)));
             }
         }
     }

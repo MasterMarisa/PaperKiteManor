@@ -1,10 +1,10 @@
 package com.kazi_cat.papercraft_magic_decoration.block.chocolate;
 
-import com.kazi_cat.papercraft_magic_decoration.block.base.MultipartBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.base.MultipartLayouts;
+import com.kazi_cat.papercraft_magic_decoration.block.base.WaterloggedMultipartBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -12,52 +12,49 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.Collections;
 import java.util.List;
 
-@SuppressWarnings("deprecation")
-public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements SimpleWaterloggedBlock {
-    public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
+public class OversizedBoxOfChocolatesBlock extends WaterloggedMultipartBlock {
     public static final BooleanProperty OPENED = BooleanProperty.create("opened");
     public static final IntegerProperty CONTENT = IntegerProperty.create("content", 0, 3);
 
-    // TODO 优化超大号巧克力盒的碰撞箱
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 14, 16);
     private static final String TAG_CONTENT = "content";
 
     public OversizedBoxOfChocolatesBlock(Properties properties) {
-        super(properties, 6);
+        super(properties, MultipartLayouts.GRID_XZ_2x3);
+    }
 
-        StateDefinition.Builder<Block, BlockState> builder = new StateDefinition.Builder<>(this);
-        this.overrideBlockStateDefinition(builder);
-        this.stateDefinition = builder.create(Block::defaultBlockState, BlockState::new);
+    @Override
+    protected void createMultipartStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, WATERLOGGED, OPENED, CONTENT, partProperty);
+    }
 
-        this.registerDefaultState(this.stateDefinition.any()
-                .setValue(FACING, Direction.NORTH)
-                .setValue(WATERLOGGED, false)
+    @Override
+    protected BlockState defaultState(BlockState state) {
+        return super.defaultState(state)
                 .setValue(OPENED, false)
-                .setValue(CONTENT, 0)
-                .setValue(partProperty, 1));
+                .setValue(CONTENT, 0);
+    }
+
+    @Override
+    protected BlockState placementState(BlockPlaceContext context, BlockState state) {
+        int[] contents = getContent(context.getItemInHand());
+        return super.placementState(context, state)
+                .setValue(CONTENT, contents != null ? contents[1] : 0);
     }
 
     @Override
@@ -70,7 +67,7 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
         ItemStack itemInHand = player.getMainHandItem();
         if (state.getValue(OPENED)) {
             if (player.isSecondaryUseActive() && itemInHand.isEmpty()) {
-                for (var part : getOrderedParts(pos, state)) {
+                for (BlockPos part : getOrderedParts(pos, state)) {
                     level.setBlockAndUpdate(part, level.getBlockState(part).setValue(OPENED, false));
                 }
                 return InteractionResult.SUCCESS;
@@ -104,7 +101,7 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
             }
         } else {
             if (itemInHand.isEmpty()) {
-                for (var part : getOrderedParts(pos, state)) {
+                for (BlockPos part : getOrderedParts(pos, state)) {
                     level.setBlockAndUpdate(part, level.getBlockState(part).setValue(OPENED, true));
                 }
                 return InteractionResult.SUCCESS;
@@ -114,67 +111,20 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
         return InteractionResult.PASS;
     }
 
-    protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATERLOGGED, OPENED, CONTENT, partProperty);
-    }
-
-    @Nullable
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Level level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        Direction facing = context.getHorizontalDirection().getOpposite();
-        BlockState state = this.defaultBlockState().setValue(FACING, facing);
-        for (var part : getOrderedParts(pos, state)) {
-            if (!level.getBlockState(part).canBeReplaced(context)) {
-                return null;
-            }
-        }
-
-        ItemStack itemStack = context.getItemInHand();
-        int[] contents = getContent(itemStack);
-        FluidState fluidState = level.getFluidState(pos);
-
-        return state.setValue(CONTENT, contents != null ? contents[1] : 0)
-                .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
-    }
-
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         List<BlockPos> parts = getOrderedParts(pos, state);
         int[] contents = getContent(stack);
-        for (int i = 0; i < 6; i++) {
-            if (i == 1) continue;
-            FluidState fluidState = level.getFluidState(pos);
-            level.setBlockAndUpdate(parts.get(i), state
+        for (int i = 0; i < parts.size(); i++) {
+            if (i == getLayout().defaultPart()) {
+                continue;
+            }
+            BlockPos partPos = parts.get(i);
+            level.setBlock(partPos, state
                     .setValue(partProperty, i)
                     .setValue(CONTENT, contents != null ? contents[i] : 0)
-                    .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER));
+                    .setValue(WATERLOGGED, level.getFluidState(partPos).getType() == Fluids.WATER), Block.UPDATE_ALL);
         }
-    }
-
-    @Override
-    public List<BlockPos> getOrderedParts(BlockPos pos, BlockState state) {
-        Direction facing = state.getValue(FACING);
-        Direction left = facing.getClockWise();
-        Direction right = facing.getCounterClockWise();
-        BlockPos center = switch (state.getValue(partProperty)) {
-            case 0 -> pos.relative(right);
-            case 1 -> pos;
-            case 2 -> pos.relative(left);
-            case 3 -> pos.relative(right).relative(facing);
-            case 4 -> pos.relative(facing);
-            case 5 -> pos.relative(left).relative(facing);
-            default -> BlockPos.ZERO;
-        };
-        return List.of(
-                center.relative(left),
-                center,
-                center.relative(right),
-                center.relative(left).relative(facing.getOpposite()),
-                center.relative(facing.getOpposite()),
-                center.relative(right).relative(facing.getOpposite())
-        );
     }
 
     @Override
@@ -184,34 +134,29 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
 
         if (drop && !state.getValue(OPENED)) {
             ItemStack itemStack = asItem().getDefaultInstance();
-            int[] content = new int[6];
-            for (int i = 0; i < 6; i++) {
+            int[] content = new int[parts.size()];
+            for (int i = 0; i < parts.size(); i++) {
                 content[i] = level.getBlockState(parts.get(i)).getValue(CONTENT);
             }
             setContent(itemStack, content);
             ItemUtils.spawnItemEntity(level, pos.getCenter(), itemStack);
         }
 
-        for (var part : parts) {
+        for (BlockPos part : parts) {
             level.destroyBlock(part, drop);
         }
     }
 
     @Override
-    public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-    }
-
-    @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         if (state.getValue(OPENED)) {
-            return Collections.singletonList(getChocolateItem(state.getValue(CONTENT)));
+            return List.of(getChocolateItem(state.getValue(CONTENT)));
         }
         return List.of();
     }
 
     @Override
-    public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected VoxelShape shapeFor(int part, BlockState state) {
         return SHAPE;
     }
 
