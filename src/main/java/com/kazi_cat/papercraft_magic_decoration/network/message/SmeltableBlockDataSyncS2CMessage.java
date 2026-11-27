@@ -8,10 +8,13 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Supplier;
 
 public class SmeltableBlockDataSyncS2CMessage {
@@ -26,7 +29,7 @@ public class SmeltableBlockDataSyncS2CMessage {
     public static SmeltableBlockDataSyncS2CMessage fromServer() {
         CompoundTag syncData = new CompoundTag();
         ListTag entries = new ListTag();
-        for (SmeltableBlockData data : SmeltableBlockDataReloadListener.INSTANCE.values()) {
+        for (SmeltableBlockData data : SmeltableBlockDataReloadListener.all().values()) {
             var result = SmeltableBlockData.CODEC.encodeStart(NbtOps.INSTANCE, data);
             result.result().ifPresentOrElse(tag -> {
                 if (tag instanceof CompoundTag compoundTag) {
@@ -58,14 +61,15 @@ public class SmeltableBlockDataSyncS2CMessage {
 
     @OnlyIn(Dist.CLIENT)
     private static void onHandle(SmeltableBlockDataSyncS2CMessage message) {
-        SmeltableBlockDataReloadListener.INSTANCE.clear();
         ListTag entries = message.data.getList(ENTRIES, Tag.TAG_COMPOUND);
+        Map<Block, SmeltableBlockData> loaded = new HashMap<>(entries.size());
         for (int i = 0; i < entries.size(); i++) {
             CompoundTag entry = entries.getCompound(i);
-            var result = SmeltableBlockData.CODEC.parse(NbtOps.INSTANCE, entry);
-            result.result().ifPresentOrElse(data -> SmeltableBlockDataReloadListener.INSTANCE.put(data.block(), data),
-                    () -> result.error().ifPresent(error -> PaperKiteManor.LOGGER.error(
-                            "Failed to decode synced smeltable block data: {}", error.message())));
+            SmeltableBlockData.CODEC.parse(NbtOps.INSTANCE, entry)
+                    .resultOrPartial(error -> PaperKiteManor.LOGGER.error(
+                            "Failed to decode synced smeltable block data: {}", error))
+                    .ifPresent(data -> loaded.put(data.block(), data));
         }
+        SmeltableBlockDataReloadListener.publish(loaded);
     }
 }

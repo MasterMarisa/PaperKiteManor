@@ -29,63 +29,65 @@ public class RightClickEvent {
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Level level = event.getLevel();
-        BlockPos pos = event.getPos();
-        BlockState state = level.getBlockState(pos);
-        Player player = event.getEntity();
-        InteractionHand hand = event.getHand();
-        ItemStack itemInHand = player.getItemInHand(hand);
-
-        if (hand != InteractionHand.MAIN_HAND) {
+        if (level.isClientSide || event.getHand() != InteractionHand.MAIN_HAND) {
             return;
         }
 
+        Player player = event.getEntity();
+        InteractionHand hand = event.getHand();
+        ItemStack itemInHand = player.getItemInHand(hand);
+        BlockPos pos = event.getPos();
+        BlockState state = level.getBlockState(pos);
+
         if (itemInHand.is(ItemTags.AXES)) {
-            if (state.is(ModBlocks.MONSTER_STEAK.get()) && state.getValue(SmeltableBlock.COOKED)) {
-                ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.LARGE_STEAK.get().getDefaultInstance()).setPickUpDelay(0);
+            if (state.is(ModBlocks.MONSTER_STEAK.get()) && SmeltableBlock.isCooked(state)) {
+                ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.LARGE_STEAK.get().getDefaultInstance())
+                        .setPickUpDelay(0);
                 level.setBlockAndUpdate(pos, ModBlocks.TRAY_BLOCK.get().defaultBlockState()
                         .setValue(BlockStateProperties.WATERLOGGED, state.getValue(BlockStateProperties.WATERLOGGED))
                         .setValue(((VariantDecorationBlock) ModBlocks.TRAY_BLOCK.get()).getVariantProperty(), 1)
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
                 itemInHand.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
-                player.swing(hand);
-                event.setCancellationResult(InteractionResult.SUCCESS);
+                consume(event, player, hand);
+                return;
             }
 
-            if (state.is(ModBlocks.SAUSAGE_MACE_WEAPON_BLOCK.get()) && state.getValue(SmeltableBlock.COOKED)) {
-                SausageMaceWeaponBlock sausageBlock = (SausageMaceWeaponBlock) ModBlocks.SAUSAGE_MACE_WEAPON_BLOCK.get();
+            if (state.is(ModBlocks.SAUSAGE_MACE_WEAPON_BLOCK.get())
+                    && SmeltableBlock.isCooked(state)
+                    && state.getBlock() instanceof SausageMaceWeaponBlock sausageBlock) {
                 ItemUtils.spawnItemEntity(level, pos.getCenter(), new ItemStack(ModItems.CUBED_SAUSAGE.get(), 3));
                 ItemUtils.spawnItemEntity(level, pos.getCenter(), Items.BAMBOO.getDefaultInstance());
                 for (var part : sausageBlock.getOrderedParts(pos, state)) {
                     level.destroyBlock(part, false);
                 }
                 itemInHand.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
-                player.swing(hand);
-                event.setCancellationResult(InteractionResult.SUCCESS);
+                consume(event, player, hand);
+                return;
             }
         }
 
-        if (itemInHand.isEmpty()) {
-            if (state.is(ModBlocks.CHUNKY_SALMON.get())) {
-                if (state.getValue(SmeltableBlock.COOKED)) {
-                    ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.CHUNKY_SMOKED_SALMON.get().getDefaultInstance()).setPickUpDelay(0);
-                } else {
-                    ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.CHUNKY_SALMON.get().getDefaultInstance()).setPickUpDelay(0);
-                }
-                level.setBlockAndUpdate(pos, ModBlocks.TRAY_BLOCK.get().defaultBlockState()
-                        .setValue(BlockStateProperties.WATERLOGGED, state.getValue(BlockStateProperties.WATERLOGGED))
-                        .setValue(HorizontalDirectionalBlock.FACING, state.getValue(HorizontalDirectionalBlock.FACING)));
-                player.swing(hand);
-                event.setCancellationResult(InteractionResult.SUCCESS);
-            }
+        if (itemInHand.isEmpty() && !player.isSecondaryUseActive() && state.is(ModBlocks.CHUNKY_SALMON.get())) {
+            ItemStack loot = SmeltableBlock.isCooked(state)
+                    ? ModItems.CHUNKY_SMOKED_SALMON.get().getDefaultInstance()
+                    : ModItems.CHUNKY_SALMON.get().getDefaultInstance();
+            ItemUtils.spawnItemEntity(level, pos.getCenter(), loot).setPickUpDelay(0);
+            level.setBlockAndUpdate(pos, ModBlocks.TRAY_BLOCK.get().defaultBlockState()
+                    .setValue(BlockStateProperties.WATERLOGGED, state.getValue(BlockStateProperties.WATERLOGGED))
+                    .setValue(HorizontalDirectionalBlock.FACING, state.getValue(HorizontalDirectionalBlock.FACING)));
+            consume(event, player, hand);
+            return;
         }
 
-        if (itemInHand.is(ModItems.BREADED_RAW_CHICKEN.get())) {
-            if (state.is(Blocks.LAVA_CAULDRON)) {
-                itemInHand.shrink(1);
-                ItemHandlerHelper.giveItemToPlayer(player, ModItems.BUCKET_OF_FRIED_CHICKEN.get().getDefaultInstance());
-                player.swing(hand);
-                event.setCancellationResult(InteractionResult.SUCCESS);
-            }
+        if (itemInHand.is(ModItems.BREADED_RAW_CHICKEN.get()) && state.is(Blocks.LAVA_CAULDRON)) {
+            itemInHand.shrink(1);
+            ItemHandlerHelper.giveItemToPlayer(player, ModItems.BUCKET_OF_FRIED_CHICKEN.get().getDefaultInstance());
+            consume(event, player, hand);
         }
+    }
+
+    private static void consume(PlayerInteractEvent.RightClickBlock event, Player player, InteractionHand hand) {
+        player.swing(hand);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+        event.setCanceled(true);
     }
 }

@@ -1,13 +1,9 @@
 package com.kazi_cat.papercraft_magic_decoration.block.food;
 
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
-
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.AnimatedSmeltableBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.SmeltableBlockEntity;
-import com.kazi_cat.papercraft_magic_decoration.datamap.data.SmeltableBlockData;
-import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -20,7 +16,11 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -65,11 +65,10 @@ public class MangaMeatBlock extends HorizontalDirectionalBlock implements Smelta
         if (hand != InteractionHand.MAIN_HAND || !itemInHand.isEmpty() || !state.getValue(HAS_BASE)) {
             return InteractionResult.PASS;
         }
-
-        if (level.getBlockEntity(pos) instanceof SmeltableBlockEntity smeltableBE) {
-            return smeltableBE.flip(level, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        if (level.getBlockEntity(pos) instanceof SmeltableBlockEntity smeltable
+                && smeltable.flip(level, player)) {
+            return InteractionResult.SUCCESS;
         }
-
         return InteractionResult.PASS;
     }
 
@@ -83,10 +82,8 @@ public class MangaMeatBlock extends HorizontalDirectionalBlock implements Smelta
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         FluidState fluidState = level.getFluidState(pos);
-        SmeltableBlockData data = SmeltableBlockDataReloadListener.INSTANCE.getOrDefault(this, null);
-        boolean cooked = data != null && context.getItemInHand().is(data.result());
         return this.defaultBlockState()
-                .setValue(COOKED, cooked)
+                .setValue(COOKED, SmeltableBlock.isResultItem(this, context.getItemInHand()))
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(HAS_BASE, level.getBlockState(pos.below()).is(BlockTags.CAMPFIRES))
                 .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
@@ -101,26 +98,17 @@ public class MangaMeatBlock extends HorizontalDirectionalBlock implements Smelta
         return state;
     }
 
-    @Nullable
-    @SuppressWarnings("all")
-    protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(
-            BlockEntityType<A> serverType, BlockEntityType<E> clientType, BlockEntityTicker<? super E> ticker) {
-        return clientType == serverType ? (BlockEntityTicker<A>) ticker : null;
-    }
-
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new AnimatedSmeltableBlockEntity(pos, state);
     }
 
     @Override
-    @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (state.getValue(COOKED) || !state.getValue(HAS_BASE)) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        if (level.isClientSide || SmeltableBlock.isCooked(state) || !state.getValue(HAS_BASE)) {
             return null;
         }
-        return createTickerHelper(blockEntityType, ModBlockEntities.ANIMATED_SMELTABLE_BE.get(),
-                (levelIn, blockPos, blockState, smeltable) -> smeltable.tick(levelIn));
+        return SmeltableBlock.ticker(blockEntityType, ModBlockEntities.ANIMATED_SMELTABLE_BE.get());
     }
 
     @Override

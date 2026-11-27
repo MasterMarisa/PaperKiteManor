@@ -1,17 +1,12 @@
 package com.kazi_cat.papercraft_magic_decoration.block.food;
 
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
-
 import com.kazi_cat.papercraft_magic_decoration.api.block.ICustomRenderBoundingBox;
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
 import com.kazi_cat.papercraft_magic_decoration.block.base.multipart.MultipartLayouts;
 import com.kazi_cat.papercraft_magic_decoration.block.base.multipart.PartFrame;
-import com.kazi_cat.papercraft_magic_decoration.block.base.multipart.WaterloggedMultipartBlock;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.AnimatedSmeltableBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.SmeltableBlockEntity;
-import com.kazi_cat.papercraft_magic_decoration.datamap.data.SmeltableBlockData;
-import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,10 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
-import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -35,12 +27,11 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
 
 @SuppressWarnings("deprecation")
-public class SausageMaceWeaponBlock extends WaterloggedMultipartBlock implements SmeltableBlock, EntityBlock, ICustomRenderBoundingBox {
+public class SausageMaceWeaponBlock extends SmeltableMultipartBlock implements ICustomRenderBoundingBox {
     public static final EnumProperty<AttachFace> FACE = BlockStateProperties.ATTACH_FACE;
 
     private static final EnumMap<Direction, VoxelShape> SHAPE0 = VoxelShapeUtils.horizontalShapes(Block.box(6, 6, 0, 10, 10, 16));
@@ -64,9 +55,7 @@ public class SausageMaceWeaponBlock extends WaterloggedMultipartBlock implements
 
     @Override
     protected BlockState defaultState(BlockState state) {
-        return super.defaultState(state)
-                .setValue(COOKED, false)
-                .setValue(FACE, AttachFace.WALL);
+        return super.defaultState(state).setValue(FACE, AttachFace.WALL);
     }
 
     @Override
@@ -76,17 +65,15 @@ public class SausageMaceWeaponBlock extends WaterloggedMultipartBlock implements
 
     @Override
     protected BlockState placementState(BlockPlaceContext context, BlockState state) {
-        Direction face = context.getClickedFace();
-        Direction nearest = context.getNearestLookingDirection();
-        boolean isVertical = face.getAxis() == Direction.Axis.Y;
-        Direction facing = isVertical ? context.getHorizontalDirection().getOpposite() : face.getOpposite();
-        state = state.setValue(FACING, facing);
-        if (isVertical && nearest == face.getOpposite()) {
-            state = state.setValue(FACE, face == Direction.UP ? AttachFace.FLOOR : AttachFace.CEILING);
+        BlockState placed = super.placementState(context, state);
+        Direction clickedFace = context.getClickedFace();
+        boolean vertical = clickedFace.getAxis() == Direction.Axis.Y;
+        Direction facing = vertical ? context.getHorizontalDirection().getOpposite() : clickedFace.getOpposite();
+        placed = placed.setValue(FACING, facing);
+        if (vertical && context.getNearestLookingDirection() == clickedFace.getOpposite()) {
+            placed = placed.setValue(FACE, clickedFace == Direction.UP ? AttachFace.FLOOR : AttachFace.CEILING);
         }
-        SmeltableBlockData data = SmeltableBlockDataReloadListener.INSTANCE.getOrDefault(this, null);
-        boolean cooked = data != null && context.getItemInHand().is(data.result());
-        return state.setValue(COOKED, cooked);
+        return placed;
     }
 
     @Override
@@ -96,54 +83,36 @@ public class SausageMaceWeaponBlock extends WaterloggedMultipartBlock implements
         if (hand != InteractionHand.MAIN_HAND || !itemInHand.isEmpty() || state.getValue(FACE) != AttachFace.WALL) {
             return InteractionResult.PASS;
         }
-
-        if (getBlockEntity(level, state, pos) instanceof SmeltableBlockEntity smeltableBE) {
-            return smeltableBE.flip(level, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        if (getBlockEntity(level, state, pos) instanceof SmeltableBlockEntity smeltable
+                && smeltable.flip(level, player)) {
+            return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
 
     @Override
     public boolean hasHeatSource(Level level, BlockState state, BlockPos pos) {
-        Direction facing = state.getValue(FACING).getOpposite();
-        BlockPos pos1 = pos.relative(facing);
-        BlockState state1 = level.getBlockState(pos1);
-        return state.getValue(FACE) == AttachFace.WALL
-                && SmeltableBlock.super.hasHeatSource(level, state, pos)
-                && SmeltableBlock.super.hasHeatSource(level, state1, pos1);
-    }
-
-    @Override
-    public void onCookFinished(Level level, BlockState state, BlockPos pos) {
-        for (BlockPos part : getOrderedParts(pos, state)) {
-            SmeltableBlock.super.onCookFinished(level, level.getBlockState(part), part);
+        if (state.getValue(FACE) != AttachFace.WALL) {
+            return false;
         }
+        BlockPos frontPos = pos.relative(state.getValue(FACING).getOpposite());
+        return hasHeatSourceAt(level, state, pos)
+                && hasHeatSourceAt(level, level.getBlockState(frontPos), frontPos);
     }
 
     @Override
-    public @Nullable BlockEntity getBlockEntity(Level level, BlockState state, BlockPos pos) {
-        return level.getBlockEntity(anchorPos(pos, state));
-    }
-
-    @Nullable
-    @SuppressWarnings("all")
-    protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(
-            BlockEntityType<A> serverType, BlockEntityType<E> clientType, BlockEntityTicker<? super E> ticker) {
-        return clientType == serverType ? (BlockEntityTicker<A>) ticker : null;
+    protected SmeltableBlockEntity createBlockEntity(BlockPos pos, BlockState state) {
+        return new AnimatedSmeltableBlockEntity(pos, state);
     }
 
     @Override
-    public @Nullable BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return isAnchor(state) ? new AnimatedSmeltableBlockEntity(pos, state) : null;
+    protected BlockEntityType<? extends SmeltableBlockEntity> blockEntityType() {
+        return ModBlockEntities.ANIMATED_SMELTABLE_BE.get();
     }
 
     @Override
-    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (state.getValue(COOKED) || state.getValue(FACE) != AttachFace.WALL) {
-            return null;
-        }
-        return createTickerHelper(blockEntityType, ModBlockEntities.ANIMATED_SMELTABLE_BE.get(),
-                (levelIn, blockPos, blockState, smeltable) -> smeltable.tick(levelIn));
+    protected boolean canTick(BlockState state) {
+        return !SmeltableBlock.isCooked(state) && state.getValue(FACE) == AttachFace.WALL;
     }
 
     @Override

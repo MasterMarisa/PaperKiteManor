@@ -1,11 +1,9 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
-
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
 import com.kazi_cat.papercraft_magic_decoration.datamap.data.SmeltableBlockData;
 import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
@@ -19,8 +17,11 @@ public class SmeltableBlockEntity extends BaseBlockEntity {
     public static final String PROGRESS = "progress";
     public static final String FLIPS = "flips";
     public static final String LAST_FLIPPED = "last_flipped";
+    public static final int SYNC_INTERVAL = 20;
+    public static final int COOLDOWN_RATE = 2;
+    private static final int HEAT_CHECK_INTERVAL = 5;
 
-    protected int litLevel;
+    protected int litLevel = -1;
     protected int progress;
     protected int flips;
     protected long lastFlipped;
@@ -34,74 +35,92 @@ public class SmeltableBlockEntity extends BaseBlockEntity {
     }
 
     public void tick(Level level) {
-        if (level.getGameTime() % 5 == 0) {
+        if (level.isClientSide) {
+            return;
+        }
+
+        SmeltableBlockData data = getData();
+        if (data == null) {
+            return;
+        }
+
+        if (this.litLevel < 0 || level.getGameTime() % HEAT_CHECK_INTERVAL == 0) {
             updateLitLevel(level);
         }
 
-        if (this.litLevel > 0) {
-            cookingTick(level);
-        } else {
-            cooldownTick(level);
+        boolean changed = this.litLevel > 0
+                ? cookingTick(level, data)
+                : cooldownTick(data);
+
+        if (changed && level.getGameTime() % SYNC_INTERVAL == 0) {
+            this.refresh();
         }
     }
 
     public boolean flip(Level level, @Nullable LivingEntity user) {
         SmeltableBlockData data = getData();
-        if (data == null || data.cooldown() <= 0 || data.flips() <= 0) {
+        if (data == null || !data.isFlippable()) {
             return false;
         }
-        if (level.getGameTime() - lastFlipped >= data.cooldown()) {
-            lastFlipped = level.getGameTime();
-            flips = Mth.clamp(flips + 1, 0, data.flips());
-            return true;
+        long gameTime = level.getGameTime();
+        if (gameTime - this.lastFlipped < data.cooldown()) {
+            return false;
         }
-        return false;
+        this.lastFlipped = gameTime;
+        if (this.flips < data.flips()) {
+            this.flips++;
+        }
+        this.setChanged();
+        this.sync();
+        return true;
     }
 
-    public void cookingTick(Level level) {
-        SmeltableBlockData data = getData();
-        if (data == null || data.time() <= 0 || data.flips() < 0) {
-            return;
+    protected boolean cookingTick(Level level, SmeltableBlockData data) {
+        if (this.progress >= data.progressLimit(this.flips)) {
+            return false;
         }
-        int limit = data.flips() == 0 ? data.time() : data.time() * flips / data.flips();
-        if (progress >= limit) {
-            return;
-        }
-        progress++;
-        if (progress >= data.time()) {
+        this.progress++;
+        if (this.progress >= data.time()) {
             SmeltableBlock smeltable = getSmeltable();
             if (smeltable != null) {
-                smeltable.onCookFinished(level, getBlockState(), worldPosition);
+                smeltable.onCookFinished(level, getBlockState(), this.worldPosition);
             }
         }
-        setChanged();
+        return true;
     }
 
-    public void cooldownTick(Level level) {
-        SmeltableBlockData data = getData();
-        if (data == null || data.time() <= 0) {
-            return;
+    protected boolean cooldownTick(SmeltableBlockData data) {
+        if (this.progress <= 0) {
+            return false;
         }
-        progress = Mth.clamp(progress - 2, 0, data.time());
-        setChanged();
+        this.progress = Mth.clamp(this.progress - COOLDOWN_RATE, 0, data.time());
+        return true;
     }
 
     public void updateLitLevel(Level level) {
-        litLevel = hasHeatSource(level) ? 1 : 0;
+        this.litLevel = hasHeatSource(level) ? 1 : 0;
     }
 
     public float getProgressPercent() {
         SmeltableBlockData data = getData();
         if (data == null) {
-            return 0;
+            return 0.0F;
         }
         int total = Math.max(data.time(), 1);
-        return (float) progress / total;
+        return Mth.clamp((float) this.progress / total, 0.0F, 1.0F);
+    }
+
+    public int getProgress() {
+        return this.progress;
+    }
+
+    public int getFlips() {
+        return this.flips;
     }
 
     public boolean hasHeatSource(Level level) {
         SmeltableBlock block = getSmeltable();
-        return block != null && block.hasHeatSource(level, getBlockState(), worldPosition);
+        return block != null && block.hasHeatSource(level, getBlockState(), this.worldPosition);
     }
 
     @Nullable
@@ -111,22 +130,22 @@ public class SmeltableBlockEntity extends BaseBlockEntity {
 
     @Nullable
     public SmeltableBlockData getData() {
-        return SmeltableBlockDataReloadListener.INSTANCE.getOrDefault(getBlockState().getBlock(), null);
+        return SmeltableBlockDataReloadListener.get(getBlockState().getBlock());
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        this.progress = tag.getInt(PROGRESS);
-        this.flips = tag.getInt(FLIPS);
+        this.progress = Math.max(0, tag.getInt(PROGRESS));
+        this.flips = Math.max(0, tag.getInt(FLIPS));
         this.lastFlipped = tag.getLong(LAST_FLIPPED);
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.putInt(PROGRESS, progress);
-        tag.putInt(FLIPS, flips);
-        tag.putLong(LAST_FLIPPED, lastFlipped);
+        tag.putInt(PROGRESS, this.progress);
+        tag.putInt(FLIPS, this.flips);
+        tag.putLong(LAST_FLIPPED, this.lastFlipped);
     }
 }

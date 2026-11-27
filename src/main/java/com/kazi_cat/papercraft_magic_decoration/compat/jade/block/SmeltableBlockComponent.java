@@ -27,11 +27,11 @@ public enum SmeltableBlockComponent implements IBlockComponentProvider {
     @Override
     public @Nullable IElement getIcon(BlockAccessor accessor, IPluginConfig config, IElement currentIcon) {
         BlockState state = accessor.getBlockState();
-        SmeltableBlockData data = SmeltableBlockDataReloadListener.INSTANCE.getOrDefault(state.getBlock(), null);
+        SmeltableBlockData data = SmeltableBlockDataReloadListener.get(state.getBlock());
         if (data == null || data.ingredient() == Items.AIR) {
             return null;
         }
-        Item item = state.getValue(SmeltableBlock.COOKED) ? data.result() : data.ingredient();
+        Item item = SmeltableBlock.isCooked(state) ? data.result() : data.ingredient();
         return IElementHelper.get().item(item.getDefaultInstance());
     }
 
@@ -43,12 +43,12 @@ public enum SmeltableBlockComponent implements IBlockComponentProvider {
         if (!(accessor.getBlock() instanceof SmeltableBlock block)) {
             return;
         }
-        SmeltableBlockData data = SmeltableBlockDataReloadListener.INSTANCE.getOrDefault(state.getBlock(), null);
+        SmeltableBlockData data = SmeltableBlockDataReloadListener.get(state.getBlock());
         if (data == null || data.ingredient() == Items.AIR) {
             return;
         }
         tooltip.clear();
-        boolean cooked = state.getValue(SmeltableBlock.COOKED);
+        boolean cooked = SmeltableBlock.isCooked(state);
         Item item = cooked ? data.result() : data.ingredient();
         tooltip.add(item.getDefaultInstance().getHoverName().copy().withStyle(ChatFormatting.WHITE));
         if (!cooked && block.getBlockEntity(level, state, pos) instanceof SmeltableBlockEntity be

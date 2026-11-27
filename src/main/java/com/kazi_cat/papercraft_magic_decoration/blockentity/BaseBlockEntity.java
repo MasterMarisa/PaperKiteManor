@@ -5,10 +5,11 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
 
@@ -19,10 +20,17 @@ public abstract class BaseBlockEntity extends BlockEntity {
 
     public void refresh() {
         this.setChanged();
-        if (level != null) {
-            BlockState state = level.getBlockState(worldPosition);
-            level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_ALL);
+        this.sync();
+    }
+
+    public void sync() {
+        Level level = this.getLevel();
+        if (level == null || level.isClientSide) {
+            return;
         }
+        PacketDistributor.TRACKING_CHUNK
+                .with(() -> level.getChunkAt(this.worldPosition))
+                .send(ClientboundBlockEntityDataPacket.create(this));
     }
 
     @Override

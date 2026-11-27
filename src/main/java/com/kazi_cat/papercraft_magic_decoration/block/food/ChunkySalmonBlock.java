@@ -1,12 +1,8 @@
 package com.kazi_cat.papercraft_magic_decoration.block.food;
 
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
-
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.SmeltableBlockEntity;
-import com.kazi_cat.papercraft_magic_decoration.datamap.data.SmeltableBlockData;
-import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -67,7 +63,6 @@ public class ChunkySalmonBlock extends HorizontalDirectionalBlock implements Sme
             level.setBlockAndUpdate(pos, state.cycle(VARIANT));
             return InteractionResult.SUCCESS;
         }
-
         return super.use(state, level, pos, player, hand, hitResult);
     }
 
@@ -81,19 +76,10 @@ public class ChunkySalmonBlock extends HorizontalDirectionalBlock implements Sme
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         FluidState fluidState = level.getFluidState(pos);
-        SmeltableBlockData data = SmeltableBlockDataReloadListener.INSTANCE.getOrDefault(this, null);
-        boolean cooked = data != null && context.getItemInHand().is(data.result());
         return this.defaultBlockState()
-                .setValue(COOKED, cooked)
+                .setValue(COOKED, SmeltableBlock.isResultItem(this, context.getItemInHand()))
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
-    }
-
-    @Nullable
-    @SuppressWarnings("all")
-    protected static <E extends BlockEntity, A extends BlockEntity> BlockEntityTicker<A> createTickerHelper(
-            BlockEntityType<A> serverType, BlockEntityType<E> clientType, BlockEntityTicker<? super E> ticker) {
-        return clientType == serverType ? (BlockEntityTicker<A>) ticker : null;
     }
 
     @Override
@@ -102,13 +88,11 @@ public class ChunkySalmonBlock extends HorizontalDirectionalBlock implements Sme
     }
 
     @Override
-    @Nullable
-    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (state.getValue(COOKED)) {
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        if (level.isClientSide || SmeltableBlock.isCooked(state)) {
             return null;
         }
-        return createTickerHelper(blockEntityType, ModBlockEntities.SMELTABLE_BE.get(),
-                (levelIn, blockPos, blockState, smeltable) -> smeltable.tick(levelIn));
+        return SmeltableBlock.ticker(blockEntityType, ModBlockEntities.SMELTABLE_BE.get());
     }
 
     @Override
