@@ -15,6 +15,7 @@
   "block.papercraft_magic_decoration.dionysus": "Dionysus",
   "block.papercraft_magic_decoration.kaleidoscope_whiskey_sour": "Kaleidoscope Whiskey Sour",
   "block.papercraft_magic_decoration.long_island_popsicle_tea": "Long Island Popsicle Tea",
+  "block.papercraft_magic_decoration.boilermaker" : "Boilermaker",
   "block.papercraft_magic_decoration.nocturnal_cat_coffee": "Nocturnal Cat Coffee",
   "block.papercraft_magic_decoration.gold_medal_coffee": "Gold Medal Coffee",
   "block.papercraft_magic_decoration.white_rabbit_mocha": "White Rabbit Mocha",
@@ -105,6 +106,7 @@
   "effect.papercraft_magic_decoration.love_band_aid": "Love Band Aid",
   "effect.papercraft_magic_decoration.double_ice_shock": "Double Ice Shock",
   "effect.papercraft_magic_decoration.silky_feel": "Silky Feel",
+  "effect.papercraft_magic_decoration.chunky_boots": "Chunky Boots",
 
   "entity.papercraft_magic_decoration.aoao": "Aoao",
   "entity.papercraft_magic_decoration.white_rabbit_maid": "White Rabbit Maid",

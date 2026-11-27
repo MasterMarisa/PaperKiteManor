@@ -1,7 +1,9 @@
 package com.kazi_cat.papercraft_magic_decoration.mixin;
 
 import com.kazi_cat.papercraft_magic_decoration.init.ModEffects;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.material.FluidState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -34,6 +36,17 @@ public abstract class LivingEntityMixin {
         if (living.hasEffect(ModEffects.SILKY_FEEL.get())) {
             ci.cancel();
             living.walkAnimation.update(0, 0.4F);
+        }
+    }
+
+    @Inject(method = "canStandOnFluid", at = @At("RETURN"), cancellable = true)
+    public void canStandOnFluid(FluidState pFluidState, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValue()) {
+            return;
+        }
+        LivingEntity living = (LivingEntity) (Object) this;
+        if (pFluidState.is(FluidTags.LAVA) && living.hasEffect(ModEffects.CHUNKY_BOOTS.get())) {
+            cir.setReturnValue(true);
         }
     }
 }

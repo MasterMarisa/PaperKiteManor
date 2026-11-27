@@ -38,6 +38,7 @@ public class DrinkRegistry {
     public static ResourceLocation GOLD_MEDAL_COFFEE;
     public static ResourceLocation WHITE_RABBIT_MOCHA;
     public static ResourceLocation GUANG_S;
+    public static ResourceLocation BOILERMAKER;
 
     public static void init() {
         DrinkRegistry registry = new DrinkRegistry();
@@ -113,6 +114,10 @@ public class DrinkRegistry {
         LONG_ISLAND_POPSICLE_TEA = registry.registerDrinkData("long_island_popsicle_tea", DrinkData.create(1).addShapes(
                 Block.box(4, 0, 4, 12, 8.5, 12)
         ).setFood(ModFoods.LONG_ISLAND_POPSICLE_TEA));
+
+        BOILERMAKER = registry.registerDrinkData("boilermaker", DrinkData.create(1).addShapes(
+                Block.box(4, 0, 4, 12, 8.5, 12)
+        ).setFood(ModFoods.BOILERMAKER));
 
         NOCTURNAL_CAT_COFFEE = registry.registerDrinkData("nocturnal_cat_coffee", DrinkData.create(1).addShapes(
                 Block.box(4, 0, 4, 12, 6, 12)

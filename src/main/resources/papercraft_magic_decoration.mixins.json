@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.kazi_cat.papercraft_magic_decoration.mixin",
   "compatibilityLevel": "JAVA_17",
-  "mixins": ["LivingEntityMixin"],
+  "mixins": ["LivingEntityMixin", "EntityMixin"],
   "client": [],
   "injectors": {
     "defaultRequire": 1

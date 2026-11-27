@@ -18,4 +18,5 @@ public interface ModEffects {
     RegistryObject<MobEffect> LOVE_BAND_AID = EFFECTS.register("love_band_aid", () -> new BaseEffect(0xFFBDD9));
     RegistryObject<MobEffect> DOUBLE_ICE_SHOCK = EFFECTS.register("double_ice_shock", () -> new BaseEffect(0xbcfffc));
     RegistryObject<MobEffect> SILKY_FEEL = EFFECTS.register("silky_feel", () -> new SilkyFeelEffect(0x2a0e08));
+    RegistryObject<MobEffect> CHUNKY_BOOTS = EFFECTS.register("chunky_boots", () -> new BaseEffect(0xA0522D));
 }

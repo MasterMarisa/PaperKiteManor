@@ -1,0 +1,21 @@
+{
+  "type": "papercraft_magic_decoration:mixology",
+  "ingredients": [
+    {
+      "item": "papercraft_magic_decoration:blaze_whiskey"
+    },
+    {
+      "item": "papercraft_magic_decoration:ferry_whiskey"
+    },
+    {
+      "item": "papercraft_magic_decoration:whiskey_raw"
+    },
+    {
+      "item": "minecraft:ice"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "papercraft_magic_decoration:boilermaker"
+  }
+}
