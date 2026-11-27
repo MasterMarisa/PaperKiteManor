@@ -240,5 +240,7 @@
   "papercraft_magic_decoration.ponder.copper_still.text_2": "Put ingredients into the upper-left material bin.",
   "papercraft_magic_decoration.ponder.copper_still.text_3": "After confirming, add fuel to the still and start distilling.",
   "papercraft_magic_decoration.ponder.copper_still.text_4": "Then, just wait for a moment...",
-  "papercraft_magic_decoration.ponder.copper_still.text_5": "...the distillation is done!"
+  "papercraft_magic_decoration.ponder.copper_still.text_5": "...the distillation is done!",
+  "gui.papercraft_magic_decoration.lobby_boy.price": "Price: %s Amethyst Shards",
+  "gui.papercraft_magic_decoration.lobby_boy.limit": "Remaining: %s"
 }

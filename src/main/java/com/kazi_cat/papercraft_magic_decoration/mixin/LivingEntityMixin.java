@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+@SuppressWarnings("all")
 @Mixin({LivingEntity.class})
 public abstract class LivingEntityMixin {
     @Inject(method = "getFrictionInfluencedSpeed", at = @At("RETURN"), cancellable = true)

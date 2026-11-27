@@ -1,6 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.init.registry;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
+import com.kazi_cat.papercraft_magic_decoration.datamap.resources.LobbyBoyTradeTableReloadListener;
 import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
 import com.kazi_cat.papercraft_magic_decoration.network.NetworkHandler;
 import com.kazi_cat.papercraft_magic_decoration.network.message.SmeltableBlockDataSyncS2CMessage;
@@ -14,6 +15,7 @@ public class DatapackReloadListenerEvent {
     @SubscribeEvent
     public static void onAddReloadListenerEvent(AddReloadListenerEvent event) {
         event.addListener(new SmeltableBlockDataReloadListener());
+        event.addListener(new LobbyBoyTradeTableReloadListener());
     }
 
     @SubscribeEvent

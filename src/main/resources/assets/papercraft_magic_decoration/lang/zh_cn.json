@@ -240,5 +240,7 @@
   "papercraft_magic_decoration.ponder.copper_still.text_2": "向左上方的原料仓内放入原料",
   "papercraft_magic_decoration.ponder.copper_still.text_3": "确认无误后，为蒸馏器添加燃料，开始蒸馏",
   "papercraft_magic_decoration.ponder.copper_still.text_4": "接下来，只需要等待一段时间...",
-  "papercraft_magic_decoration.ponder.copper_still.text_5": "...蒸馏就完成了!"
+  "papercraft_magic_decoration.ponder.copper_still.text_5": "...蒸馏就完成了!",
+  "gui.papercraft_magic_decoration.lobby_boy.price": "价格：%s 紫水晶碎片",
+  "gui.papercraft_magic_decoration.lobby_boy.limit": "可购买次数：%s"
 }
