@@ -1,7 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.datagen.loot_table;
 
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.ChocolateInMoldBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.food.ChocolateInMoldBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;

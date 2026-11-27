@@ -1,7 +1,9 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.google.common.collect.Lists;
-import com.kazi_cat.papercraft_magic_decoration.block.utility.CopperStillBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.CopperStillBlock;
 import com.kazi_cat.papercraft_magic_decoration.crafting.container.DistillationContainer;
 import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.DistillationRecipe;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
@@ -44,7 +46,7 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
     protected int currentTick = 0;
 
     public CopperStillBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.COPPER_STILL_BE.get(), pos, state);
+        super(ModBlockEntities.COPPER_STILL_BE.get(), pos, state);
     }
 
     public void tick(Level level) {

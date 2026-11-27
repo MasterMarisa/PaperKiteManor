@@ -1,5 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.init.*;
 import com.kazi_cat.papercraft_magic_decoration.init.registry.DrinkRegistry;
 import com.mojang.logging.LogUtils;
@@ -23,7 +25,7 @@ public class PaperKiteManor {
         DrinkRegistry.init();
 
         ModBlocks.BLOCKS.register(modEventBus);
-        ModBlocks.BLOCK_ENTITIES.register(modEventBus);
+        ModBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         ModItems.ITEMS.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         ModCreativeTabs.TABS.register(modEventBus);

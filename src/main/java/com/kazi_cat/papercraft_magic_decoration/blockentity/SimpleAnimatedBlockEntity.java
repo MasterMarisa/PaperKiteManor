@@ -1,5 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.api.block.ICustomRenderBoundingBox;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -22,7 +24,7 @@ public class SimpleAnimatedBlockEntity extends BaseBlockEntity implements GeoBlo
     }
 
     public SimpleAnimatedBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.SIMPLE_ANIMATED_BE.get(), pos, state);
+        super(ModBlockEntities.SIMPLE_ANIMATED_BE.get(), pos, state);
     }
 
     public boolean triggerAnimation() {

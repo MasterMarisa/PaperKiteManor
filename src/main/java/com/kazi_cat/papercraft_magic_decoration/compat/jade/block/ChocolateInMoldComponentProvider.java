@@ -1,6 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.compat.jade.block;
 
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.ChocolateInMoldBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.food.ChocolateInMoldBlock;
 import com.kazi_cat.papercraft_magic_decoration.compat.jade.ModPlugin;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;

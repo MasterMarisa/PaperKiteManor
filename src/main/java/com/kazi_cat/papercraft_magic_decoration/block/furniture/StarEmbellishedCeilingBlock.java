@@ -1,0 +1,24 @@
+package com.kazi_cat.papercraft_magic_decoration.block.furniture;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+
+public class StarEmbellishedCeilingBlock extends FaceAttachedHorizontalDirectionalBlock {
+    public StarEmbellishedCeilingBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        return true;
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING, FACE);
+    }
+}

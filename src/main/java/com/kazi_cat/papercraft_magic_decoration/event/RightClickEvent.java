@@ -2,8 +2,8 @@ package com.kazi_cat.papercraft_magic_decoration.event;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.decoration.VariantDecorationBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.smeltable.SausageMaceWeaponBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.base.decoration.VariantDecorationBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.food.SausageMaceWeaponBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;

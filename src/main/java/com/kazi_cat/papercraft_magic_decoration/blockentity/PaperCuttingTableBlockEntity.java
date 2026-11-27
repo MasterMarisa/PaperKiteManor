@@ -1,5 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.PaperCuttingRecipe;
 import com.kazi_cat.papercraft_magic_decoration.entity.PaperTigerEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
@@ -44,7 +46,7 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
     private ItemStack content = ItemStack.EMPTY;
 
     public PaperCuttingTableBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.PAPER_CUTTING_TABLE_BE.get(), pos, state);
+        super(ModBlockEntities.PAPER_CUTTING_TABLE_BE.get(), pos, state);
     }
 
     public boolean cut(LivingEntity user, ItemStack scissors, InteractionHand hand) {

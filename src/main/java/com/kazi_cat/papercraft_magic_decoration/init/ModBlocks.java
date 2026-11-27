@@ -1,38 +1,23 @@
 package com.kazi_cat.papercraft_magic_decoration.init;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.ChocolateInMoldBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.OversizedBoxOfChocolatesBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.crop.CoffeePastinacaSativaCropBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.decoration.*;
+import com.kazi_cat.papercraft_magic_decoration.block.base.decoration.*;
 import com.kazi_cat.papercraft_magic_decoration.block.drink.BottleDrinkBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.DirtHoleBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.FoamBoxWithDirtBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.TemplateSaplingBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.UmbrellaCashewBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.smeltable.*;
-import com.kazi_cat.papercraft_magic_decoration.block.utility.*;
-import com.kazi_cat.papercraft_magic_decoration.blockentity.*;
+import com.kazi_cat.papercraft_magic_decoration.block.food.*;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.*;
+import com.kazi_cat.papercraft_magic_decoration.block.furniture.*;
+import com.kazi_cat.papercraft_magic_decoration.block.plant.*;
 import com.kazi_cat.papercraft_magic_decoration.init.registry.DrinkRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -40,10 +25,9 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.Collections;
 import java.util.List;
 
-@SuppressWarnings({"DataFlowIssue","deprecation"})
+@SuppressWarnings("deprecation")
 public interface ModBlocks {
     DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, PaperKiteManor.MOD_ID);
-    DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, PaperKiteManor.MOD_ID);
 
     RegistryObject<Block> SAUSAGE_MACE_WEAPON_BLOCK = BLOCKS.register("sausage_mace_weapon", () -> new SausageMaceWeaponBlock(
             BlockBehaviour.Properties.of()
@@ -57,7 +41,7 @@ public interface ModBlocks {
                     .strength(1f, 4f)
                     .noOcclusion()));
 
-    RegistryObject<Block> SALMON_HEAD = BLOCKS.register("salmon_head", () -> new TwoByOneSmeltableBlock(
+    RegistryObject<Block> SALMON_HEAD = BLOCKS.register("salmon_head", () -> new SalmonHeadBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SHROOMLIGHT)
                     .strength(1f, 4f)
@@ -76,21 +60,6 @@ public interface ModBlocks {
                     .sound(SoundType.SHROOMLIGHT)
                     .strength(1f, 4f)
                     .noOcclusion()));
-
-    RegistryObject<BlockEntityType<SmeltableBlockEntity>> SMELTABLE_BE = BLOCK_ENTITIES.register(
-            "smeltable_block", () -> BlockEntityType.Builder
-                    .of(SmeltableBlockEntity::new,
-                            SALMON_HEAD.get(),
-                            CHUNKY_SALMON.get(),
-                            MONSTER_STEAK.get()
-                    ).build(null));
-
-    RegistryObject<BlockEntityType<AnimatedSmeltableBlockEntity>> ANIMATED_SMELTABLE_BE = BLOCK_ENTITIES.register(
-            "animated_smeltable_block", () -> BlockEntityType.Builder
-                    .of(AnimatedSmeltableBlockEntity::new,
-                            SAUSAGE_MACE_WEAPON_BLOCK.get(),
-                            MANGA_MEAT.get()
-                    ).build(null));
 
     RegistryObject<Block> BUCKET_OF_FRIED_CHICKEN = BLOCKS.register("bucket_of_fried_chicken", () -> new PickableDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -126,21 +95,13 @@ public interface ModBlocks {
 
     RegistryObject<Block> COPPER_BARTENDER = BLOCKS.register("copper_bartender", CopperBartenderBlock::new);
 
-    RegistryObject<BlockEntityType<CopperBartenderBlockEntity>> COPPER_BARTENDER_BE = BLOCK_ENTITIES.register("copper_bartender_block", () -> BlockEntityType.Builder.of(CopperBartenderBlockEntity::new, COPPER_BARTENDER.get()).build(null));
-
     RegistryObject<Block> COPPER_STILL = BLOCKS.register("copper_still", CopperStillBlock::new);
 
-    RegistryObject<BlockEntityType<CopperStillBlockEntity>> COPPER_STILL_BE = BLOCK_ENTITIES.register("copper_still", () -> BlockEntityType.Builder.of(CopperStillBlockEntity::new, COPPER_STILL.get()).build(null));
-
     RegistryObject<Block> PAPER_CUTTING_TABLE = BLOCKS.register("paper_cutting_table", PaperCuttingTableBlock::new);
-
-    RegistryObject<BlockEntityType<PaperCuttingTableBlockEntity>> PAPER_CUTTING_TABLE_BE = BLOCK_ENTITIES.register("paper_cutting_table", () -> BlockEntityType.Builder.of(PaperCuttingTableBlockEntity::new, PAPER_CUTTING_TABLE.get()).build(null));
 
     RegistryObject<Block> SPORES_COLLECTION_PLATE = BLOCKS.register("spores_collection_plate", SporesCollectionPlateBlock::new);
 
     RegistryObject<Block> MOCHA_POT = BLOCKS.register("mocha_pot", MochaPotBlock::new);
-
-    RegistryObject<BlockEntityType<MochaPotBlockEntity>> MOCHA_POT_BE = BLOCK_ENTITIES.register("mocha_pot", () -> BlockEntityType.Builder.of(MochaPotBlockEntity::new, MOCHA_POT.get()).build(null));
 
     RegistryObject<Block> TRUFFLE_CHOCOLATE = BLOCKS.register("truffle_chocolate", () -> new PickableDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -192,14 +153,6 @@ public interface ModBlocks {
                     .noOcclusion()
                     .sound(SoundType.BAMBOO_WOOD)
                     .strength(1f, 4f)));
-
-    RegistryObject<BlockEntityType<ChocolateInMoldBlockEntity>> CHOCOLATE_IN_MOLD_BE = BLOCK_ENTITIES.register(
-            "melted_cocoa_in_mold_be", () -> BlockEntityType.Builder
-                    .of(ChocolateInMoldBlockEntity::new,
-                            TRUFFLE_CHOCOLATE_IN_MOLD.get(),
-                            MILK_CHOCOLATE_IN_MOLD.get(),
-                            PRALINE_CHOCOLATE_IN_MOLD.get()
-                    ).build(null));
 
     RegistryObject<Block> WHITE_PAPER_BLOCK = BLOCKS.register("white_paper_block", () -> new Block(
             BlockBehaviour.Properties.of()
@@ -264,9 +217,9 @@ public interface ModBlocks {
                     .sound(SoundType.SNOW)
                     .instabreak()));
 
-    RegistryObject<Block> COFFEE_PASTINACA_SATIVA = BLOCKS.register("coffee_pastinaca_sativa", CoffeePastinacaSativaCropBlock::new);
+    RegistryObject<Block> COFFEE_PASTINACA_SATIVA = BLOCKS.register("coffee_pastinaca_sativa", CoffeeCropBlock::new);
 
-    RegistryObject<Block> COFFEE_PASTINACA_SATIVA_FRUITING_STEM = BLOCKS.register("coffee_pastinaca_sativa_fruiting_stem", () -> new SimpleDecorationBlock(
+    RegistryObject<Block> COFFEE_PASTINACA_SATIVA_FRUITING_STEM = BLOCKS.register("coffee_pastinaca_sativa_fruiting_stem", () -> new CoffeeFruitingStemBlock(
             BlockBehaviour.Properties.of()
                     .instabreak()
                     .replaceable()
@@ -274,15 +227,7 @@ public interface ModBlocks {
                     .ignitedByLava()
                     .sound(SoundType.LILY_PAD)
                     .pushReaction(PushReaction.DESTROY),
-            Block.box(0, 0, 0, 16, 16, 16)) {
-        @Override
-        public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            if (direction == Direction.DOWN && !(neighborState.isFaceSturdy(level, pos, Direction.UP) || neighborState.is(COFFEE_PASTINACA_SATIVA_RIM.get()))) {
-                return Blocks.AIR.defaultBlockState();
-            }
-            return state;
-        }
-    });
+            Block.box(0, 0, 0, 16, 16, 16)));
 
     RegistryObject<Block> COFFEE_PASTINACA_SATIVA_CORE = BLOCKS.register("coffee_pastinaca_sativa_core", () -> new Block(
             BlockBehaviour.Properties.of()
@@ -290,31 +235,23 @@ public interface ModBlocks {
                     .ignitedByLava()
                     .strength(2f, 10f)));
 
-    RegistryObject<Block> COFFEE_PASTINACA_SATIVA_RIM = BLOCKS.register("coffee_pastinaca_sativa_rim", ()-> new TwoByOneDecorationBlock(
+    RegistryObject<Block> COFFEE_PASTINACA_SATIVA_RIM = BLOCKS.register("coffee_pastinaca_sativa_rim", ()-> new HorizontalPairDecorationBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .strength(2f, 10f),
             Block.box(0, 0, 0, 8, 16, 16),
             Block.box(0, 0, 0, 8, 16, 8)));
 
-    RegistryObject<Block> COFFEE_PASTINACA_SATIVA_FLOWERS = BLOCKS.register("coffee_pastinaca_sativa_flowers", () -> new WaterloggedOnlyBlock(
+    RegistryObject<Block> COFFEE_PASTINACA_SATIVA_FLOWERS = BLOCKS.register("coffee_pastinaca_sativa_flowers", () -> new CoffeeFlowersBlock(
             BlockBehaviour.Properties.of()
                     .instabreak()
                     .replaceable()
                     .noCollission()
                     .ignitedByLava()
                     .sound(SoundType.LILY_PAD)
-                    .pushReaction(PushReaction.DESTROY), null) {
-        @Override
-        public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            if (direction == Direction.DOWN && !neighborState.isFaceSturdy(level, pos, Direction.UP)) {
-                return Blocks.AIR.defaultBlockState();
-            }
-            return state;
-        }
-    });
+                    .pushReaction(PushReaction.DESTROY)));
 
-    RegistryObject<Block> MINI_PALM_TREE = BLOCKS.register("mini_palm_tree", () -> new TemplateSaplingBlock(
+    RegistryObject<Block> MINI_PALM_TREE = BLOCKS.register("mini_palm_tree", () -> new MiniPalmTreeBlock(
             BlockBehaviour.Properties.of()
                     .instabreak()
                     .randomTicks()
@@ -328,11 +265,7 @@ public interface ModBlocks {
             TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_c"), 18, 0),
             TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_d"), 20, 0),
             TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_e"), 22, 0),
-            TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_f"), 23, 0)) {
-        protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-            return super.mayPlaceOn(state, level, pos) || state.is(BlockTags.SAND);
-        }
-    });
+            TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_f"), 23, 0)));
 
     RegistryObject<Block> PALM_TREE_CROWN = BLOCKS.register("palm_tree_crown", () -> new SimpleDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -363,7 +296,7 @@ public interface ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2f, 10f)));
 
-    RegistryObject<Block> PALM_TREE_TRUNK = BLOCKS.register("palm_tree_trunk", () -> new WaterloggedOnlyBlock(
+    RegistryObject<Block> PALM_TREE_TRUNK = BLOCKS.register("palm_tree_trunk", () -> new WaterloggedDecorationBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()
@@ -373,7 +306,7 @@ public interface ModBlocks {
                     .strength(2f, 10f),
             Block.box(3, 0, 3, 13, 16, 13)));
 
-    RegistryObject<Block> ROUGH_PALM_TREE_TRUNK = BLOCKS.register("rough_palm_tree_trunk", () -> new WaterloggedOnlyBlock(
+    RegistryObject<Block> ROUGH_PALM_TREE_TRUNK = BLOCKS.register("rough_palm_tree_trunk", () -> new WaterloggedDecorationBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()
@@ -409,28 +342,20 @@ public interface ModBlocks {
                     .mapColor(MapColor.COLOR_BROWN)
                     .instrument(NoteBlockInstrument.BASS)));
 
-    RegistryObject<Block> CANOPY_TREE_FOLIAGE = BLOCKS.register("canopy_tree_foliage", () -> new Block(
+    RegistryObject<Block> CANOPY_TREE_FOLIAGE = BLOCKS.register("canopy_tree_foliage", () -> new CanopyFoliageBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .mapColor(MapColor.PLANT)
                     .sound(SoundType.AZALEA_LEAVES)
                     .instrument(NoteBlockInstrument.BASS)
-                    .strength(0.5f, 0.2f)) {
-        @Override
-        public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
-            return true;
-        }
-    });
+                    .strength(0.5f, 0.2f)));
 
-    RegistryObject<Block> CANOPY_TREE_FERN = BLOCKS.register("canopy_tree_fern", () -> new MossBlock(
+    RegistryObject<Block> CANOPY_TREE_FERN = BLOCKS.register("canopy_tree_fern", () -> new CanopyFernBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.MOSS)
                     .strength(0.1F)
                     .mapColor(MapColor.COLOR_GREEN)
-                    .pushReaction(PushReaction.DESTROY)){
-        @Override
-        public boolean canSustainPlant(BlockState state, BlockGetter level, BlockPos pos, Direction facing, IPlantable plantable) { return true; }
-    });
+                    .pushReaction(PushReaction.DESTROY)));
 
     RegistryObject<Block> CANOPY_TREE_TRUNK = BLOCKS.register("canopy_tree_trunk", () -> new SimpleDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -462,11 +387,7 @@ public interface ModBlocks {
 
     RegistryObject<Block> DIRT_HOLE = BLOCKS.register("dirt_hole", DirtHoleBlock::new);
 
-    RegistryObject<BlockEntityType<DirtHoleBlockEntity>> DIRT_HOLE_BE = BLOCK_ENTITIES.register("dirt_hole", () -> BlockEntityType.Builder.of(DirtHoleBlockEntity::new, DIRT_HOLE.get()).build(null));
-
     RegistryObject<Block> KAZI_LUCKY_CAT = BLOCKS.register("kazi_lucky_cat", KaziLuckyCatBlock::new);
-
-    RegistryObject<BlockEntityType<KaziLuckyCatBlockEntity>> KAZI_LUCKY_CAT_BE = BLOCK_ENTITIES.register("kazi_lucky_cat", () -> BlockEntityType.Builder.of(KaziLuckyCatBlockEntity::new, KAZI_LUCKY_CAT.get()).build(null));
 
     RegistryObject<Block> TRAY_BLOCK = BLOCKS.register("tray", () -> new VariantDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -526,7 +447,7 @@ public interface ModBlocks {
                     .strength(1.5f, 10f)
                     .requiresCorrectToolForDrops()));
 
-    RegistryObject<Block> UNDERGROUND_PANELLING = BLOCKS.register("underground_panelling", () -> new HorizontalDirectionalOnlyBlock(
+    RegistryObject<Block> UNDERGROUND_PANELLING = BLOCKS.register("underground_panelling", () -> new HorizontalDecorationBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -536,7 +457,7 @@ public interface ModBlocks {
                     .noOcclusion(),
             Block.box(0, 0, 1, 16, 16, 16)));
 
-    RegistryObject<Block> RUSTIC_PANELLING = BLOCKS.register("rustic_panelling", () -> new HorizontalDirectionalOnlyBlock(
+    RegistryObject<Block> RUSTIC_PANELLING = BLOCKS.register("rustic_panelling", () -> new HorizontalDecorationBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -555,33 +476,21 @@ public interface ModBlocks {
                     .noOcclusion(),
             Block.box(-7, 8, 12, 23, 32, 16)));
 
-    RegistryObject<Block> STAR_EMBELLISHED_CEILING = BLOCKS.register("star_embellished_ceiling", () -> new FaceAttachedHorizontalDirectionalBlock(
+    RegistryObject<Block> STAR_EMBELLISHED_CEILING = BLOCKS.register("star_embellished_ceiling", () -> new StarEmbellishedCeilingBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
                     .sound(SoundType.WOOD)
                     .strength(2f, 10f)
-                    .noOcclusion()){
-        @Override
-        public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-            return true;
-        }
-        @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING, FACE); }
-    });
+                    .noOcclusion()));
 
-    RegistryObject<Block> ROSES_IN_WATER_BOTTLE = BLOCKS.register("roses_in_water_bottle", () -> new TwoByOneVerticalDecorationBlock(
+    RegistryObject<Block> ROSES_IN_WATER_BOTTLE = BLOCKS.register("roses_in_water_bottle", () -> new RosesInWaterBottleBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)
                     .sound(SoundType.GLASS),
             Block.box(5.5, 0, 5.5, 10.5, 16, 10.5),
-            Block.box(0, 0, 0, 16, 8, 16)){
-        @Override
-        public VoxelShape getCollisionShape(BlockState state, BlockGetter blockGetter, BlockPos pos, CollisionContext context) {
-            return state.getValue(partProperty) == 0 ? getShape(state, blockGetter, pos, context) : Shapes.empty();
-        }
-    });
+            Block.box(0, 0, 0, 16, 8, 16)));
 
     RegistryObject<Block> KNITTED_LEOPARD_RUG = BLOCKS.register("knitted_leopard_rug", () -> new KnittedLeopardRugBlock(
             BlockBehaviour.Properties.of()
@@ -592,7 +501,7 @@ public interface ModBlocks {
                     .noOcclusion(),
             Block.box(-16, 0, -16, 32, 0.5, 24)));
 
-    RegistryObject<Block> FOAM_BOX_WITH_DIRT = BLOCKS.register("foam_box_with_dirt", () -> new FoamBoxWithDirtBlock(
+    RegistryObject<Block> FOAM_BOX_WITH_DIRT = BLOCKS.register("foam_box_with_dirt", () -> new FoamPlanterBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SNOW)
                     .strength(0.5f)
@@ -622,18 +531,15 @@ public interface ModBlocks {
                             .strength(2f, 10f),
                     Block.box(0, 0, 0, 16, 15, 16)));
 
-    RegistryObject<Block> WOODEN_BARREL_BOOKSHELF = BLOCKS.register("wooden_barrel_bookshelf", () -> new AnimatedDecorationBlock(
+    RegistryObject<Block> WOODEN_BARREL_BOOKSHELF = BLOCKS.register("wooden_barrel_bookshelf", () -> new WoodenBarrelBookshelfBlock(
                     BlockBehaviour.Properties.of()
                             .noOcclusion()
                             .sound(SoundType.WOOD)
                             .mapColor(MapColor.COLOR_BROWN)
                             .strength(2f, 10f),
-                    Block.box(0, 0, 0, 14, 16, 16)) {
-        @Override
-        public float getEnchantPowerBonus(BlockState state, LevelReader level, BlockPos pos) { return 2.0F; }
-    });
+                    Block.box(0, 0, 0, 14, 16, 16)));
 
-    RegistryObject<Block> WOODWORKING_TABLE = BLOCKS.register("woodworking_table", () -> new AnimatedOneByTwoBlock(
+    RegistryObject<Block> WOODWORKING_TABLE = BLOCKS.register("woodworking_table", () -> new WoodworkingTableBlock(
                     BlockBehaviour.Properties.of()
                             .noOcclusion()
                             .sound(SoundType.WOOD)
@@ -642,7 +548,7 @@ public interface ModBlocks {
                     Block.box(1, 0, 0, 16, 16, 16),
                     Block.box(0, 0, 0, 15, 16, 16)));
 
-    RegistryObject<Block> LONG_STORAGE_TABLE = BLOCKS.register("long_storage_table", () -> new AnimatedOneByThreeBlock(
+    RegistryObject<Block> LONG_STORAGE_TABLE = BLOCKS.register("long_storage_table", () -> new LongStorageTableBlock(
                     BlockBehaviour.Properties.of()
                             .noOcclusion()
                             .sound(SoundType.WOOD)
@@ -652,14 +558,14 @@ public interface ModBlocks {
                     Block.box(0, 0, 0, 16, 15, 16),
                     Block.box(0, 0, 0, 15, 15, 16)));
 
-    RegistryObject<Block> EDGED_CHALKBOARD = BLOCKS.register("edged_chalkboard", () -> new AnimatedTwoByThreeVerticalBlock(
+    RegistryObject<Block> EDGED_CHALKBOARD = BLOCKS.register("edged_chalkboard", () -> new AnimatedWallPanelBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .sound(SoundType.WOOD)
                     .strength(2f, 10f),
             Block.box(0, 0, 13, 16, 16, 16)));
 
-    RegistryObject<Block> CUPBOARD = BLOCKS.register("cupboard", () -> new TwoByThreeVerticalDecorationBlock(
+    RegistryObject<Block> CUPBOARD = BLOCKS.register("cupboard", () -> new WallPanelBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()
@@ -669,7 +575,7 @@ public interface ModBlocks {
                     .strength(2f, 10f),
             Block.box(0, 0, 12, 16, 16, 16)));
 
-    RegistryObject<Block> FIREPLACE_DECORATION = BLOCKS.register("fireplace_decoration", () -> new TwoByThreeVerticalDecorationBlock(
+    RegistryObject<Block> FIREPLACE_DECORATION = BLOCKS.register("fireplace_decoration", () -> new WallPanelBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .sound(SoundType.WOOD)
@@ -682,20 +588,6 @@ public interface ModBlocks {
             Shapes.or(Block.box(0, 0, 9, 16, 16, 16), Block.box(0, 10, 2, 16, 16, 16)),
             Shapes.or(Block.box(1, 0, 9, 16, 16, 16), Block.box(0, 10, 2, 16, 16, 16))));
 
-    RegistryObject<BlockEntityType<SimpleAnimatedBlockEntity>> SIMPLE_ANIMATED_BE = BLOCK_ENTITIES.register(
-            "simple_animated", () -> BlockEntityType.Builder
-                    .of(SimpleAnimatedBlockEntity::new,
-                            LOUD_BUTTON.get(),
-                            GIFT_FROM_KAZI_MANOR.get(),
-                            KEY_UNDER_THE_LAKE.get(),
-                            LOW_CABINET_WITH_TABLECLOTH.get(),
-                            WOODEN_BARREL_BOOKSHELF.get(),
-                            WOODWORKING_TABLE.get(),
-                            LONG_STORAGE_TABLE.get(),
-                            EDGED_CHALKBOARD.get()
-                    ).build(null)
-    );
-
     RegistryObject<Block> OLD_ORGAN = BLOCKS.register("old_organ", () -> new OldOrganBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
@@ -704,9 +596,7 @@ public interface ModBlocks {
                     .strength(1f, 10f),
             Block.box(0, 0, 4, 16, 16, 16)));
 
-    RegistryObject<BlockEntityType<OldOrganBlockEntity>> OLD_ORGAN_BE = BLOCK_ENTITIES.register("old_organ", () -> BlockEntityType.Builder.of(OldOrganBlockEntity::new, OLD_ORGAN.get()).build(null));
-
-    RegistryObject<Block> LARGE_DINING_TABLE = BLOCKS.register("large_dining_table", () -> new ThreeByThreeDecorationBlock(
+    RegistryObject<Block> LARGE_DINING_TABLE = BLOCKS.register("large_dining_table", () -> new LargeDiningTableBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()

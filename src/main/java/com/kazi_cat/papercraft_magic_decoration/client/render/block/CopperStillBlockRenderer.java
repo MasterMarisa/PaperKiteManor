@@ -1,6 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.client.render.block;
 
-import com.kazi_cat.papercraft_magic_decoration.block.utility.CopperStillBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.CopperStillBlock;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.CopperStillBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;

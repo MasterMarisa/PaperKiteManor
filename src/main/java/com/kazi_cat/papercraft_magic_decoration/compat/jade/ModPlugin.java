@@ -1,11 +1,8 @@
 package com.kazi_cat.papercraft_magic_decoration.compat.jade;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.ChocolateInMoldBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.smeltable.*;
-import com.kazi_cat.papercraft_magic_decoration.block.utility.MochaPotBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.utility.PaperCuttingTableBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.utility.SporesCollectionPlateBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.food.*;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.*;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.CopperBartenderBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.KaziLuckyCatBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.compat.jade.block.*;
@@ -37,7 +34,7 @@ public class ModPlugin implements IWailaPlugin {
         registration.registerBlockComponent(SmeltableBlockComponent.INSTANCE, MangaMeatBlock.class);
         registration.registerBlockComponent(SmeltableBlockComponent.INSTANCE, MonsterSteakBlock.class);
         registration.registerBlockComponent(SmeltableBlockComponent.INSTANCE, SausageMaceWeaponBlock.class);
-        registration.registerBlockComponent(SmeltableBlockComponent.INSTANCE, TwoByOneSmeltableBlock.class);
+        registration.registerBlockComponent(SmeltableBlockComponent.INSTANCE, SalmonHeadBlock.class);
         registration.registerBlockComponent(PaperCuttingTableComponentProvider.INSTANCE, PaperCuttingTableBlock.class);
         registration.registerBlockComponent(MochaPotComponentProvider.INSTANCE, MochaPotBlock.class);
         registration.registerBlockComponent(SporesCollectionPlateComponentProvider.INSTANCE, SporesCollectionPlateBlock.class);
@@ -47,7 +44,7 @@ public class ModPlugin implements IWailaPlugin {
         registration.registerBlockIcon(SmeltableBlockComponent.INSTANCE, MangaMeatBlock.class);
         registration.registerBlockIcon(SmeltableBlockComponent.INSTANCE, MonsterSteakBlock.class);
         registration.registerBlockIcon(SmeltableBlockComponent.INSTANCE, SausageMaceWeaponBlock.class);
-        registration.registerBlockIcon(SmeltableBlockComponent.INSTANCE, TwoByOneSmeltableBlock.class);
+        registration.registerBlockIcon(SmeltableBlockComponent.INSTANCE, SalmonHeadBlock.class);
 
         registration.registerItemStorageClient(KaziLuckyCatComponentProvider.INSTANCE);
         registration.registerItemStorageClient(CopperBartenderComponentProvider.INSTANCE);

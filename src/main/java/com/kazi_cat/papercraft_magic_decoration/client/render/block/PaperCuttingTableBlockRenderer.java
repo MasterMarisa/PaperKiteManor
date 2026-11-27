@@ -1,5 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.client.render.block;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.blockentity.PaperCuttingTableBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,7 +17,7 @@ import software.bernie.geckolib.cache.object.BakedGeoModel;
 
 public class PaperCuttingTableBlockRenderer extends BaseGeoBlockRenderer<PaperCuttingTableBlockEntity> {
     public PaperCuttingTableBlockRenderer() {
-        super(ModBlocks.PAPER_CUTTING_TABLE_BE.get());
+        super(ModBlockEntities.PAPER_CUTTING_TABLE_BE.get());
     }
 
     @Override

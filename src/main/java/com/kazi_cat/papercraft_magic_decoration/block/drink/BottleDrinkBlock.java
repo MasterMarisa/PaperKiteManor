@@ -1,6 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.block.drink;
 
-import com.kazi_cat.papercraft_magic_decoration.block.decoration.PickableDecorationBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.base.decoration.PickableDecorationBlock;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.projectile.Projectile;

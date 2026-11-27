@@ -1,5 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.MixologyRecipe;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
@@ -54,7 +56,7 @@ public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBl
     protected int currentTick;
 
     public CopperBartenderBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.COPPER_BARTENDER_BE.get(), pos, state);
+        super(ModBlockEntities.COPPER_BARTENDER_BE.get(), pos, state);
     }
 
     public boolean tryShake(Level level) {

@@ -1,5 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
 import com.kazi_cat.papercraft_magic_decoration.datamap.data.SmeltableBlockData;
 import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
@@ -28,7 +30,7 @@ public class SmeltableBlockEntity extends BaseBlockEntity {
     }
 
     public SmeltableBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.SMELTABLE_BE.get(), pos, state);
+        super(ModBlockEntities.SMELTABLE_BE.get(), pos, state);
     }
 
     public void tick(Level level) {

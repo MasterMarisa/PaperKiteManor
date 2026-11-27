@@ -11,7 +11,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonWriter;
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
 import com.kazi_cat.papercraft_magic_decoration.api.block.SmeltableBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.smeltable.MangaMeatBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.food.MangaMeatBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.minecraft.Util;

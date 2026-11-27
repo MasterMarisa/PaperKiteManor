@@ -1,7 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.init.registry;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
-import com.kazi_cat.papercraft_magic_decoration.block.dispenser.SporesCollectionPlateBlockDispenseBehavior;
+import com.kazi_cat.papercraft_magic_decoration.block.behavior.SporesCollectionPlateBlockDispenseBehavior;
 import com.kazi_cat.papercraft_magic_decoration.block.drink.BoxedDrinkBlock;
 import com.kazi_cat.papercraft_magic_decoration.block.drink.DrinkBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.ModEntities;

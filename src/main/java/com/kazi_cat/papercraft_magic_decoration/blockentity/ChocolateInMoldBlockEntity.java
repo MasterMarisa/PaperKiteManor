@@ -1,6 +1,8 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.ChocolateInMoldBlock;
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
+import com.kazi_cat.papercraft_magic_decoration.block.food.ChocolateInMoldBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -20,7 +22,7 @@ public class ChocolateInMoldBlockEntity extends BaseBlockEntity {
     protected boolean cooling;
 
     public ChocolateInMoldBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.CHOCOLATE_IN_MOLD_BE.get(), pos, state);
+        super(ModBlockEntities.CHOCOLATE_IN_MOLD_BE.get(), pos, state);
     }
 
     public void tick(Level level) {

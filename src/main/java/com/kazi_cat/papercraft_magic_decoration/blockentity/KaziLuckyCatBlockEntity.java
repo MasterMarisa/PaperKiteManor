@@ -1,8 +1,9 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.inventory.container.KaziLuckyCatContainer;
-import com.kazi_cat.papercraft_magic_decoration.utils.AABBUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -11,7 +12,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
@@ -26,12 +26,7 @@ public class KaziLuckyCatBlockEntity extends SimpleAnimatedBlockEntity implement
     };
 
     public KaziLuckyCatBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.KAZI_LUCKY_CAT_BE.get(), pos, state);
-    }
-
-    @Override
-    public AABB getRenderBoundingBox() {
-        return AABBUtils.fromTo(worldPosition, worldPosition.above());
+        super(ModBlockEntities.KAZI_LUCKY_CAT_BE.get(), pos, state);
     }
 
     @Override
