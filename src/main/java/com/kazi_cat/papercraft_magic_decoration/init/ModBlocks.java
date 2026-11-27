@@ -25,7 +25,6 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.Collections;
 import java.util.List;
 
-@SuppressWarnings("deprecation")
 public interface ModBlocks {
     DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, PaperKiteManor.MOD_ID);
 
@@ -612,6 +611,38 @@ public interface ModBlocks {
                     .sound(SoundType.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(1f, 10f)));
+
+    RegistryObject<Block> PAINTING_NO1_BUNNY_MAID = BLOCKS.register("painting_no_1_bunny_maid", () -> new LargePaintingBlock(
+            BlockBehaviour.Properties.of()
+                    .noOcclusion()
+                    .sound(SoundType.WOOD)
+                    .strength(1f, 4f),
+            Block.box(0, 0, 14, 9, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(7, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 9, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(7, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 9, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(7, 0, 14, 16, 16, 16)
+    ));
+
+    RegistryObject<Block> PAINTING_NO2_AOAO = BLOCKS.register("painting_no_2_aoao", () -> new LargePaintingBlock(
+            BlockBehaviour.Properties.of()
+                    .noOcclusion()
+                    .sound(SoundType.WOOD)
+                    .strength(1f, 4f),
+            Block.box(0, 6, 14, 10, 16, 16),
+            Block.box(0, 6, 14, 16, 16, 16),
+            Block.box(6, 6, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 10, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(6, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 10, 10, 16),
+            Block.box(0, 0, 14, 16, 10, 16),
+            Block.box(6, 0, 14, 16, 10, 16)
+    ));
 
     RegistryObject<Block> VODKA = BLOCKS.register("vodka", () -> new Block(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GLASS).strength(1f, 10f).noOcclusion()));
     RegistryObject<Block> FIRE_WHISKEY = BLOCKS.register("fire_whiskey", () -> new Block(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GLASS).strength(1f, 10f).noOcclusion()));

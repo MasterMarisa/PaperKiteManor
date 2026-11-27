@@ -172,6 +172,20 @@ public class SingleItemRecipeProvider extends ModRecipeProvider {
                         200)
                 .unlockedBy("has_praline_cocoa_in_mold", has(ModItems.PRALINE_COCOA_IN_MOLD.get()))
                 .save(consumer, smeltingLoc(ModItems.MELTED_PRALINE_COCOA_IN_MOLD.get()));
+
+        SingleItemRecipeBuilder.stonecutting(
+                Ingredient.of(ModItems.DUSTY_PAINTING.get()),
+                RecipeCategory.DECORATIONS,
+                ModItems.PAINTING_NO1_BUNNY_MAID.get())
+                .unlockedBy("has_dusty_painting", has(ModItems.DUSTY_PAINTING.get()))
+                .save(consumer, stoneCuttingLoc(ModItems.PAINTING_NO1_BUNNY_MAID.get()));
+
+        SingleItemRecipeBuilder.stonecutting(
+                        Ingredient.of(ModItems.DUSTY_PAINTING.get()),
+                        RecipeCategory.DECORATIONS,
+                        ModItems.PAINTING_NO2_AOAO.get())
+                .unlockedBy("has_dusty_painting", has(ModItems.DUSTY_PAINTING.get()))
+                .save(consumer, stoneCuttingLoc(ModItems.PAINTING_NO2_AOAO.get()));
     }
 
     private ResourceLocation stoneCuttingLoc(Item item) {

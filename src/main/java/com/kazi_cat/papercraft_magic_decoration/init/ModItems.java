@@ -122,6 +122,8 @@ public interface ModItems {
     RegistryObject<Item> OLD_ORGAN = ITEMS.register("old_organ", () -> new GeoBlockItem(ModBlocks.OLD_ORGAN.get(), new Item.Properties()));
     RegistryObject<Item> LARGE_DINING_TABLE = ITEMS.register("large_dining_table", () -> new BlockItem(ModBlocks.LARGE_DINING_TABLE.get(), new Item.Properties()));
     RegistryObject<Item> RED_VELVET_CHAISE_LONGUE = ITEMS.register("red_velvet_chaise_longue", () -> new BlockItem(ModBlocks.RED_VELVET_CHAISE_LONGUE.get(), new Item.Properties()));
+    RegistryObject<Item> PAINTING_NO1_BUNNY_MAID = ITEMS.register("painting_no_1_bunny_maid", () -> new BlockItem(ModBlocks.PAINTING_NO1_BUNNY_MAID.get(), new Item.Properties()));
+    RegistryObject<Item> PAINTING_NO2_AOAO = ITEMS.register("painting_no_2_aoao", () -> new BlockItem(ModBlocks.PAINTING_NO2_AOAO.get(), new Item.Properties()));
 
     RegistryObject<Item> VODKA = ITEMS.register("vodka", () -> new BlockItem(ModBlocks.VODKA.get(), new Item.Properties()));
     RegistryObject<Item> FIRE_WHISKEY = ITEMS.register("fire_whiskey", () -> new BlockItem(ModBlocks.FIRE_WHISKEY.get(), new Item.Properties()));

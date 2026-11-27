@@ -10,7 +10,6 @@ import com.kazi_cat.papercraft_magic_decoration.client.render.block.CopperStillB
 import com.kazi_cat.papercraft_magic_decoration.client.render.block.PaperCuttingTableBlockRenderer;
 import com.kazi_cat.papercraft_magic_decoration.client.render.entity.*;
 import com.kazi_cat.papercraft_magic_decoration.compat.ponder.PonderCompat;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModEntities;
 import com.kazi_cat.papercraft_magic_decoration.inventory.container.*;
 import net.minecraft.client.gui.screens.MenuScreens;
