@@ -25,11 +25,12 @@ public class MochaPotItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         CompoundTag tag = BlockItem.getBlockEntityData(stack);
-        if (tag != null && tag.contains("result")) {
-            ItemStack itemStack = ItemStack.of(tag.getCompound("result"));
+        if (tag == null || !tag.contains("result")) {
+            return;
+        }
+        ItemStack itemStack = ItemStack.of(tag.getCompound("result"));
+        if (!itemStack.isEmpty()) {
             tooltip.add(itemStack.getHoverName().copy().withStyle(ChatFormatting.GRAY));
-        } else {
-            tooltip.add(ItemStack.EMPTY.getHoverName().copy().withStyle(ChatFormatting.GRAY));
         }
     }
 }

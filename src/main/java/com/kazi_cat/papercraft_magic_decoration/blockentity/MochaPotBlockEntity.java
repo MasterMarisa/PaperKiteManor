@@ -3,7 +3,6 @@ package com.kazi_cat.papercraft_magic_decoration.blockentity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 
 import com.kazi_cat.papercraft_magic_decoration.block.functional.MochaPotBlock;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import com.kazi_cat.papercraft_magic_decoration.init.tag.TagMod;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;
@@ -47,6 +46,9 @@ public class MochaPotBlockEntity extends BaseBlockEntity {
         }
 
         if (currentTick == 0) {
+            if (level.isClientSide) {
+                return;
+            }
             if (level instanceof ServerLevel serverLevel) {
                 Vec3 pos = worldPosition.getCenter();
                 serverLevel.sendParticles(ParticleTypes.GLOW, pos.x(), pos.y(), pos.z(),

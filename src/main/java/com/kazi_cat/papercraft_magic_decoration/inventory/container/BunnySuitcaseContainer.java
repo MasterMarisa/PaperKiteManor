@@ -13,19 +13,21 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 public class BunnySuitcaseContainer extends AbstractContainerMenu {
     public static final MenuType<BunnySuitcaseContainer> TYPE = IForgeMenuType.create(BunnySuitcaseContainer::new);
 
+    @Nullable
     protected final WhiteRabbitMaidEntity entity;
     protected final Level level;
 
-    public BunnySuitcaseContainer(int containerId, Inventory playerInv, WhiteRabbitMaidEntity entity) {
+    public BunnySuitcaseContainer(int containerId, Inventory playerInv, @Nullable WhiteRabbitMaidEntity entity) {
         super(ModContainers.BUNNY_SUITCASE_CONTAINER.get(), containerId);
         this.entity = entity;
         this.level = playerInv.player.level();
 
-        ItemStackHandler items = entity.getInventory();
+        ItemStackHandler items = entity != null ? entity.getInventory() : new ItemStackHandler(21);
         this.addSlot(new SlotItemHandler(items, 0, 26, 21));
         this.addSlot(new SlotItemHandler(items, 1, 44, 21));
         this.addSlot(new SlotItemHandler(items, 2, 62, 21));
@@ -56,7 +58,12 @@ public class BunnySuitcaseContainer extends AbstractContainerMenu {
     }
 
     public BunnySuitcaseContainer(int containerId, Inventory playerInv, FriendlyByteBuf extraData) {
-        this(containerId, playerInv, (WhiteRabbitMaidEntity) playerInv.player.level().getEntity(extraData.readVarInt()));
+        this(containerId, playerInv, resolveEntity(playerInv, extraData.readVarInt()));
+    }
+
+    @Nullable
+    private static WhiteRabbitMaidEntity resolveEntity(Inventory playerInv, int entityId) {
+        return playerInv.player.level().getEntity(entityId) instanceof WhiteRabbitMaidEntity maid ? maid : null;
     }
 
     @Override
@@ -84,6 +91,7 @@ public class BunnySuitcaseContainer extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.entity != null && this.entity.isAlive();
+        WhiteRabbitMaidEntity maid = this.entity;
+        return maid != null && maid.isAlive();
     }
 }

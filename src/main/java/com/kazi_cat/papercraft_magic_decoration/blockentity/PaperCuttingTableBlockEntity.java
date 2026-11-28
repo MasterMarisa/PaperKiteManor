@@ -4,7 +4,6 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 
 import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.PaperCuttingRecipe;
 import com.kazi_cat.papercraft_magic_decoration.entity.PaperTigerEntity;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModEntities;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
@@ -124,15 +123,15 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        if (tag.contains("content")) {
-            content = ItemStack.of(tag.getCompound("content"));
+        if (tag.contains(TAG_CONTENT)) {
+            content = ItemStack.of(tag.getCompound(TAG_CONTENT));
         }
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
-        tag.put("content", content.save(new CompoundTag()));
+        tag.put(TAG_CONTENT, content.save(new CompoundTag()));
     }
 
     public ItemStack getContent() { return this.content; }

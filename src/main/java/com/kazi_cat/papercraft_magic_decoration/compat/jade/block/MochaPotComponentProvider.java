@@ -19,12 +19,15 @@ public enum MochaPotComponentProvider implements IBlockComponentProvider {
         if (!(accessor.getBlockEntity() instanceof MochaPotBlockEntity mochaPot)) {
             return;
         }
+        if (mochaPot.getResult().isEmpty()) {
+            return;
+        }
         MutableComponent stackName = IDisplayHelper.get().stripColor(mochaPot.getResult().getHoverName());
         tooltip.add(stackName);
         int currentTick = mochaPot.getCurrentTick();
         if (currentTick > 0) {
             tooltip.add(Component.translatable("jade.papercraft_magic_decoration.mocha_pot.heat_time", currentTick / 20));
-        } else if (!mochaPot.getResult().isEmpty()) {
+        } else {
             tooltip.add(Component.translatable("jade.papercraft_magic_decoration.mocha_pot.heat_finished"));
         }
     }

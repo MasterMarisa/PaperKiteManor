@@ -216,6 +216,7 @@
   "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat": "咔吱招财猫",
   "config.jade.plugin_papercraft_magic_decoration.smeltable_block": "可熏烤方块",
   "config.jade.plugin_papercraft_magic_decoration.chocolate_in_mold": "模具中的巧克力",
+  "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat_parts": "咔吱招财猫",
   "jade.papercraft_magic_decoration.mocha_pot.heat_time" : "剩余加热时间: %d",
   "jade.papercraft_magic_decoration.mocha_pot.heat_finished" : "已完成加热",
   "jade.papercraft_magic_decoration.spores_collection_plate.empty" : "空",

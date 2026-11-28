@@ -4,6 +4,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 
+import java.util.EnumMap;
+import java.util.Map;
 import java.util.Objects;
 
 @FunctionalInterface
@@ -16,24 +18,18 @@ public interface PartFrame {
 
     static PartFrame horizontal(Direction facing) {
         requireHorizontal(facing);
-        return of(facing.getCounterClockWise(), Direction.UP, facing.getOpposite());
+        return Cache.HORIZONTAL[facing.get2DDataValue()];
     }
 
     static PartFrame standing(Direction facing) {
         requireHorizontal(facing);
-        return of(facing.getCounterClockWise(), facing.getOpposite(), Direction.UP);
+        return Cache.STANDING[facing.get2DDataValue()];
     }
 
     static PartFrame attach(Direction facing, AttachFace face) {
         requireHorizontal(facing);
         Objects.requireNonNull(face, "face");
-        Direction back = switch (face) {
-            case WALL -> facing.getOpposite();
-            case FLOOR -> Direction.UP;
-            case CEILING -> Direction.DOWN;
-        };
-        Direction up = face == AttachFace.WALL ? Direction.UP : facing.getOpposite();
-        return of(facing.getCounterClockWise(), up, back);
+        return Cache.ATTACH.get(face)[facing.get2DDataValue()];
     }
 
     static PartFrame of(Direction right, Direction up, Direction back) {
@@ -56,6 +52,36 @@ public interface PartFrame {
         Objects.requireNonNull(facing, "facing");
         if (facing.getAxis().isVertical()) {
             throw new IllegalArgumentException("facing must be horizontal, got " + facing);
+        }
+    }
+
+    final class Cache {
+        private static final PartFrame[] HORIZONTAL = new PartFrame[4];
+        private static final PartFrame[] STANDING = new PartFrame[4];
+        private static final Map<AttachFace, PartFrame[]> ATTACH = new EnumMap<>(AttachFace.class);
+
+        static {
+            for (Direction facing : Direction.Plane.HORIZONTAL) {
+                int index = facing.get2DDataValue();
+                HORIZONTAL[index] = of(facing.getCounterClockWise(), Direction.UP, facing.getOpposite());
+                STANDING[index] = of(facing.getCounterClockWise(), facing.getOpposite(), Direction.UP);
+            }
+            for (AttachFace face : AttachFace.values()) {
+                PartFrame[] frames = new PartFrame[4];
+                for (Direction facing : Direction.Plane.HORIZONTAL) {
+                    Direction back = switch (face) {
+                        case WALL -> facing.getOpposite();
+                        case FLOOR -> Direction.UP;
+                        case CEILING -> Direction.DOWN;
+                    };
+                    Direction up = face == AttachFace.WALL ? Direction.UP : facing.getOpposite();
+                    frames[facing.get2DDataValue()] = of(facing.getCounterClockWise(), up, back);
+                }
+                ATTACH.put(face, frames);
+            }
+        }
+
+        private Cache() {
         }
     }
 }

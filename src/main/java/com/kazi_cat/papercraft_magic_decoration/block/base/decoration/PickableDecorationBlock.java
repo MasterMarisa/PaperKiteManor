@@ -52,16 +52,18 @@ public class PickableDecorationBlock extends HorizontalDirectionalBlock implemen
             return InteractionResult.PASS;
         }
         if (!player.isSecondaryUseActive() && player.getMainHandItem().isEmpty()) {
-            for (var stack : pickupLoot.get()) {
-                ItemHandlerHelper.giveItemToPlayer(player, stack);
+            if (!level.isClientSide) {
+                for (var stack : pickupLoot.get()) {
+                    ItemHandlerHelper.giveItemToPlayer(player, stack);
+                }
+                SoundType soundType = state.getSoundType(level, pos, player);
+                SoundEvent sound = soundType.getPlaceSound();
+                level.playSound(
+                        player, pos, sound, SoundSource.BLOCKS,
+                        (soundType.getVolume() + 1) / 2f,
+                        soundType.getPitch() * 0.8f
+                );
             }
-            SoundType soundType = state.getSoundType(level, pos, player);
-            SoundEvent sound = soundType.getPlaceSound();
-            level.playSound(
-                    player, pos, sound, SoundSource.BLOCKS,
-                    (soundType.getVolume() + 1) / 2f,
-                    soundType.getPitch() * 0.8f
-            );
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
             return InteractionResult.SUCCESS;
         }

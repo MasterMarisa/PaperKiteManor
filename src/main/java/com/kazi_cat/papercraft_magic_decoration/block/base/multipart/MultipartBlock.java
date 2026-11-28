@@ -158,7 +158,8 @@ public abstract class MultipartBlock extends Block {
 
     @Override
     public void onBlockExploded(BlockState state, Level level, BlockPos pos, Explosion explosion) {
-        handleRemove(level, pos, state, null);
+        boolean drop = state.canDropFromExplosion(level, pos, explosion);
+        handleRemove(level, pos, state, drop, drop ? pos : null);
         super.onBlockExploded(state, level, pos, explosion);
     }
 
@@ -167,10 +168,15 @@ public abstract class MultipartBlock extends Block {
         return PushReaction.BLOCK;
     }
 
-    public void handleRemove(Level level, BlockPos pos, BlockState state, @Nullable Player player) {
-        boolean drop = !(player != null && player.isCreative());
+    public final void handleRemove(Level level, BlockPos pos, BlockState state, @Nullable Player player) {
+        handleRemove(level, pos, state, !(player != null && player.isCreative()), null);
+    }
+
+    protected void handleRemove(Level level, BlockPos pos, BlockState state, boolean drop, @Nullable BlockPos skipDrops) {
         for (BlockPos part : getOrderedParts(pos, state)) {
-            level.destroyBlock(part, drop);
+            if (!part.equals(skipDrops)) {
+                level.destroyBlock(part, drop);
+            }
         }
     }
 

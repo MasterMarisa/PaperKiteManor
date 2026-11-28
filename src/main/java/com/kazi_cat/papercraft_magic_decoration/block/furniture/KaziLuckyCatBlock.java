@@ -76,7 +76,7 @@ public class KaziLuckyCatBlock extends WaterloggedMultipartBlock implements Enti
             return List.of();
         }
         List<ItemStack> stacks = super.getDrops(state, params);
-        BlockEntity parameter = params.getParameter(LootContextParams.BLOCK_ENTITY);
+        BlockEntity parameter = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (parameter instanceof KaziLuckyCatBlockEntity be) {
             ItemStackHandler items = be.getItems();
             for (int i = 0; i < items.getSlots(); i++) {

@@ -56,8 +56,10 @@ public class SporesCollectionPlateBlock extends Block implements SimpleWaterlogg
         }
 
         if (state.getValue(FILLED) && player.getMainHandItem().is(Items.GLASS_BOTTLE)) {
-            player.getMainHandItem().shrink(1);
-            ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.VITALITY_SPORES.get().getDefaultInstance()).setPickUpDelay(0);
+            if (!level.isClientSide) {
+                player.getMainHandItem().shrink(1);
+                ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.VITALITY_SPORES.get().getDefaultInstance()).setPickUpDelay(0);
+            }
             level.setBlockAndUpdate(pos, state.setValue(FILLED, false));
             return InteractionResult.SUCCESS;
         }

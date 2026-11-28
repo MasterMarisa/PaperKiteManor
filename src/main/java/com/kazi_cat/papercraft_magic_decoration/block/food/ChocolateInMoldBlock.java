@@ -3,7 +3,6 @@ package com.kazi_cat.papercraft_magic_decoration.block.food;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 
 import com.kazi_cat.papercraft_magic_decoration.blockentity.ChocolateInMoldBlockEntity;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
@@ -71,8 +70,10 @@ public class ChocolateInMoldBlock extends HorizontalDirectionalBlock implements 
         }
 
         if (player.getMainHandItem().isEmpty() && !player.isSecondaryUseActive()) {
-            ItemHandlerHelper.giveItemToPlayer(player, Items.BUCKET.getDefaultInstance());
-            ItemHandlerHelper.giveItemToPlayer(player, chocolate.get().getDefaultInstance());
+            if (!level.isClientSide) {
+                ItemHandlerHelper.giveItemToPlayer(player, Items.BUCKET.getDefaultInstance());
+                ItemHandlerHelper.giveItemToPlayer(player, chocolate.get().getDefaultInstance());
+            }
             level.removeBlock(pos, false);
             return InteractionResult.SUCCESS;
         }
@@ -111,7 +112,7 @@ public class ChocolateInMoldBlock extends HorizontalDirectionalBlock implements 
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (!state.getValue(MELTED)) {
+        if (level.isClientSide || !state.getValue(MELTED)) {
             return null;
         }
         return createTickerHelper(blockEntityType, ModBlockEntities.CHOCOLATE_IN_MOLD_BE.get(),

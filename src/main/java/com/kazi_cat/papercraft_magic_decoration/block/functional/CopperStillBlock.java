@@ -89,6 +89,10 @@ public class CopperStillBlock extends WaterloggedMultipartBlock implements Entit
             return InteractionResult.PASS;
         }
 
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
         ItemStack itemInHand = player.getItemInHand(hand);
         switch (part) {
             case 0 -> {
@@ -140,7 +144,7 @@ public class CopperStillBlock extends WaterloggedMultipartBlock implements Entit
 
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
-        if (state.getValue(STATUS) != 2) {
+        if (level.isClientSide || state.getValue(STATUS) != 2) {
             return null;
         }
         return createTickerHelper(blockEntityType, ModBlockEntities.COPPER_STILL_BE.get(),
@@ -167,7 +171,7 @@ public class CopperStillBlock extends WaterloggedMultipartBlock implements Entit
         if (status == 2) {
             return stacks;
         }
-        BlockEntity parameter = params.getParameter(LootContextParams.BLOCK_ENTITY);
+        BlockEntity parameter = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (parameter instanceof CopperStillBlockEntity be) {
             ItemStackHandler items = be.getItems();
             for (int i = 0; i < items.getSlots(); i++) {

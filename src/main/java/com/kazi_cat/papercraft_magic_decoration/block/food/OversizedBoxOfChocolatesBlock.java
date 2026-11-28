@@ -27,6 +27,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
+@SuppressWarnings("deprecation")
 public class OversizedBoxOfChocolatesBlock extends WaterloggedMultipartBlock {
     public static final BooleanProperty OPENED = BooleanProperty.create("opened");
     public static final IntegerProperty CONTENT = IntegerProperty.create("content", 0, 3);
@@ -75,26 +76,34 @@ public class OversizedBoxOfChocolatesBlock extends WaterloggedMultipartBlock {
 
             int content = state.getValue(CONTENT);
             if (!player.isSecondaryUseActive() && itemInHand.isEmpty() && content != 0) {
-                ItemHandlerHelper.giveItemToPlayer(player, getChocolateItem(content));
+                if (!level.isClientSide) {
+                    ItemHandlerHelper.giveItemToPlayer(player, getChocolateItem(content));
+                }
                 level.setBlockAndUpdate(pos, state.setValue(CONTENT, 0));
                 return InteractionResult.SUCCESS;
             }
 
             if (!player.isSecondaryUseActive() && !itemInHand.isEmpty() && content == 0) {
                 if (itemInHand.is(ModItems.TRUFFLE_CHOCOLATE.get())) {
-                    itemInHand.shrink(1);
+                    if (!level.isClientSide) {
+                        itemInHand.shrink(1);
+                    }
                     level.setBlockAndUpdate(pos, state.setValue(CONTENT, 1));
                     return InteractionResult.SUCCESS;
                 }
 
                 if (itemInHand.is(ModItems.MILK_CHOCOLATE.get())) {
-                    itemInHand.shrink(1);
+                    if (!level.isClientSide) {
+                        itemInHand.shrink(1);
+                    }
                     level.setBlockAndUpdate(pos, state.setValue(CONTENT, 2));
                     return InteractionResult.SUCCESS;
                 }
 
                 if (itemInHand.is(ModItems.PRALINE_CHOCOLATE.get())) {
-                    itemInHand.shrink(1);
+                    if (!level.isClientSide) {
+                        itemInHand.shrink(1);
+                    }
                     level.setBlockAndUpdate(pos, state.setValue(CONTENT, 3));
                     return InteractionResult.SUCCESS;
                 }
@@ -128,8 +137,7 @@ public class OversizedBoxOfChocolatesBlock extends WaterloggedMultipartBlock {
     }
 
     @Override
-    public void handleRemove(Level level, BlockPos pos, BlockState state, @Nullable Player player) {
-        boolean drop = !(player != null && player.isCreative());
+    protected void handleRemove(Level level, BlockPos pos, BlockState state, boolean drop, @Nullable BlockPos skipDrops) {
         List<BlockPos> parts = getOrderedParts(pos, state);
 
         if (drop && !state.getValue(OPENED)) {
@@ -143,7 +151,9 @@ public class OversizedBoxOfChocolatesBlock extends WaterloggedMultipartBlock {
         }
 
         for (BlockPos part : parts) {
-            level.destroyBlock(part, drop);
+            if (!part.equals(skipDrops)) {
+                level.destroyBlock(part, drop);
+            }
         }
     }
 

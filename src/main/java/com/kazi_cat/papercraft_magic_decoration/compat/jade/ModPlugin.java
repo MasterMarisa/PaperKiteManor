@@ -1,6 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.compat.jade;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
+import com.kazi_cat.papercraft_magic_decoration.block.furniture.KaziLuckyCatBlock;
 import com.kazi_cat.papercraft_magic_decoration.block.food.*;
 import com.kazi_cat.papercraft_magic_decoration.block.functional.*;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.CopperBartenderBlockEntity;
@@ -21,6 +22,7 @@ public class ModPlugin implements IWailaPlugin {
     public static final ResourceLocation SPORES_COLLECTION_PLATE = PaperKiteManor.modLoc("spores_collection_plate");
     public static final ResourceLocation COPPER_BARTENDER = PaperKiteManor.modLoc("copper_bartender");
     public static final ResourceLocation CHOCOLATE_IN_MOLD = PaperKiteManor.modLoc("chocolate_in_mold");
+    public static final ResourceLocation KAZI_LUCKY_CAT_PARTS = PaperKiteManor.modLoc("kazi_lucky_cat_parts");
 
     @Override
     public void register(IWailaCommonRegistration registration) {
@@ -39,6 +41,7 @@ public class ModPlugin implements IWailaPlugin {
         registration.registerBlockComponent(MochaPotComponentProvider.INSTANCE, MochaPotBlock.class);
         registration.registerBlockComponent(SporesCollectionPlateComponentProvider.INSTANCE, SporesCollectionPlateBlock.class);
         registration.registerBlockComponent(ChocolateInMoldComponentProvider.INSTANCE, ChocolateInMoldBlock.class);
+        registration.registerBlockComponent(KaziLuckyCatPartComponent.INSTANCE, KaziLuckyCatBlock.class);
 
         registration.registerBlockIcon(SmeltableBlockComponent.INSTANCE, ChunkySalmonBlock.class);
         registration.registerBlockIcon(SmeltableBlockComponent.INSTANCE, MangaMeatBlock.class);

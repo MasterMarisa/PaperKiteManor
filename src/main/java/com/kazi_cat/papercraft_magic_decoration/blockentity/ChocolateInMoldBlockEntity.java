@@ -1,9 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
-
 import com.kazi_cat.papercraft_magic_decoration.block.food.ChocolateInMoldBlock;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -37,6 +35,9 @@ public class ChocolateInMoldBlockEntity extends BaseBlockEntity {
         if (cooling) {
             spawnCooldownParticles(level);
             progress++;
+            if (progress % 20 == 0) {
+                setChanged();
+            }
             if (progress >= cooldownTime) {
                 if (level instanceof ServerLevel serverLevel) {
                     Vec3 particlePos = worldPosition.getCenter();

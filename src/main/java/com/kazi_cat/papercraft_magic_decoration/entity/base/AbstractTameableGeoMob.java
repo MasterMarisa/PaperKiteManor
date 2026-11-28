@@ -122,18 +122,24 @@ public abstract class AbstractTameableGeoMob extends TamableAnimal implements Ge
         }
 
         if (!this.isTame()) {
+            if (this.level().isClientSide()) {
+                return InteractionResult.SUCCESS;
+            }
             this.usePlayerItem(player, hand, stack);
             if (this.random.nextInt(TAME_CHANCE_DENOMINATOR) == 0 && !ForgeEventFactory.onAnimalTame(this, player)) {
                 this.tame(player);
                 this.level().broadcastEntityEvent(this, EVENT_TAMED);
+                this.setPersistenceRequired();
             } else {
                 this.level().broadcastEntityEvent(this, EVENT_TAME_FAILED);
             }
-            this.setPersistenceRequired();
             return InteractionResult.SUCCESS;
         }
 
         if (this.isOwnedBy(player) && this.getHealth() < this.getMaxHealth()) {
+            if (this.level().isClientSide()) {
+                return InteractionResult.SUCCESS;
+            }
             this.usePlayerItem(player, hand, stack);
             this.heal(FEED_HEAL_AMOUNT);
             EntityParticles.hearts(this);

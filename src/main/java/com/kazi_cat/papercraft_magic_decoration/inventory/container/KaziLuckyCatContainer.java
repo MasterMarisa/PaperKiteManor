@@ -3,6 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.inventory.container;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.KaziLuckyCatBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModContainers;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -15,21 +16,21 @@ import net.minecraft.world.level.Level;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.items.ItemStackHandler;
 import net.minecraftforge.items.SlotItemHandler;
-
-import java.util.Objects;
+import org.jetbrains.annotations.Nullable;
 
 public class KaziLuckyCatContainer extends AbstractContainerMenu {
     public static final MenuType<KaziLuckyCatContainer> TYPE = IForgeMenuType.create(KaziLuckyCatContainer::new);
 
+    @Nullable
     protected final KaziLuckyCatBlockEntity blockEntity;
     protected final Level level;
 
-    public KaziLuckyCatContainer(int containerId, Inventory playerInv, KaziLuckyCatBlockEntity blockEntity) {
+    public KaziLuckyCatContainer(int containerId, Inventory playerInv, @Nullable KaziLuckyCatBlockEntity blockEntity) {
         super(ModContainers.KAZI_LUCKY_CAT_CONTAINER.get(), containerId);
         this.blockEntity = blockEntity;
         this.level = playerInv.player.level();
 
-        ItemStackHandler items = blockEntity.getItems();
+        ItemStackHandler items = blockEntity != null ? blockEntity.getItems() : new ItemStackHandler(11);
         this.addSlot(new SlotItemHandler(items, 0, 62, 7));
         this.addSlot(new SlotItemHandler(items, 1, 98, 7));
         this.addSlot(new SlotItemHandler(items, 2, 62, 25));
@@ -46,7 +47,12 @@ public class KaziLuckyCatContainer extends AbstractContainerMenu {
     }
 
     public KaziLuckyCatContainer(int containerId, Inventory playerInv, FriendlyByteBuf extraData) {
-        this(containerId, playerInv, (KaziLuckyCatBlockEntity) Objects.requireNonNull(playerInv.player.level().getBlockEntity(extraData.readBlockPos())));
+        this(containerId, playerInv, resolveBlockEntity(playerInv, extraData.readBlockPos()));
+    }
+
+    @Nullable
+    private static KaziLuckyCatBlockEntity resolveBlockEntity(Inventory playerInv, BlockPos pos) {
+        return playerInv.player.level().getBlockEntity(pos) instanceof KaziLuckyCatBlockEntity be ? be : null;
     }
 
     protected void addPlayerInv(Inventory playerInv) {
@@ -82,6 +88,7 @@ public class KaziLuckyCatContainer extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.blockEntity != null && stillValid(ContainerLevelAccess.create(level, blockEntity.getBlockPos()), player, ModBlocks.KAZI_LUCKY_CAT.get());
+        KaziLuckyCatBlockEntity be = this.blockEntity;
+        return be != null && stillValid(ContainerLevelAccess.create(level, be.getBlockPos()), player, ModBlocks.KAZI_LUCKY_CAT.get());
     }
 }

@@ -86,6 +86,9 @@ public class LobbyBoyBackpackContainer extends AbstractContainerMenu {
     }
 
     public void settle(int offerIndex, Player player) {
+        if (player.level().isClientSide()) {
+            return;
+        }
         if (!this.canPurchase(offerIndex) || this.entity == null) {
             return;
         }
@@ -96,6 +99,9 @@ public class LobbyBoyBackpackContainer extends AbstractContainerMenu {
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
+        if (player.level().isClientSide()) {
+            return ItemStack.EMPTY;
+        }
         Slot slot = this.slots.get(index);
         if (!slot.hasItem()) {
             return ItemStack.EMPTY;
@@ -153,7 +159,7 @@ public class LobbyBoyBackpackContainer extends AbstractContainerMenu {
     public void removed(Player player) {
         super.removed(player);
         ItemStack remaining = this.payment.removeItemNoUpdate(PAYMENT_SLOT);
-        if (!remaining.isEmpty()) {
+        if (!remaining.isEmpty() && !player.level().isClientSide()) {
             player.getInventory().placeItemBackInInventory(remaining);
         }
     }

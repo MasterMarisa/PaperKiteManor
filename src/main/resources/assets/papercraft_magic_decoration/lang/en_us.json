@@ -216,6 +216,7 @@
   "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat": "Kazi Lucky Cat",
   "config.jade.plugin_papercraft_magic_decoration.smeltable_block": "Smeltable Block",
   "config.jade.plugin_papercraft_magic_decoration.chocolate_in_mold": "Chocolate In Mold",
+  "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat_parts": "Kazi Lucky Cat",
   "jade.papercraft_magic_decoration.mocha_pot.heat_time": "Remaining heating time: %d",
   "jade.papercraft_magic_decoration.mocha_pot.heat_finished": "Heating completed",
   "jade.papercraft_magic_decoration.spores_collection_plate.empty": "Empty",

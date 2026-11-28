@@ -1,12 +1,10 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
-
 import com.google.common.collect.Lists;
 import com.kazi_cat.papercraft_magic_decoration.block.functional.CopperStillBlock;
 import com.kazi_cat.papercraft_magic_decoration.crafting.container.DistillationContainer;
 import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.DistillationRecipe;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
 import com.kazi_cat.papercraft_magic_decoration.init.tag.TagMod;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;

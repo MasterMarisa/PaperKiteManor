@@ -84,15 +84,17 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
             int count = state.getValue(this.countProperty);
             if (count < this.maxCount) {
                 level.setBlockAndUpdate(pos, state.cycle(this.countProperty));
-                SoundType soundType = state.getSoundType(level, pos, player);
-                SoundEvent sound = soundType.getPlaceSound();
-                level.playSound(
-                        player, pos, sound, SoundSource.BLOCKS,
-                        (soundType.getVolume() + 1) / 2f,
-                        soundType.getPitch() * 0.8f
-                );
-                if (!player.isCreative()) {
-                    itemInHand.shrink(1);
+                if (!level.isClientSide) {
+                    SoundType soundType = state.getSoundType(level, pos, player);
+                    SoundEvent sound = soundType.getPlaceSound();
+                    level.playSound(
+                            player, pos, sound, SoundSource.BLOCKS,
+                            (soundType.getVolume() + 1) / 2f,
+                            soundType.getPitch() * 0.8f
+                    );
+                    if (!player.isCreative()) {
+                        itemInHand.shrink(1);
+                    }
                 }
                 return InteractionResult.SUCCESS;
             }
@@ -113,7 +115,9 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
             } else {
                 level.removeBlock(pos, false);
             }
-            ItemHandlerHelper.giveItemToPlayer(player, this.asItem().getDefaultInstance());
+            if (!level.isClientSide) {
+                ItemHandlerHelper.giveItemToPlayer(player, this.asItem().getDefaultInstance());
+            }
             return InteractionResult.SUCCESS;
         }
 

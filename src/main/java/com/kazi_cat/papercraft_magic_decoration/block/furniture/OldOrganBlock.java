@@ -4,7 +4,6 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 
 import com.kazi_cat.papercraft_magic_decoration.block.base.decoration.AnimatedWallPanelBlock;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.OldOrganBlockEntity;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundSource;

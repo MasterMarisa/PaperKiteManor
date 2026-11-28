@@ -3,7 +3,6 @@ package com.kazi_cat.papercraft_magic_decoration.block.functional;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 
 import com.kazi_cat.papercraft_magic_decoration.blockentity.MochaPotBlockEntity;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -63,6 +62,9 @@ public class MochaPotBlock extends HorizontalDirectionalBlock implements SimpleW
 
         ItemStack itemInHand = player.getMainHandItem();
         if (level.getBlockEntity(pos) instanceof MochaPotBlockEntity be) {
+            if (level.isClientSide) {
+                return InteractionResult.SUCCESS;
+            }
             if (be.takeOutProduct(level, player, itemInHand)) {
                 return InteractionResult.SUCCESS;
             }
@@ -113,7 +115,7 @@ public class MochaPotBlock extends HorizontalDirectionalBlock implements SimpleW
 
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        BlockEntity parameter = params.getParameter(LootContextParams.BLOCK_ENTITY);
+        BlockEntity parameter = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (parameter instanceof MochaPotBlockEntity be) {
             return Collections.singletonList(be.dropAsItem());
         }

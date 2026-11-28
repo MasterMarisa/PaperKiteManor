@@ -3,7 +3,6 @@ package com.kazi_cat.papercraft_magic_decoration.block.functional;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 
 import com.kazi_cat.papercraft_magic_decoration.blockentity.CopperBartenderBlockEntity;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -146,7 +145,7 @@ public class CopperBartenderBlock extends HorizontalDirectionalBlock implements 
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder lootParamsBuilder) {
         List<ItemStack> stacks = super.getDrops(state, lootParamsBuilder);
-        BlockEntity parameter = lootParamsBuilder.getParameter(LootContextParams.BLOCK_ENTITY);
+        BlockEntity parameter = lootParamsBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (parameter instanceof CopperBartenderBlockEntity bartender) {
             ItemStackHandler items = bartender.getItems();
             for (int i = 0; i < items.getSlots(); i++) {

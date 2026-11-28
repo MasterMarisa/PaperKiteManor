@@ -6,7 +6,6 @@ import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,9 +49,9 @@ public class MonsterSteakBlock extends SmeltableMultipartBlock {
     }
 
     @Override
-    public void handleRemove(Level level, BlockPos pos, BlockState state, @Nullable Player player) {
+    protected void handleRemove(Level level, BlockPos pos, BlockState state, boolean drop, @Nullable BlockPos skipDrops) {
         if (!SmeltableBlock.isCooked(state)) {
-            super.handleRemove(level, pos, state, player);
+            super.handleRemove(level, pos, state, drop, skipDrops);
         }
     }
 

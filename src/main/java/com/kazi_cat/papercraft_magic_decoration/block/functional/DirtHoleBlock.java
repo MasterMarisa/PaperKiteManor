@@ -69,7 +69,7 @@ public class DirtHoleBlock extends Block implements EntityBlock {
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder lootParamsBuilder) {
         List<ItemStack> stacks = super.getDrops(state, lootParamsBuilder);
-        BlockEntity parameter = lootParamsBuilder.getParameter(LootContextParams.BLOCK_ENTITY);
+        BlockEntity parameter = lootParamsBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (parameter instanceof DirtHoleBlockEntity be) {
             ItemStackHandler items = be.getItems();
             for (int i = 0; i < items.getSlots(); i++) {

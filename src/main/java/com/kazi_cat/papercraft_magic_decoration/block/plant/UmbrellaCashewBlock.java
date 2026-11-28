@@ -61,7 +61,9 @@ public class UmbrellaCashewBlock extends HorizontalDirectionalBlock implements S
         }
 
         if (state.getValue(MATURE) && player.getItemInHand(hand).isEmpty()) {
-            ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.GLOW_CASHEWS.get().getDefaultInstance()).setPickUpDelay(0);
+            if (!level.isClientSide) {
+                ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.GLOW_CASHEWS.get().getDefaultInstance()).setPickUpDelay(0);
+            }
             level.setBlockAndUpdate(pos, state.setValue(MATURE, false));
             return InteractionResult.SUCCESS;
         }

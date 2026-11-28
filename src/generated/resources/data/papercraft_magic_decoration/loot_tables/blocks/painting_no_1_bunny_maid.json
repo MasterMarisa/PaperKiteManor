@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "papercraft_magic_decoration:painting_no_1_bunny_maid"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "papercraft_magic_decoration:blocks/painting_no_1_bunny_maid"
+}

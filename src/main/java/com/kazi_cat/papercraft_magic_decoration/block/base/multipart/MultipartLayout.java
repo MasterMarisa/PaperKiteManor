@@ -13,14 +13,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public final class MultipartLayout {
+    private static final int MAX_CACHED_FRAMES = 32;
+
     private final int partCount;
     private final int anchor;
     private final int defaultPart;
     private final List<BlockPos> offsets;
     private final Map<BlockPos, Integer> index;
     private final Map<Integer, Set<Integer>> adjacency;
+    private final Map<PartFrame, List<BlockPos>> relativeParts = new ConcurrentHashMap<>();
+    private final Map<PartFrame, AABB> anchorBounds = new ConcurrentHashMap<>();
 
     private MultipartLayout(int partCount, int anchor, int defaultPart, List<BlockPos> offsets) {
         this.partCount = partCount;
@@ -88,9 +93,10 @@ public final class MultipartLayout {
         Objects.requireNonNull(anyPos, "anyPos");
         Objects.requireNonNull(frame, "frame");
         BlockPos anchorPos = anchorPos(anyPos, part, frame);
+        List<BlockPos> relative = relativeParts(frame);
         List<BlockPos> parts = new ArrayList<>(partCount);
-        for (BlockPos offset : offsets) {
-            parts.add(anchorPos.offset(frame.toWorld(offset)));
+        for (BlockPos offset : relative) {
+            parts.add(anchorPos.offset(offset));
         }
         return parts;
     }
@@ -98,16 +104,45 @@ public final class MultipartLayout {
     public AABB bounds(BlockPos anyPos, int part, PartFrame frame) {
         Objects.requireNonNull(anyPos, "anyPos");
         Objects.requireNonNull(frame, "frame");
-        BlockPos anchorPos = anchorPos(anyPos, part, frame);
+        return anchorBounds(frame).move(anchorPos(anyPos, part, frame));
+    }
 
+    private List<BlockPos> relativeParts(PartFrame frame) {
+        List<BlockPos> cached = relativeParts.get(frame);
+        if (cached != null) {
+            return cached;
+        }
+        List<BlockPos> computed = new ArrayList<>(partCount);
+        for (BlockPos offset : offsets) {
+            computed.add(frame.toWorld(offset));
+        }
+        List<BlockPos> result = List.copyOf(computed);
+        if (relativeParts.size() < MAX_CACHED_FRAMES) {
+            relativeParts.put(frame, result);
+        }
+        return result;
+    }
+
+    private AABB anchorBounds(PartFrame frame) {
+        AABB cached = anchorBounds.get(frame);
+        if (cached != null) {
+            return cached;
+        }
+        AABB computed = computeAnchorBounds(frame);
+        if (anchorBounds.size() < MAX_CACHED_FRAMES) {
+            anchorBounds.put(frame, computed);
+        }
+        return computed;
+    }
+
+    private AABB computeAnchorBounds(PartFrame frame) {
         int minX = Integer.MAX_VALUE;
         int minY = Integer.MAX_VALUE;
         int minZ = Integer.MAX_VALUE;
         int maxX = Integer.MIN_VALUE;
         int maxY = Integer.MIN_VALUE;
         int maxZ = Integer.MIN_VALUE;
-        for (BlockPos offset : offsets) {
-            BlockPos pos = anchorPos.offset(frame.toWorld(offset));
+        for (BlockPos pos : relativeParts(frame)) {
             minX = Math.min(minX, pos.getX());
             minY = Math.min(minY, pos.getY());
             minZ = Math.min(minZ, pos.getZ());

@@ -1,8 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
-
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.inventory.container.DirtHoleContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;

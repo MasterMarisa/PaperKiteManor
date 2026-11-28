@@ -52,6 +52,10 @@ public class PaperCuttingTableBlock extends HorizontalDirectionalBlock implement
             return InteractionResult.PASS;
         }
 
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
+
         ItemStack itemInHand = player.getItemInHand(hand);
         if (!itemInHand.isEmpty()) {
             if (table.cut(player, itemInHand, hand)) {
@@ -107,7 +111,7 @@ public class PaperCuttingTableBlock extends HorizontalDirectionalBlock implement
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder lootParamsBuilder) {
         List<ItemStack> stacks = super.getDrops(state, lootParamsBuilder);
-        BlockEntity parameter = lootParamsBuilder.getParameter(LootContextParams.BLOCK_ENTITY);
+        BlockEntity parameter = lootParamsBuilder.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (parameter instanceof PaperCuttingTableBlockEntity table) {
             if (!table.getContent().isEmpty()) {
                 stacks.add(table.getContent());

@@ -96,6 +96,8 @@ public class BlockLootTables extends BlockLootSubProvider {
         dropSelf(ModBlocks.OLD_ORGAN.get());
         dropSelf(ModBlocks.LARGE_DINING_TABLE.get());
         dropSelf(ModBlocks.RED_VELVET_CHAISE_LONGUE.get());
+        dropSelf(ModBlocks.PAINTING_NO1_BUNNY_MAID.get());
+        dropSelf(ModBlocks.PAINTING_NO2_AOAO.get());
 
         dropOther(ModBlocks.DIRT_HOLE.get(), Items.DIRT);
         dropOther(ModBlocks.COFFEE_PASTINACA_SATIVA.get(), ModItems.COFFEE_FRUIT.get());

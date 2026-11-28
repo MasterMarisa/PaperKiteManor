@@ -130,8 +130,14 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
-    implementation fg.deobf("curse.maven:kaleidoscope-cookery-1309203:7966280")
-    implementation fg.deobf("curse.maven:kaleidoscope-tavern-1475175:7785541")
+    // Kaleidoscope Cookery
+    implementation fg.deobf("maven.modrinth:v17FatAc:Jtm73Mqn")
+
+    // Kaleidoscope Tavern
+    implementation fg.deobf("maven.modrinth:r9RZvhiJ:mUnU2u9e")
+
+    // geckolib
+    implementation fg.deobf("curse.maven:geckolib-388172:7553267")
 
     // JEI
     compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:${jei_version}")
@@ -146,10 +152,7 @@ dependencies {
     runtimeOnly fg.deobf("maven.modrinth:create:1.20.1-6.0.6")
 
     // Patchouli
-    implementation "curse.maven:patchouli-306770:6842247"
-
-    // geckolib
-    implementation fg.deobf("curse.maven:geckolib-388172:7553267")
+    runtimeOnly "curse.maven:patchouli-306770:6842247"
 }
 
 tasks.named('processResources', ProcessResources).configure {

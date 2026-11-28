@@ -62,7 +62,7 @@ public class TemplateSaplingBlock extends SaplingBlock {
             }
 
             int xRadius = Mth.ceil(template.getSize().getX() / 2D);
-            int zRadius = Mth.ceil(template.getSize().getX() / 2D);
+            int zRadius = Mth.ceil(template.getSize().getZ() / 2D);
             for (int y = data.crownHeight; y < template.getSize().getY(); y++) {
                 for (int x = -xRadius; x <= xRadius; x++) {
                     for (int z = -zRadius; z <= zRadius; z++) {
