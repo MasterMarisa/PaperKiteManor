@@ -8,13 +8,11 @@ import com.kazi_cat.papercraft_magic_decoration.datagen.recipe.ModRecipeGenerato
 import com.kazi_cat.papercraft_magic_decoration.datagen.sound.SoundDefinitionsGenerator;
 import com.kazi_cat.papercraft_magic_decoration.datagen.tag.TagBlock;
 import com.kazi_cat.papercraft_magic_decoration.datagen.tag.TagItem;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.minecraft.core.HolderLookup;
 
-@Mod.EventBusSubscriber(modid = PaperKiteManor.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+
 public class DataGenerators {
-    @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {
         var generator = event.getGenerator();
         var registries = event.getLookupProvider();
@@ -25,8 +23,8 @@ public class DataGenerators {
         var block = vanillaPack.addProvider(packOutput -> new TagBlock(packOutput, registries, helper));
         vanillaPack.addProvider(packOutput -> new TagItem(packOutput, registries, block.contentsGetter(), helper));
 
-        generator.addProvider(event.includeServer(), new LootTableGenerator(pack));
-        generator.addProvider(event.includeServer(), new ModRecipeGenerator(pack));
+        generator.addProvider(event.includeServer(), new LootTableGenerator(pack, event.getLookupProvider()));
+        generator.addProvider(event.includeServer(), new ModRecipeGenerator(pack, event.getLookupProvider()));
         generator.addProvider(event.includeClient(), new BlockModelGenerator(pack, helper));
         generator.addProvider(event.includeClient(), new BlockStateGenerator(pack, helper));
         generator.addProvider(event.includeClient(), new ItemModelGenerator(pack, helper));

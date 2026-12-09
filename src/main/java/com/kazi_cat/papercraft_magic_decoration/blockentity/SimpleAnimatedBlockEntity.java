@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -30,7 +31,6 @@ public class SimpleAnimatedBlockEntity extends BaseBlockEntity implements GeoBlo
         return true;
     }
 
-    @Override
     public AABB getRenderBoundingBox() {
         if (this.getBlockState().getBlock() instanceof ICustomRenderBoundingBox provider) {
             return provider.getRenderBoundingBox(this.getBlockState(), this.worldPosition);

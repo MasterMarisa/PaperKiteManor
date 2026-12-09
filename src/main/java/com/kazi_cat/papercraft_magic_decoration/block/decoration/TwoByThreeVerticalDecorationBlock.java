@@ -35,6 +35,7 @@ public class TwoByThreeVerticalDecorationBlock extends MultipartBlock implements
 
     protected final EnumMap<Direction, VoxelShape>[] shapeMap;
 
+    @SuppressWarnings("this-escape")
     public TwoByThreeVerticalDecorationBlock(Properties properties, VoxelShape... shapes) {
         super(properties, 6);
         this.shapeMap = new EnumMap[shapes.length];

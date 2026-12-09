@@ -12,7 +12,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import org.apache.commons.compress.utils.Lists;
 
 import java.util.Arrays;
@@ -167,11 +168,11 @@ public class DrinkRegistry {
     }
 
     public static Item getItem(ResourceLocation name) {
-        return ForgeRegistries.ITEMS.getValue(name);
+        return BuiltInRegistries.ITEM.get(name);
     }
 
     public static Block getBlock(ResourceLocation name) {
-        return ForgeRegistries.BLOCKS.getValue(name);
+        return BuiltInRegistries.BLOCK.get(name);
     }
 
     public static final class DrinkData {

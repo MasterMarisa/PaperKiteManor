@@ -3,7 +3,7 @@
     "parent": "papercraft_magic_decoration:block/drink/kaleidoscope_whiskey_sour/handheld"
   },
   "gui_light": "front",
-  "loader": "forge:separate_transforms",
+  "loader": "neoforge:separate_transforms",
   "perspectives": {
     "fixed": {
       "parent": "minecraft:item/generated",

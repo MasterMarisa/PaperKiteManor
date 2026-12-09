@@ -14,9 +14,11 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 
 import javax.annotation.ParametersAreNonnullByDefault;
+import net.minecraft.data.recipes.RecipeCategory;
 
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
@@ -70,7 +72,7 @@ public class ModJeiPlugin implements IModPlugin {
     }
 
     private void registerSimpleItemInfo(IRecipeRegistration registration, Item item) {
-        ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(item);
+        ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(item);
         if (itemKey == null) {
             return;
         }

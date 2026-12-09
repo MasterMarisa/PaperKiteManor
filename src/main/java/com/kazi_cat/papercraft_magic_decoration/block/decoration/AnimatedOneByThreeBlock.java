@@ -9,6 +9,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -30,6 +31,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -46,6 +48,7 @@ public class AnimatedOneByThreeBlock extends MultipartBlock implements SimpleWat
 
     protected final EnumMap<Direction, VoxelShape>[] shapeMap;
 
+    @SuppressWarnings("this-escape")
     public AnimatedOneByThreeBlock(Properties properties, VoxelShape... shapes) {
         super(properties, 3);
         this.shapeMap = new EnumMap[shapes.length];
@@ -64,8 +67,7 @@ public class AnimatedOneByThreeBlock extends MultipartBlock implements SimpleWat
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos,
-                                 Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.getItemInHand(hand).isEmpty()) {
             Direction facing = state.getValue(FACING);
             BlockPos ep = switch (state.getValue(partProperty)) {
@@ -76,12 +78,12 @@ public class AnimatedOneByThreeBlock extends MultipartBlock implements SimpleWat
             };
             if (level.getBlockEntity(ep) instanceof SimpleAnimatedBlockEntity be) {
                 if (be.triggerAnimation()) {
-                    return InteractionResult.SUCCESS;
+                    return net.minecraft.world.ItemInteractionResult.SUCCESS;
                 }
             }
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

@@ -5,6 +5,7 @@ import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -32,9 +33,22 @@ import java.util.List;
 
 @SuppressWarnings("deprecation")
 public class PaperCuttingTableBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
+    public static final com.mojang.serialization.MapCodec<PaperCuttingTableBlock> CODEC = simpleCodec(PaperCuttingTableBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+
+
+    public PaperCuttingTableBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final EnumMap<Direction, VoxelShape> SHAPES = VoxelShapeUtils.horizontalShapes(Block.box(0, 0, 0, 16, 15, 16));
 
+    @SuppressWarnings("this-escape")
     public PaperCuttingTableBlock() {
         super(BlockBehaviour.Properties.of()
                 .noOcclusion()
@@ -47,27 +61,27 @@ public class PaperCuttingTableBlock extends HorizontalDirectionalBlock implement
     }
 
     @Override
-    public InteractionResult use(BlockState blockstate, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState blockstate, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof PaperCuttingTableBlockEntity table)) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        ItemStack itemInHand = player.getItemInHand(hand);
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         // 如果不是空手，尝试裁剪或放入材料
         if (!itemInHand.isEmpty()) {
             if (table.cut(player, itemInHand, hand)) {
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             } else if (table.putIngredient(level, player, itemInHand)) {
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (table.takeIngredient(level, player)) {
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 
-        return super.use(blockstate, level, pos, player, hand, hit);
+        return super.useItemOn(itemstack, blockstate, level, pos, player, hand, hit);
     }
 
     @Override

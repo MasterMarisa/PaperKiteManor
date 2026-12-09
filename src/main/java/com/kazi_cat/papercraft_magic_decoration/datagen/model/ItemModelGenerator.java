@@ -8,14 +8,16 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraftforge.client.model.generators.ItemModelBuilder;
-import net.minecraftforge.client.model.generators.ItemModelProvider;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 
 public class ItemModelGenerator extends ItemModelProvider {
+
     public ItemModelGenerator(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, PaperKiteManor.MOD_ID, existingFileHelper);
     }
@@ -31,7 +33,6 @@ public class ItemModelGenerator extends ItemModelProvider {
         basicItem(ModItems.CUBED_SAUSAGE.get());
         basicItem(ModItems.BREADED_RAW_CHICKEN.get());
         basicItem(ModItems.FRIED_CHICKEN_LEG.get());
-
         basicItem(ModItems.BOTTLE_OF_BLAZE_WHISKEY.get());
         basicItem(ModItems.BOTTLE_OF_FERRY_WHISKEY.get());
         basicItem(ModItems.BOTTLE_OF_FLY_WHISKEY.get());
@@ -86,17 +87,11 @@ public class ItemModelGenerator extends ItemModelProvider {
         basicItem(ModItems.PAPER_FOLD_TIGER.get());
         basicItem(ModItems.SALMON_HEAD.get());
         basicItem(ModItems.THE_FINISHING_TOUCH.get());
-
         handheldItem(ModItems.GARDEN_TROWEL.get());
-
-        withExistingParent("sausage_mace_weapon", modLoc("displaysettings/sausage_mace_weapon"))
-                .texture("layer0", "papercraft_magic_decoration:block/sausage_mace_weapon");
-        withExistingParent("raw_sausage_mace_weapon", modLoc("displaysettings/sausage_mace_weapon"))
-                .texture("layer0", "papercraft_magic_decoration:block/raw_sausage_mace_weapon");
-        withExistingParent("manga_meat", modLoc("displaysettings/manga_meat"))
-                .texture("layer0", "papercraft_magic_decoration:block/manga_meat_grill");
-        withExistingParent("raw_manga_meat", modLoc("displaysettings/manga_meat"))
-                .texture("layer0", "papercraft_magic_decoration:block/raw_manga_meat_grill");
+        withExistingParent("sausage_mace_weapon", modLoc("displaysettings/sausage_mace_weapon")).texture("layer0", "papercraft_magic_decoration:block/sausage_mace_weapon");
+        withExistingParent("raw_sausage_mace_weapon", modLoc("displaysettings/sausage_mace_weapon")).texture("layer0", "papercraft_magic_decoration:block/raw_sausage_mace_weapon");
+        withExistingParent("manga_meat", modLoc("displaysettings/manga_meat")).texture("layer0", "papercraft_magic_decoration:block/manga_meat_grill");
+        withExistingParent("raw_manga_meat", modLoc("displaysettings/manga_meat")).texture("layer0", "papercraft_magic_decoration:block/raw_manga_meat_grill");
         withExistingParent("bucket_of_fried_chicken", modLoc("block/bucket_of_fried_chicken"));
         withExistingParent("pack_of_guang_s", modLoc("block/drink/guang_s/count4_boxed"));
         withExistingParent("white_paper_block", modLoc("block/white_paper_block"));
@@ -149,44 +144,35 @@ public class ItemModelGenerator extends ItemModelProvider {
         withExistingParent("red_velvet_chaise_longue", modLoc("block/red_velvet_chaise_longue"));
         withExistingParent("vodka", modLoc("block/vodka"));
         withExistingParent("fire_whiskey", modLoc("block/fire_whiskey"));
-
         DrinkRegistry.DRINK_DATA_MAP.forEach((key, data) -> {
-            Item item = ForgeRegistries.ITEMS.getValue(key);
+            Item item = BuiltInRegistries.ITEM.get(key);
             if (item != null) {
-                switch (data.getItemModelType()) {
-                    case BASIC -> basicItem(item);
-                    case HANDHELD3D -> drinkItem(item);
+                switch(data.getItemModelType()) {
+                    case BASIC ->
+                        basicItem(item);
+                    case HANDHELD3D ->
+                        drinkItem(item);
                 }
             }
         });
     }
 
     public void handheldItem(Item item) {
-        ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(item);
+        ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(item);
         if (itemKey == null) {
             throw new IllegalArgumentException("Item not registered: " + Item.getId(item));
         }
-        getBuilder(itemKey.toString())
-                .parent(new ModelFile.UncheckedModelFile("item/handheld"))
-                .texture("layer0", new ResourceLocation(itemKey.getNamespace(), "item/" + itemKey.getPath()));
+        getBuilder(itemKey.toString()).parent(new ModelFile.UncheckedModelFile("item/handheld")).texture("layer0", ResourceLocation.fromNamespaceAndPath(itemKey.getNamespace(), "item/" + itemKey.getPath()));
     }
 
     public void drinkItem(Item item) {
-        ResourceLocation itemKey = ForgeRegistries.ITEMS.getKey(item);
+        ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(item);
         if (itemKey == null) {
             throw new IllegalArgumentException("Item not registered: " + Item.getId(item));
         }
         String name = itemKey.getPath();
-        ItemModelBuilder blockModel = new ItemModelBuilder(modLoc(name), this.existingFileHelper)
-                .parent(new ModelFile.UncheckedModelFile(modLoc("block/drink/%s/handheld".formatted(name))));
-        ItemModelBuilder flatModel = new ItemModelBuilder(modLoc(name), this.existingFileHelper)
-                .parent(new ModelFile.UncheckedModelFile("item/generated"))
-                .texture("layer0", modLoc("item/%s".formatted(name)));
-        getBuilder(name)
-                .guiLight(BlockModel.GuiLight.FRONT)
-                .customLoader(SeparateTransformsModelBuilder::begin).base(blockModel)
-                .perspective(ItemDisplayContext.GROUND, flatModel)
-                .perspective(ItemDisplayContext.GUI, flatModel)
-                .perspective(ItemDisplayContext.FIXED, flatModel);
+        ItemModelBuilder blockModel = new ItemModelBuilder(modLoc(name), this.existingFileHelper).parent(new ModelFile.UncheckedModelFile(modLoc("block/drink/%s/handheld".formatted(name))));
+        ItemModelBuilder flatModel = new ItemModelBuilder(modLoc(name), this.existingFileHelper).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", modLoc("item/%s".formatted(name)));
+        getBuilder(name).guiLight(BlockModel.GuiLight.FRONT).customLoader(SeparateTransformsModelBuilder::begin).base(blockModel).perspective(ItemDisplayContext.GROUND, flatModel).perspective(ItemDisplayContext.GUI, flatModel).perspective(ItemDisplayContext.FIXED, flatModel);
     }
 }

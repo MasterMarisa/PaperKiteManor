@@ -6,8 +6,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ShearsItem;
@@ -17,8 +17,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+
 
 public class AmethystScissorsItem extends ShearsItem {
     public AmethystScissorsItem(Properties properties) {
@@ -34,7 +36,7 @@ public class AmethystScissorsItem extends ShearsItem {
         if (state.is(Blocks.BUDDING_AMETHYST)) {
             Player player = context.getPlayer();
             if (player != null && !player.isCreative()) {
-                context.getItemInHand().hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(context.getHand()));
+                context.getItemInHand().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             }
             level.playSound(context.getPlayer(), pos, SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.PLAYERS);
             level.destroyBlock(pos, false, context.getPlayer(), Block.UPDATE_ALL);
@@ -42,11 +44,11 @@ public class AmethystScissorsItem extends ShearsItem {
             return InteractionResult.SUCCESS;
         }
 
-        return level.getRecipeManager().getRecipeFor(ModRecipes.PAPERMAKING_RECIPE, new SimpleContainer(new ItemStack(state.getBlock().asItem())), level)
+        return level.getRecipeManager().getRecipeFor(ModRecipes.PAPERMAKING_RECIPE, new SingleRecipeInput(new ItemStack(state.getBlock().asItem())), level)
                 .map(recipe -> {
                     Player player = context.getPlayer();
                     if (player != null && !player.isCreative()) {
-                        context.getItemInHand().hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(context.getHand()));
+                        context.getItemInHand().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                     }
                     level.playSound(context.getPlayer(), pos, SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.PLAYERS);
                     level.destroyBlock(pos, false, context.getPlayer(), Block.UPDATE_ALL);

@@ -5,6 +5,7 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -30,7 +31,7 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
@@ -49,6 +50,7 @@ public class ChocolateInMoldBlock extends HorizontalDirectionalBlock implements 
 
     private final Supplier<Item> chocolate;
 
+    @SuppressWarnings("this-escape")
     public ChocolateInMoldBlock(Properties properties, Supplier<Item> chocolate) {
         super(properties);
         this.chocolate = chocolate;
@@ -62,20 +64,19 @@ public class ChocolateInMoldBlock extends HorizontalDirectionalBlock implements 
     public Supplier<Item> getChocolate() { return chocolate; }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (state.getValue(MELTED) || hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (player.getMainHandItem().isEmpty() && !player.isSecondaryUseActive()) {
             ItemHandlerHelper.giveItemToPlayer(player, Items.BUCKET.getDefaultInstance());
             ItemHandlerHelper.giveItemToPlayer(player, chocolate.get().getDefaultInstance());
             level.removeBlock(pos, false);
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

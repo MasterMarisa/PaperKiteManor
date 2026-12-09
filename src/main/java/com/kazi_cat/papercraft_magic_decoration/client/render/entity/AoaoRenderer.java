@@ -16,6 +16,7 @@ import software.bernie.geckolib.model.data.EntityModelData;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class AoaoRenderer extends GeoEntityRenderer<AoaoEntity> {
+    @SuppressWarnings("this-escape")
     public AoaoRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new RecordGeoModel<>(
                 PaperKiteManor.modLoc("geo/aoao.geo.json"),

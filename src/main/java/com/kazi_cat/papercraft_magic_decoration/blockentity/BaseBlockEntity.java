@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import javax.annotation.Nullable;
+import net.minecraft.core.HolderLookup;
+
 
 public abstract class BaseBlockEntity extends BlockEntity {
     public BaseBlockEntity(BlockEntityType<?> entityType, BlockPos pos, BlockState state) {
@@ -26,8 +28,8 @@ public abstract class BaseBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag() {
-        return this.saveWithoutMetadata();
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return this.saveWithoutMetadata(registries);
     }
 
     @Nullable

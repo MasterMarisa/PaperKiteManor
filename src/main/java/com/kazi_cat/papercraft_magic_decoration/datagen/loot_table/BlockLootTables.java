@@ -22,13 +22,15 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import net.minecraft.core.HolderLookup;
+
 
 public class BlockLootTables extends BlockLootSubProvider {
     public final Set<Block> knownBlocks = new HashSet<>();
 
-    public BlockLootTables() {
-        super(Set.of(), FeatureFlags.REGISTRY.allFlags());
-    }
+    public BlockLootTables(HolderLookup.Provider registries) {
+		super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
+	}
 
     @Override
     public void generate() {

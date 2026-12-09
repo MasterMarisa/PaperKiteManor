@@ -1,16 +1,15 @@
 package com.kazi_cat.papercraft_magic_decoration.effect;
 
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraftforge.common.ForgeMod;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class SilkyFeelEffect extends BaseEffect {
+    @SuppressWarnings("this-escape")
     public SilkyFeelEffect(int color) {
         super(color);
-        this.addAttributeModifier(
-                ForgeMod.STEP_HEIGHT_ADDITION.get(),
-                "7641666d-31e7-4b43-95ab-d186054516d1",
+        this.addAttributeModifier(Attributes.STEP_HEIGHT, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(com.kazi_cat.papercraft_magic_decoration.PaperKiteManor.MOD_ID, "7641666d_31e7_4b43_95ab_d186054516d1"),
                 0.5,
-                AttributeModifier.Operation.ADDITION
+                AttributeModifier.Operation.ADD_VALUE
         );
     }
 }

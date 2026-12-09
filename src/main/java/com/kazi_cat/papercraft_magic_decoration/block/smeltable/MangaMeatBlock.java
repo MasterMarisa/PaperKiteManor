@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -37,11 +38,19 @@ import java.util.EnumMap;
 
 @SuppressWarnings("deprecation")
 public class MangaMeatBlock extends HorizontalDirectionalBlock implements SmeltableBlock, SimpleWaterloggedBlock, EntityBlock {
+    public static final com.mojang.serialization.MapCodec<MangaMeatBlock> CODEC = simpleCodec(MangaMeatBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+
     public static final BooleanProperty HAS_BASE = BooleanProperty.create("has_base");
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private static final EnumMap<Direction, VoxelShape> SHAPES = VoxelShapeUtils.horizontalShapes(Block.box(0, 0, 1, 16, 14, 15));
 
+    @SuppressWarnings("this-escape")
     public MangaMeatBlock(Properties properties) {
         super(properties);
 
@@ -57,18 +66,17 @@ public class MangaMeatBlock extends HorizontalDirectionalBlock implements Smelta
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        ItemStack itemInHand = player.getItemInHand(hand);
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         if (hand != InteractionHand.MAIN_HAND || !itemInHand.isEmpty() || !state.getValue(HAS_BASE)) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (level.getBlockEntity(pos) instanceof SmeltableBlockEntity smeltableBE) {
-            return smeltableBE.flip(level, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+            return smeltableBE.flip(level, player) ? net.minecraft.world.ItemInteractionResult.SUCCESS : net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

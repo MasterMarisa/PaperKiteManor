@@ -16,6 +16,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.HolderLookup;
+
 
 public class MochaPotBlockEntity extends BaseBlockEntity {
     protected static final String TAG_RESULT = "result";
@@ -95,7 +97,7 @@ public class MochaPotBlockEntity extends BaseBlockEntity {
         ItemStack result = ModItems.MOCHA_POT.get().getDefaultInstance();
         if (!this.result.isEmpty()) {
             CompoundTag tag = new CompoundTag();
-            tag.put(TAG_RESULT, this.result.save(new CompoundTag()));
+            tag.put(TAG_RESULT, this.result.saveOptional(this.getLevel().registryAccess()));
             tag.putInt(TAG_CURRENT_TICK, this.currentTick);
             tag.putBoolean("boiled", getBlockState().getValue(MochaPotBlock.BOILED));
             BlockItem.setBlockEntityData(result, this.getType(), tag);
@@ -104,17 +106,17 @@ public class MochaPotBlockEntity extends BaseBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put(TAG_RESULT, this.result.save(new CompoundTag()));
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put(TAG_RESULT, this.result.saveOptional(registries));
         tag.putInt(TAG_CURRENT_TICK, this.currentTick);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains(TAG_RESULT)) {
-            this.result = ItemStack.of(tag.getCompound(TAG_RESULT));
+            this.result = ItemStack.parseOptional(registries, tag.getCompound(TAG_RESULT));
         }
         if (tag.contains(TAG_CURRENT_TICK)) {
             this.currentTick = tag.getInt(TAG_CURRENT_TICK);

@@ -3,25 +3,30 @@ package com.kazi_cat.papercraft_magic_decoration.datagen.recipe;
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 
 import java.util.Objects;
 import java.util.function.Consumer;
+import net.minecraft.core.HolderLookup;
+import java.util.concurrent.CompletableFuture;
+
+
 
 public class SingleItemRecipeProvider extends ModRecipeProvider {
-    public SingleItemRecipeProvider(PackOutput output) {
-        super(output);
+    public SingleItemRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> consumer) {
+    public void buildRecipes(RecipeOutput consumer) {
         SingleItemRecipeBuilder.stonecutting(
                         Ingredient.of(ModItems.KEY_UNDER_THE_LAKE.get()),
                         RecipeCategory.DECORATIONS,
@@ -175,10 +180,10 @@ public class SingleItemRecipeProvider extends ModRecipeProvider {
     }
 
     private ResourceLocation stoneCuttingLoc(Item item) {
-        return PaperKiteManor.modLoc("stonecutting/%s".formatted(Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item)).getPath()));
+        return PaperKiteManor.modLoc("stonecutting/%s".formatted(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)).getPath()));
     }
 
     private ResourceLocation smeltingLoc(Item item) {
-        return PaperKiteManor.modLoc("smelting/%s".formatted(Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item)).getPath()));
+        return PaperKiteManor.modLoc("smelting/%s".formatted(Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)).getPath()));
     }
 }

@@ -24,6 +24,10 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+
+
 
 public class PaperCuttingRecipeCategory implements IRecipeCategory<PaperCuttingRecipe> {
     public static final RecipeType<PaperCuttingRecipe> TYPE = RecipeType.create(PaperKiteManor.MOD_ID, "papercutting", PaperCuttingRecipe.class);
@@ -48,7 +52,7 @@ public class PaperCuttingRecipeCategory implements IRecipeCategory<PaperCuttingR
             return List.of();
         }
         List<PaperCuttingRecipe> paperCuttingRecipes = Lists.newArrayList();
-        paperCuttingRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.PAPERCUTTING_RECIPE));
+        paperCuttingRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.PAPERCUTTING_RECIPE).stream().map(RecipeHolder::value).toList());
         return paperCuttingRecipes;
     }
 
@@ -76,12 +80,10 @@ public class PaperCuttingRecipeCategory implements IRecipeCategory<PaperCuttingR
         return TITLE;
     }
 
-    @Override
     public int getWidth() {
         return WIDTH;
     }
 
-    @Override
     public int getHeight() {
         return HEIGHT;
     }

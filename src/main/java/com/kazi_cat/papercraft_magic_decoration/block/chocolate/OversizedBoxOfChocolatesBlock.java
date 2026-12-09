@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -28,14 +29,22 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.List;
+import net.minecraft.core.component.DataComponents;
 
 @SuppressWarnings("deprecation")
 public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements SimpleWaterloggedBlock {
+    public static final com.mojang.serialization.MapCodec<OversizedBoxOfChocolatesBlock> CODEC = simpleCodec(OversizedBoxOfChocolatesBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return CODEC;
+    }
+
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty OPENED = BooleanProperty.create("opened");
@@ -45,6 +54,7 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 14, 16);
     private static final String TAG_CONTENT = "content";
 
+    @SuppressWarnings("this-escape")
     public OversizedBoxOfChocolatesBlock(Properties properties) {
         super(properties, 6);
 
@@ -61,45 +71,44 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        ItemStack itemInHand = player.getMainHandItem();
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         if (state.getValue(OPENED)) {
             if (player.isSecondaryUseActive() && itemInHand.isEmpty()) {
                 for (var part : getOrderedParts(pos, state)) {
                     level.setBlockAndUpdate(part, level.getBlockState(part).setValue(OPENED, false));
                 }
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
 
             int content = state.getValue(CONTENT);
             if (!player.isSecondaryUseActive() && itemInHand.isEmpty() && content != 0) {
                 ItemHandlerHelper.giveItemToPlayer(player, getChocolateItem(content));
                 level.setBlockAndUpdate(pos, state.setValue(CONTENT, 0));
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
 
             if (!player.isSecondaryUseActive() && !itemInHand.isEmpty() && content == 0) {
                 if (itemInHand.is(ModItems.TRUFFLE_CHOCOLATE.get())) {
                     itemInHand.shrink(1);
                     level.setBlockAndUpdate(pos, state.setValue(CONTENT, 1));
-                    return InteractionResult.SUCCESS;
+                    return net.minecraft.world.ItemInteractionResult.SUCCESS;
                 }
 
                 if (itemInHand.is(ModItems.MILK_CHOCOLATE.get())) {
                     itemInHand.shrink(1);
                     level.setBlockAndUpdate(pos, state.setValue(CONTENT, 2));
-                    return InteractionResult.SUCCESS;
+                    return net.minecraft.world.ItemInteractionResult.SUCCESS;
                 }
 
                 if (itemInHand.is(ModItems.PRALINE_CHOCOLATE.get())) {
                     itemInHand.shrink(1);
                     level.setBlockAndUpdate(pos, state.setValue(CONTENT, 3));
-                    return InteractionResult.SUCCESS;
+                    return net.minecraft.world.ItemInteractionResult.SUCCESS;
                 }
             }
         } else {
@@ -107,11 +116,11 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
                 for (var part : getOrderedParts(pos, state)) {
                     level.setBlockAndUpdate(part, level.getBlockState(part).setValue(OPENED, true));
                 }
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -225,7 +234,7 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
     }
 
     public static int @Nullable [] getContent(ItemStack itemStack) {
-        CompoundTag tag = itemStack.getOrCreateTag();
+        CompoundTag tag = itemStack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
         if (tag.contains(TAG_CONTENT)) {
             return tag.getIntArray(TAG_CONTENT);
         }
@@ -233,6 +242,10 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
     }
 
     public static void setContent(ItemStack itemStack, int[] content) {
-        itemStack.getOrCreateTag().putIntArray(TAG_CONTENT, content);
+        {
+            net.minecraft.nbt.CompoundTag modporterCustomData = itemStack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+            modporterCustomData.putIntArray(TAG_CONTENT, content);
+            itemStack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(modporterCustomData));
+        }
     }
 }

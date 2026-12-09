@@ -10,6 +10,7 @@ import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -19,12 +20,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
+import net.neoforged.fml.common.EventBusSubscriber;
 
-@Mod.EventBusSubscriber(modid = PaperKiteManor.MOD_ID)
+@EventBusSubscriber(modid = PaperKiteManor.MOD_ID)
 public class RightClickEvent {
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
@@ -46,7 +48,7 @@ public class RightClickEvent {
                         .setValue(BlockStateProperties.WATERLOGGED, state.getValue(BlockStateProperties.WATERLOGGED))
                         .setValue(((VariantDecorationBlock) ModBlocks.TRAY_BLOCK.get()).getVariantProperty(), 1)
                         .setValue(BlockStateProperties.HORIZONTAL_FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING)));
-                itemInHand.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
+                itemInHand.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                 player.swing(hand);
                 event.setCancellationResult(InteractionResult.SUCCESS);
             }
@@ -58,7 +60,7 @@ public class RightClickEvent {
                 for (var part : sausageBlock.getOrderedParts(pos, state)) {
                     level.destroyBlock(part, false);
                 }
-                itemInHand.hurtAndBreak(1, player, (p) -> p.broadcastBreakEvent(hand));
+                itemInHand.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
                 player.swing(hand);
                 event.setCancellationResult(InteractionResult.SUCCESS);
             }

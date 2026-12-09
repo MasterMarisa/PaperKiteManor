@@ -13,6 +13,7 @@ import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -37,6 +38,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -49,6 +51,13 @@ import java.util.List;
 
 @SuppressWarnings("deprecation")
 public class SausageMaceWeaponBlock extends MultipartBlock implements SmeltableBlock, SimpleWaterloggedBlock, EntityBlock, ICustomRenderBoundingBox {
+    public static final com.mojang.serialization.MapCodec<SausageMaceWeaponBlock> CODEC = simpleCodec(SausageMaceWeaponBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return CODEC;
+    }
+
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<AttachFace> FACE = BlockStateProperties.ATTACH_FACE;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -63,6 +72,7 @@ public class SausageMaceWeaponBlock extends MultipartBlock implements SmeltableB
     private static final EnumMap<Direction, VoxelShape> SHAPE3F = VoxelShapeUtils.horizontalShapes(Block.box(1, 0, 1, 15, 8, 15));
     private static final EnumMap<Direction, VoxelShape> SHAPE3C = VoxelShapeUtils.horizontalShapes(Block.box(1, 8, 1, 15, 16, 15));
 
+    @SuppressWarnings("this-escape")
     public SausageMaceWeaponBlock(Properties properties) {
         super(properties, 4);
 
@@ -79,18 +89,17 @@ public class SausageMaceWeaponBlock extends MultipartBlock implements SmeltableB
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        ItemStack itemInHand = player.getItemInHand(hand);
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         if (hand != InteractionHand.MAIN_HAND || !itemInHand.isEmpty() || state.getValue(FACE) != AttachFace.WALL) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (getBlockEntity(level, state, pos) instanceof SmeltableBlockEntity smeltableBE) {
-            return smeltableBE.flip(level, player) ? InteractionResult.SUCCESS : InteractionResult.PASS;
+            return smeltableBE.flip(level, player) ? net.minecraft.world.ItemInteractionResult.SUCCESS : net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

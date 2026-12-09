@@ -1,7 +1,5 @@
 package com.kazi_cat.papercraft_magic_decoration.entity.projectile;
 
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -16,10 +14,8 @@ import net.minecraft.world.entity.projectile.ItemSupplier;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.NetworkHooks;
-
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public abstract class TeamedThrownProjectile extends AbstractArrow implements ItemSupplier {
     public TeamedThrownProjectile(EntityType<? extends TeamedThrownProjectile> type, Level world) {
@@ -34,10 +30,6 @@ public abstract class TeamedThrownProjectile extends AbstractArrow implements It
         super(type, entity, world);
     }
 
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 
     @Override
     protected void onHitBlock(BlockHitResult result) {

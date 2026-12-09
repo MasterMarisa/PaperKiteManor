@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -36,10 +37,23 @@ import java.util.List;
 
 @SuppressWarnings("deprecation")
 public class MochaPotBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
+    public static final com.mojang.serialization.MapCodec<MochaPotBlock> CODEC = simpleCodec(MochaPotBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+
+
+    public MochaPotBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty BOILED = BooleanProperty.create("boiled");
     private static final VoxelShape SHAPE = Block.box(4, 0, 4, 12, 12, 12);
 
+    @SuppressWarnings("this-escape")
     public MochaPotBlock() {
         super(BlockBehaviour.Properties.of()
                 .noOcclusion()
@@ -53,20 +67,19 @@ public class MochaPotBlock extends HorizontalDirectionalBlock implements SimpleW
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        ItemStack itemInHand = player.getMainHandItem();
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         if (level.getBlockEntity(pos) instanceof MochaPotBlockEntity be) {
             if (be.takeOutProduct(level, player, itemInHand)) {
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -78,7 +91,7 @@ public class MochaPotBlock extends HorizontalDirectionalBlock implements SimpleW
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
-        CompoundTag tag = BlockItem.getBlockEntityData(context.getItemInHand());
+        CompoundTag tag = context.getItemInHand(.getOrDefault(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag());
         boolean boiled = tag != null && tag.getBoolean("boiled");
         return this.defaultBlockState().setValue(BOILED, boiled)
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())

@@ -11,29 +11,26 @@ import com.kazi_cat.papercraft_magic_decoration.compat.ponder.PonderCompat;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModEntities;
 import com.kazi_cat.papercraft_magic_decoration.inventory.container.*;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.EntityRenderersEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+
 public class ClientSetup {
     @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
+    public static void onClientSetup(RegisterMenuScreensEvent event) {
         event.enqueueWork(BlockGeoModelManager::loadModelMappings);
         event.enqueueWork(ItemGeoModelManager::loadModelMappings);
         event.enqueueWork(PonderCompat::init);
-        event.enqueueWork(() -> MenuScreens.register(CopperBartenderContainer.TYPE, CopperBartenderScreen::new));
-        event.enqueueWork(() -> MenuScreens.register(DirtHoleContainer.TYPE, DirtHoleScreen::new));
-        event.enqueueWork(() -> MenuScreens.register(KaziLuckyCatContainer.TYPE, KaziLuckyCatScreen::new));
-        event.enqueueWork(() -> MenuScreens.register(BunnySuitcaseContainer.TYPE, BunnySuitcaseScreen::new));
-        event.enqueueWork(() -> MenuScreens.register(LobbyBoyBackpackContainer.TYPE, LobbyBoyBackpackScreen::new));
+        event.register(CopperBartenderContainer.TYPE, CopperBartenderScreen::new);
+        event.register(DirtHoleContainer.TYPE, DirtHoleScreen::new);
+        event.register(KaziLuckyCatContainer.TYPE, KaziLuckyCatScreen::new);
+        event.register(BunnySuitcaseContainer.TYPE, BunnySuitcaseScreen::new);
+        event.register(LobbyBoyBackpackContainer.TYPE, LobbyBoyBackpackScreen::new);
     }
 
-    @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlocks.COPPER_STILL_BE.get(), CopperStillBlockRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SIMPLE_ANIMATED_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlocks.SIMPLE_ANIMATED_BE.get()));

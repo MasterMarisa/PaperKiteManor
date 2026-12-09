@@ -16,6 +16,7 @@ import software.bernie.geckolib.model.data.EntityModelData;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class BlackCatLobbyBoyRenderer extends GeoEntityRenderer<BlackCatLobbyBoyEntity> {
+    @SuppressWarnings("this-escape")
     public BlackCatLobbyBoyRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new RecordGeoModel<>(
                 PaperKiteManor.modLoc("geo/black_cat_lobby_boy.geo.json"),

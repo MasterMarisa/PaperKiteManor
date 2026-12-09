@@ -16,8 +16,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -35,12 +35,18 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+
+
+
 
 public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements GeoBlockEntity {
     private static final String TAG_CONTENT = "content";
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    private final RecipeManager.CachedCheck<Container, PaperCuttingRecipe> quickCheck = RecipeManager.createCheck(ModRecipes.PAPERCUTTING_RECIPE);
+    private final RecipeManager.CachedCheck<SingleRecipeInput, PaperCuttingRecipe> quickCheck = RecipeManager.createCheck(ModRecipes.PAPERCUTTING_RECIPE);
     private ItemStack content = ItemStack.EMPTY;
 
     public PaperCuttingTableBlockEntity(BlockPos pos, BlockState state) {
@@ -62,7 +68,7 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
                         worldPosition.getZ() + 0.5,
                         10, 0.25, 0.2, 0.25, 0.05);
                 user.level().playSound(user, worldPosition, SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
-                scissors.hurtAndBreak(1, user, (p) -> p.broadcastBreakEvent(hand));
+                scissors.hurtAndBreak(1, user, EquipmentSlot.MAINHAND);
                 content.shrink(1);
                 PaperTigerEntity paperTiger = new PaperTigerEntity(ModEntities.PAPER_TIGER.get(), user.level());
                 paperTiger.setPos(worldPosition.above().getCenter());
@@ -84,7 +90,7 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
                         10, 0.25, 0.2, 0.25, 0.05);
             }
             user.level().playSound(user, worldPosition, SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.PLAYERS, 1.0F, 1.0F);
-            scissors.hurtAndBreak(1, user, (p) -> p.broadcastBreakEvent(hand));
+            scissors.hurtAndBreak(1, user, EquipmentSlot.MAINHAND);
             content.shrink(1);
             ItemEntity itemEntity = new ItemEntity(user.level(),
                     worldPosition.getX() + 0.5,
@@ -120,17 +126,17 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains("content")) {
-            content = ItemStack.of(tag.getCompound("content"));
+            content = ItemStack.parseOptional(registries, tag.getCompound("content"));
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put("content", content.save(new CompoundTag()));
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put("content", content.saveOptional(registries));
     }
 
     public ItemStack getContent() { return this.content; }
@@ -148,7 +154,6 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
         return this.cache;
     }
 
-    @Override
     public AABB getRenderBoundingBox() {
         return AABBUtils.fromTo(this.worldPosition, this.worldPosition.above());
     }

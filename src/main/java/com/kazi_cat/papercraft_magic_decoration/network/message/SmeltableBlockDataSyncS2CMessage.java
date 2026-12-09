@@ -8,13 +8,26 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.NetworkEvent;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 
-import java.util.function.Supplier;
 
-public class SmeltableBlockDataSyncS2CMessage {
+public class SmeltableBlockDataSyncS2CMessage implements CustomPacketPayload {
+    public static final CustomPacketPayload.Type<SmeltableBlockDataSyncS2CMessage> TYPE =
+            new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("papercraft_magic_decoration", "smeltable_block_data_sync_s2cmessage"));
+
+    public static final StreamCodec<FriendlyByteBuf, SmeltableBlockDataSyncS2CMessage> STREAM_CODEC =
+            StreamCodec.of((buf, message) -> SmeltableBlockDataSyncS2CMessage.encode(message, buf), SmeltableBlockDataSyncS2CMessage::decode);
+
+    @Override
+    public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+        return TYPE;
+    }
+
     private static final String ENTRIES = "entries";
 
     private final CompoundTag data;
@@ -27,7 +40,7 @@ public class SmeltableBlockDataSyncS2CMessage {
         CompoundTag syncData = new CompoundTag();
         ListTag entries = new ListTag();
         for (SmeltableBlockData data : SmeltableBlockDataReloadListener.INSTANCE.values()) {
-            var result = SmeltableBlockData.CODEC.encodeStart(NbtOps.INSTANCE, data);
+            var result = SmeltableBlockData.CODEC.codec().encodeStart(NbtOps.INSTANCE, data);
             result.result().ifPresentOrElse(tag -> {
                 if (tag instanceof CompoundTag compoundTag) {
                     entries.add(compoundTag);
@@ -48,12 +61,10 @@ public class SmeltableBlockDataSyncS2CMessage {
         return new SmeltableBlockDataSyncS2CMessage(data == null ? new CompoundTag() : data);
     }
 
-    public static void handle(SmeltableBlockDataSyncS2CMessage message, Supplier<NetworkEvent.Context> contextSupplier) {
-        NetworkEvent.Context context = contextSupplier.get();
-        if (context.getDirection().getReceptionSide().isClient()) {
+    public static void handle(SmeltableBlockDataSyncS2CMessage message, IPayloadContext context) {
+        if (context.flow().getReceptionSide().isClient()) {
             context.enqueueWork(() -> onHandle(message));
         }
-        context.setPacketHandled(true);
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -62,7 +73,7 @@ public class SmeltableBlockDataSyncS2CMessage {
         ListTag entries = message.data.getList(ENTRIES, Tag.TAG_COMPOUND);
         for (int i = 0; i < entries.size(); i++) {
             CompoundTag entry = entries.getCompound(i);
-            var result = SmeltableBlockData.CODEC.parse(NbtOps.INSTANCE, entry);
+            var result = SmeltableBlockData.CODEC.codec().parse(NbtOps.INSTANCE, entry);
             result.result().ifPresentOrElse(data -> SmeltableBlockDataReloadListener.INSTANCE.put(data.block(), data),
                     () -> result.error().ifPresent(error -> PaperKiteManor.LOGGER.error(
                             "Failed to decode synced smeltable block data: {}", error.message())));

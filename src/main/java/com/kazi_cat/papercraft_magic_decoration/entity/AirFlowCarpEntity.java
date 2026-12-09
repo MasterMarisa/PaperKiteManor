@@ -3,13 +3,12 @@ package com.kazi_cat.papercraft_magic_decoration.entity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
@@ -25,9 +24,8 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.PlayMessages;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.network.PlayMessages;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -37,6 +35,8 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import net.minecraft.world.entity.EntityDimensions;
+
 
 public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
     public static final EntityType<AirFlowCarpEntity> TYPE = EntityType.Builder
@@ -52,6 +52,7 @@ public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
 
     public AirFlowCarpEntity(PlayMessages.SpawnEntity packet, Level world) { this(TYPE, world); }
 
+    @SuppressWarnings("this-escape")
     public AirFlowCarpEntity(EntityType<AirFlowCarpEntity> type, Level world) {
         super(type, world);
         this.moveControl = new FlyingMoveControl(this, 10, true);
@@ -78,7 +79,7 @@ public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
                 }
             } else {
                 this.usePlayerItem(player, hand, itemstack);
-                if (this.random.nextInt(3) == 0 && !ForgeEventFactory.onAnimalTame(this, player)) {
+                if (this.random.nextInt(3) == 0 && !EventHooks.onAnimalTame(this, player)) {
                     this.tame(player);
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
@@ -107,8 +108,7 @@ public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
             this.setRot(this.getYRot(), this.getXRot());
             this.yBodyRot = entity.getYRot();
             this.yHeadRot = entity.getYRot();
-            this.setMaxUpStep(1.0F);
-            if (entity instanceof LivingEntity passenger) {
+if (entity instanceof LivingEntity passenger) {
                 this.setSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED));
                 float forward = passenger.zza;
                 float strafe = passenger.xxa;
@@ -146,7 +146,7 @@ public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1, (float) 10, (float) 2, false));
+        this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1, (float) 10, (float) 2));
         this.goalSelector.addGoal(2, new TemptGoal(this, 1.2, Ingredient.of(Items.MELON_SLICE), false));
         this.goalSelector.addGoal(3, new FollowMobGoal(this, 1, (float) 10, (float) 5));
         this.goalSelector.addGoal(4, new BreathAirGoal(this));
@@ -164,20 +164,16 @@ public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
     }
 
-    @Override
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return 1.8F;
-    }
+@Override
+public EntityDimensions getDefaultDimensions(Pose poseIn) {
+		return super.getDefaultDimensions(poseIn).withEyeHeight(1.8F);
+	}
 
     @Override
     protected PathNavigation createNavigation(Level world) {
         return new FlyingPathNavigation(this, world);
     }
 
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 
     @Override
     public boolean causeFallDamage(float l, float d, DamageSource source) {
@@ -224,5 +220,12 @@ public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
+    }
+
+
+
+    @Override
+    public float maxUpStep() {
+        return 1.0F;
     }
 }

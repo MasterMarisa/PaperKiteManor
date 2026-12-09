@@ -35,7 +35,7 @@ public class CopperBartenderScreen extends AbstractContainerScreen<CopperBartend
     @Override
     public void init() {
         super.init();
-        clockwork = new ImageButton(this.leftPos + 72, this.topPos + 48, 32, 32, 0, 0, 32, clockworkImage, 32, 64, e -> {
+        clockwork = new LegacyImageButton(this.leftPos + 72, this.topPos + 48, 32, 32, 0, 0, 32, clockworkImage, 32, 64, e -> {
             if (this.minecraft != null && this.minecraft.gameMode != null) {
                 this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 0);
             }

@@ -12,28 +12,23 @@ import com.kazi_cat.papercraft_magic_decoration.crafting.serializer.PaperMakingR
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegisterEvent;
-import net.minecraftforge.registries.RegistryObject;
-
-@Mod.EventBusSubscriber(modid = PaperKiteManor.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 public class ModRecipes {
-    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, PaperKiteManor.MOD_ID);
+    public static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(Registries.RECIPE_SERIALIZER, PaperKiteManor.MOD_ID);
 
-    public static RegistryObject<RecipeSerializer<?>> PAPERMAKING_SERIALIZER = RECIPE_SERIALIZERS.register("papermaking", PaperMakingRecipeSerializer::new);
-    public static RegistryObject<RecipeSerializer<?>> PAPERCUTTING_SERIALIZER = RECIPE_SERIALIZERS.register("papercutting", PaperCuttingRecipeSerializer::new);
-    public static RegistryObject<RecipeSerializer<?>> MIXOLOGY_SERIALIZER = RECIPE_SERIALIZERS.register("mixology", MixologyRecipeSerializer::new);
-    public static RegistryObject<RecipeSerializer<?>> DISTILLATION_SERIALIZER = RECIPE_SERIALIZERS.register("distillation", DistillationRecipeSerializer::new);
+    public static DeferredHolder<RecipeSerializer<?>, PaperMakingRecipeSerializer> PAPERMAKING_SERIALIZER = RECIPE_SERIALIZERS.register("papermaking", PaperMakingRecipeSerializer::new);
+    public static DeferredHolder<RecipeSerializer<?>, PaperCuttingRecipeSerializer> PAPERCUTTING_SERIALIZER = RECIPE_SERIALIZERS.register("papercutting", PaperCuttingRecipeSerializer::new);
+    public static DeferredHolder<RecipeSerializer<?>, MixologyRecipeSerializer> MIXOLOGY_SERIALIZER = RECIPE_SERIALIZERS.register("mixology", MixologyRecipeSerializer::new);
+    public static DeferredHolder<RecipeSerializer<?>, DistillationRecipeSerializer> DISTILLATION_SERIALIZER = RECIPE_SERIALIZERS.register("distillation", DistillationRecipeSerializer::new);
 
     public static RecipeType<PaperMakingRecipe> PAPERMAKING_RECIPE;
     public static RecipeType<PaperCuttingRecipe> PAPERCUTTING_RECIPE;
     public static RecipeType<MixologyRecipe> MIXOLOGY_RECIPE;
     public static RecipeType<DistillationRecipe> DISTILLATION_RECIPE;
 
-    @SubscribeEvent
     public static void register(RegisterEvent event) {
         if (event.getRegistryKey().equals(Registries.RECIPE_SERIALIZER)) {
             PAPERMAKING_RECIPE = RecipeType.simple(PaperKiteManor.modLoc("papermaking"));

@@ -18,11 +18,17 @@ import org.jetbrains.annotations.Nullable;
 
 @SuppressWarnings("deprecation")
 public class WaterloggedOnlyBlock extends Block implements SimpleWaterloggedBlock {
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return simpleCodec(properties -> new WaterloggedOnlyBlock(properties, this.shape));
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     @Nullable
     private final VoxelShape shape;
 
+    @SuppressWarnings("this-escape")
     public WaterloggedOnlyBlock(Properties properties, @Nullable VoxelShape shape) {
         super(properties);
         this.shape = shape;

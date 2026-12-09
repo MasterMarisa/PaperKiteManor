@@ -9,6 +9,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -36,11 +37,24 @@ import java.util.List;
 
 @SuppressWarnings("deprecation")
 public class UmbrellaCashewBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, BonemealableBlock {
+    public static final com.mojang.serialization.MapCodec<UmbrellaCashewBlock> CODEC = simpleCodec(UmbrellaCashewBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+
+
+    public UmbrellaCashewBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty MATURE = BooleanProperty.create("mature");
     private static final EnumMap<Direction, VoxelShape> SHAPES = VoxelShapeUtils.horizontalShapes(Block.box(5, 11, 5, 11, 16, 11));
     private static final EnumMap<Direction, VoxelShape> SHAPES_MATURE = VoxelShapeUtils.horizontalShapes(Block.box(3, 0, 3, 13, 16, 13));
 
+    @SuppressWarnings("this-escape")
     public UmbrellaCashewBlock() {
         super(BlockBehaviour.Properties.of()
                 .noOcclusion()
@@ -55,18 +69,18 @@ public class UmbrellaCashewBlock extends HorizontalDirectionalBlock implements S
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         if (state.getValue(MATURE) && player.getItemInHand(hand).isEmpty()) {
             ItemUtils.spawnItemEntity(level, pos.getCenter(), ModItems.GLOW_CASHEWS.get().getDefaultInstance()).setPickUpDelay(0);
             level.setBlockAndUpdate(pos, state.setValue(MATURE, false));
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
@@ -117,7 +131,7 @@ public class UmbrellaCashewBlock extends HorizontalDirectionalBlock implements S
     }
 
     @Override
-    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, boolean isClient) {
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
         return !state.getValue(MATURE);
     }
 

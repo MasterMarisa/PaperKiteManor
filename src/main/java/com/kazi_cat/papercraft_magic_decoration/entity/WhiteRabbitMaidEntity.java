@@ -8,8 +8,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -18,6 +16,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
@@ -33,16 +32,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.ForgeCapabilities;
-import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.wrapper.CombinedInvWrapper;
-import net.minecraftforge.items.wrapper.EntityArmorInvWrapper;
-import net.minecraftforge.items.wrapper.EntityHandsInvWrapper;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.PlayMessages;
+import com.modporter.generated.papercraft_magic_decoration.compat.Capability;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import com.modporter.generated.papercraft_magic_decoration.compat.LazyOptional;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
+import net.neoforged.neoforge.items.wrapper.EntityArmorInvWrapper;
+import net.neoforged.neoforge.items.wrapper.EntityHandsInvWrapper;
+import net.neoforged.neoforge.network.PlayMessages;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -51,35 +49,38 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
-
 import javax.annotation.Nullable;
+import com.modporter.generated.papercraft_magic_decoration.compat.LazyOptional;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+
+
 
 public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttackMob, GeoEntity, MenuProvider {
-    public static final EntityType<WhiteRabbitMaidEntity> TYPE = EntityType.Builder
-            .<WhiteRabbitMaidEntity>of(WhiteRabbitMaidEntity::new, MobCategory.CREATURE)
-            .setCustomClientFactory(WhiteRabbitMaidEntity::new)
-            .setShouldReceiveVelocityUpdates(true)
-            .fireImmune()
-            .setTrackingRange(64)
-            .setUpdateInterval(3)
-            .sized(0.6f, 1.2f)
-            .build("white_rabbit_maid");
+
+    public static final EntityType<WhiteRabbitMaidEntity> TYPE = EntityType.Builder.<WhiteRabbitMaidEntity>of(WhiteRabbitMaidEntity::new, MobCategory.CREATURE).setCustomClientFactory(WhiteRabbitMaidEntity::new).setShouldReceiveVelocityUpdates(true).fireImmune().setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 1.2f).build("white_rabbit_maid");
+
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(WhiteRabbitMaidEntity.class, EntityDataSerializers.BOOLEAN);
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     private final ItemStackHandler inventory = new ItemStackHandler(21) {
+
         @Override
         protected void onContentsChanged(int slot) {
             super.onContentsChanged(slot);
             setPersistenceRequired();
         }
     };
+
     private final CombinedInvWrapper wrapper = new CombinedInvWrapper(inventory, new EntityHandsInvWrapper(this), new EntityArmorInvWrapper(this));
+
     private boolean swinging;
+
     private long lastSwing;
 
-    public WhiteRabbitMaidEntity(PlayMessages.SpawnEntity packet, Level world) { this(TYPE, world); }
+    public WhiteRabbitMaidEntity(PlayMessages.SpawnEntity packet, Level world) {
+        this(TYPE, world);
+    }
 
     public WhiteRabbitMaidEntity(EntityType<WhiteRabbitMaidEntity> type, Level world) {
         super(type, world);
@@ -94,15 +95,13 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
                     this.usePlayerItem(player, hand, itemstack);
                     this.heal(8);
                     if (player.level() instanceof ServerLevel level) {
-                        level.sendParticles(ParticleTypes.HEART,
-                                this.getX(), this.getY() + this.getBbHeight(), this.getZ(),
-                                5, 0.2, 0.2, 0.2, 0.01);
+                        level.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight(), this.getZ(), 5, 0.2, 0.2, 0.2, 0.01);
                     }
                     return InteractionResult.SUCCESS;
                 }
             } else {
                 this.usePlayerItem(player, hand, itemstack);
-                if (this.random.nextInt(3) == 0 && !ForgeEventFactory.onAnimalTame(this, player)) {
+                if (this.random.nextInt(3) == 0 && !EventHooks.onAnimalTame(this, player)) {
                     this.tame(player);
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
@@ -113,13 +112,12 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
             }
         } else {
             if (!player.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
-                NetworkHooks.openScreen(serverPlayer, this, buf -> {
+                (serverPlayer).openMenu(this, buf -> {
                     buf.writeVarInt(this.getId());
                 });
                 return InteractionResult.SUCCESS;
             }
         }
-
         return InteractionResult.PASS;
     }
 
@@ -149,7 +147,8 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
     }
 
     @Override
-    public @Nullable AgeableMob getBreedOffspring(ServerLevel level, AgeableMob pOtherParent) {
+    @Nullable
+    public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob pOtherParent) {
         WhiteRabbitMaidEntity entity = ModEntities.WHITE_RABBIT_MAID.get().create(level);
         if (entity != null) {
             entity.finalizeSpawn(level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null, null);
@@ -158,20 +157,16 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(SHOOT, false);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SHOOT, false);
     }
 
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1.2, (float) 10, (float) 2, false));
+        this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1.2, (float) 10, (float) 2));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.goalSelector.addGoal(3, new PanicGoal(this, 1.2));
         this.goalSelector.addGoal(4, new FloatGoal(this));
@@ -183,11 +178,13 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
         this.goalSelector.addGoal(1, new AnimatedRangedAttackGoal(this, this::setShoot, 1.25, 40, 16f));
     }
 
-    private void setShoot(boolean value) { this.entityData.set(SHOOT, value); }
+    private void setShoot(boolean value) {
+        this.entityData.set(SHOOT, value);
+    }
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
-        if (this.isAlive() && capability == ForgeCapabilities.ITEM_HANDLER)
+        if (this.isAlive() && capability == Capabilities.ItemHandler.BLOCK)
             return LazyOptional.of(() -> wrapper).cast();
         return super.getCapability(capability, side);
     }
@@ -197,7 +194,7 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
         super.dropEquipment();
         for (int i = 0; i < inventory.getSlots(); ++i) {
             ItemStack itemstack = inventory.getStackInSlot(i);
-            if (!itemstack.isEmpty() && !EnchantmentHelper.hasVanishingCurse(itemstack)) {
+            if (!itemstack.isEmpty() && !EnchantmentHelper.has(itemstack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
                 this.spawnAtLocation(itemstack);
             }
         }
@@ -221,14 +218,14 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
     @Override
     public void addAdditionalSaveData(CompoundTag compoundTag) {
         super.addAdditionalSaveData(compoundTag);
-        compoundTag.put("inventory", inventory.serializeNBT());
+        compoundTag.put("inventory", inventory.serializeNBT(this.registryAccess()));
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag compoundTag) {
         super.readAdditionalSaveData(compoundTag);
         if (compoundTag.contains("inventory")) {
-            this.inventory.deserializeNBT(compoundTag.getCompound("inventory"));
+            this.inventory.deserializeNBT(this.registryAccess(), compoundTag.getCompound("inventory"));
         }
     }
 
@@ -238,7 +235,8 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
     }
 
     @Override
-    public @Nullable AbstractContainerMenu createMenu(int id, Inventory playerInv, Player player) {
+    @Nullable
+    public AbstractContainerMenu createMenu(int id, Inventory playerInv, Player player) {
         return new BunnySuitcaseContainer(id, playerInv, this);
     }
 

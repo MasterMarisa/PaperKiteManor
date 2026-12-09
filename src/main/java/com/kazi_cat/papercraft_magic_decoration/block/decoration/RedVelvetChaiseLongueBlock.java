@@ -31,6 +31,13 @@ import java.util.List;
 
 @SuppressWarnings({"deprecation","unchecked"})
 public class RedVelvetChaiseLongueBlock extends MultipartBlock implements SimpleWaterloggedBlock {
+    public static final com.mojang.serialization.MapCodec<RedVelvetChaiseLongueBlock> CODEC = simpleCodec(RedVelvetChaiseLongueBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return CODEC;
+    }
+
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final EnumMap<Direction, VoxelShape>[] SHAPE_MAP = new EnumMap[] {
@@ -81,6 +88,7 @@ public class RedVelvetChaiseLongueBlock extends MultipartBlock implements Simple
             VoxelShapeUtils.horizontalShapes(Block.box(6, 0, 10, 16, 5, 16))
     };
 
+    @SuppressWarnings("this-escape")
     public RedVelvetChaiseLongueBlock(Properties properties) {
         super(properties, 11);
 

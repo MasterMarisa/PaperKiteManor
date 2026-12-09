@@ -12,8 +12,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -23,6 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,10 +35,9 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.util.INBTSerializable;
-import net.minecraftforge.event.ForgeEventFactory;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.PlayMessages;
+import net.neoforged.neoforge.common.util.INBTSerializable;
+import net.neoforged.neoforge.event.EventHooks;
+import net.neoforged.neoforge.network.PlayMessages;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -130,7 +128,7 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
                 }
             } else {
                 this.usePlayerItem(player, hand, itemstack);
-                if (this.random.nextInt(3) == 0 && !ForgeEventFactory.onAnimalTame(this, player)) {
+                if (this.random.nextInt(3) == 0 && !EventHooks.onAnimalTame(this, player)) {
                     this.tame(player);
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
@@ -142,7 +140,7 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
         } else {
             if (!player.level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 NetworkHandler.sendToClientPlayer(new OffersSyncS2CMessage(this.getId(), this.offers), player);
-                NetworkHooks.openScreen(serverPlayer, this, buf -> buf.writeVarInt(this.getId()));
+                (serverPlayer).openMenu(this, buf -> buf.writeVarInt(this.getId()));
                 return InteractionResult.SUCCESS;
             }
         }
@@ -158,7 +156,7 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
     @Override
     protected void registerGoals() {
         super.registerGoals();
-        this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1.2, (float) 10, (float) 2, false));
+        this.goalSelector.addGoal(1, new FollowOwnerGoal(this, 1.2, (float) 10, (float) 2));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         this.goalSelector.addGoal(3, new PanicGoal(this, 1.2));
         this.goalSelector.addGoal(4, new FloatGoal(this));
@@ -200,16 +198,12 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
     }
 
     @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(SHOOT, false);
-        this.entityData.define(LAST_RESTOCK_DAY, -1L);
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(SHOOT, false);
+        builder.define(LAST_RESTOCK_DAY, -1L);
     }
 
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 
     @Override
     public Component getDisplayName() {
@@ -293,7 +287,7 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
 
         public static Offer of(CompoundTag tag) {
             Offer offer = new Offer();
-            offer.deserializeNBT(tag);
+            offer.deserializeNBT(com.modporter.generated.papercraft_magic_decoration.compat.ModPorterRegistries.current(), tag);
             return offer;
         }
 
@@ -302,16 +296,16 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
         }
 
         @Override
-        public CompoundTag serializeNBT() {
+        public CompoundTag serializeNBT(net.minecraft.core.HolderLookup.Provider provider) {
             CompoundTag tag = new CompoundTag();
             tag.putInt("price", price);
             tag.putInt("trade_limit", tradeLimit);
-            tag.put("result", result.serializeNBT());
+            tag.put("result", result.saveOptional(provider));
             return tag;
         }
 
         @Override
-        public void deserializeNBT(CompoundTag tag) {
+        public void deserializeNBT(net.minecraft.core.HolderLookup.Provider provider, CompoundTag tag) {
             if (tag.contains("price")) {
                 this.price = tag.getInt("price");
             }
@@ -319,7 +313,7 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
                 this.tradeLimit = tag.getInt("trade_limit");
             }
             if (tag.contains("result")) {
-                this.result = ItemStack.of(tag.getCompound("result"));
+                this.result = ItemStack.parseOptional(provider, tag.getCompound("result"));
             }
         }
     }

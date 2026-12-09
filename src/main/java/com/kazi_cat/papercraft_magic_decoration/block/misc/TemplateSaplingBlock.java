@@ -9,7 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.SaplingBlock;
-import net.minecraft.world.level.block.grower.AbstractTreeGrower;
+import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -19,10 +19,16 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 public class TemplateSaplingBlock extends SaplingBlock {
+    @Override
+    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.SaplingBlock> codec() {
+        return simpleCodec(properties -> new TemplateSaplingBlock(properties, this.treeTemplates));
+    }
+
     private final Entry[] treeTemplates;
 
+    @SuppressWarnings("this-escape")
     public TemplateSaplingBlock(Properties properties, Entry... treeTemplates) {
-        super(new AbstractTreeGrower() {
+        super(new TreeGrower() {
             @Nullable
             @Override
             protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {
@@ -48,9 +54,9 @@ public class TemplateSaplingBlock extends SaplingBlock {
             StructureTemplate template = templateOptional.get();
 
             // 检查空间是否足够
-            for (int y = 0; y < Math.min(data.crownHeight, template.getSize().getY()); y++) {
-                for (int x = -data.trunkRadius; x <= data.trunkRadius; x++) {
-                    for (int z = -data.trunkRadius; z <= data.trunkRadius; z++) {
+            for (int y = 0; y < Math.min(data.crownHeight(), template.getSize().getY()); y++) {
+                for (int x = -data.trunkRadius(); x <= data.trunkRadius(); x++) {
+                    for (int z = -data.trunkRadius(); z <= data.trunkRadius(); z++) {
                         if (x == 0 && y == 0 && z == 0) {
                             continue;
                         }
@@ -64,7 +70,7 @@ public class TemplateSaplingBlock extends SaplingBlock {
 
             int xRadius = Mth.ceil(template.getSize().getX() / 2D);
             int zRadius = Mth.ceil(template.getSize().getX() / 2D);
-            for (int y = data.crownHeight; y < template.getSize().getY(); y++) {
+            for (int y = data.crownHeight(); y < template.getSize().getY(); y++) {
                 for (int x = -xRadius; x <= xRadius; x++) {
                     for (int z = -zRadius; z <= zRadius; z++) {
                         BlockState existingState = level.getBlockState(pos.offset(x, y, z));

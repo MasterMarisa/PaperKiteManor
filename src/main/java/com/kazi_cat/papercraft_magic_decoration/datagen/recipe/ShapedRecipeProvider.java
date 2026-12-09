@@ -2,21 +2,25 @@ package com.kazi_cat.papercraft_magic_decoration.datagen.recipe;
 
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 
 import java.util.function.Consumer;
+import net.minecraft.core.HolderLookup;
+import java.util.concurrent.CompletableFuture;
+
+
 
 public class ShapedRecipeProvider extends ModRecipeProvider {
-    public ShapedRecipeProvider(PackOutput output) {
-        super(output);
+    public ShapedRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> consumer) {
+    public void buildRecipes(RecipeOutput consumer) {
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.AMETHYST_SCISSORS.get())
                 .pattern("A A")
                 .pattern(" C ")

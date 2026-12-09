@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -26,9 +27,22 @@ import net.minecraft.world.phys.BlockHitResult;
 
 @SuppressWarnings("deprecation")
 public class CoffeePastinacaSativaCropBlock extends CropBlock {
+    public static final com.mojang.serialization.MapCodec<CoffeePastinacaSativaCropBlock> CODEC = simpleCodec(CoffeePastinacaSativaCropBlock::new);
+
+    @Override
+    public com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.CropBlock> codec() {
+        return CODEC;
+    }
+
+
+    public CoffeePastinacaSativaCropBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
     public static final ResourceLocation COFFEE_PASTINACA_SATIVA = PaperKiteManor.modLoc("coffee_pastinaca_sativa");
     public static final int MAX_AGE = 2;
 
+    @SuppressWarnings("this-escape")
     public CoffeePastinacaSativaCropBlock() {
         super(BlockBehaviour.Properties.of()
                 .instabreak()
@@ -40,18 +54,17 @@ public class CoffeePastinacaSativaCropBlock extends CropBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        ItemStack itemInHand = player.getItemInHand(hand);
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         if (itemInHand.is(Items.BONE_MEAL) && getAge(state) == MAX_AGE && level instanceof ServerLevel serverLevel) {
             if (tryPlaceStructure(serverLevel, pos)) {
                 if (!player.isCreative()) {
                     itemInHand.split(1);
                 }
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
         }
-        return super.use(state, level, pos, player, hand, hitResult);
+        return super.useItemOn(itemstack, state, level, pos, player, hand, hitResult);
     }
 
     @Override

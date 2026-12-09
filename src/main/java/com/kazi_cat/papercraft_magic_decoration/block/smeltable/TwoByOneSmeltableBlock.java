@@ -45,6 +45,7 @@ public class TwoByOneSmeltableBlock extends MultipartBlock implements SmeltableB
     protected final EnumMap<Direction, VoxelShape> shapesFront;
     protected final EnumMap<Direction, VoxelShape> shapesBehind;
 
+    @SuppressWarnings("this-escape")
     public TwoByOneSmeltableBlock(Properties properties, VoxelShape shapeFront, VoxelShape shapeBehind) {
         super(properties, 2);
         this.shapesFront = VoxelShapeUtils.horizontalShapes(shapeFront);

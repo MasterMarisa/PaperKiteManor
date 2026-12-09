@@ -10,6 +10,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.core.HolderLookup;
+
 
 public class ChocolateInMoldBlockEntity extends BaseBlockEntity {
     public static final String TAG_PROGRESS = "progress";
@@ -64,8 +66,8 @@ public class ChocolateInMoldBlockEntity extends BaseBlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains(TAG_PROGRESS)) {
             this.progress = tag.getInt(TAG_PROGRESS);
         }
@@ -75,8 +77,8 @@ public class ChocolateInMoldBlockEntity extends BaseBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putInt(TAG_PROGRESS, this.progress);
         tag.putInt(TAG_COOLDOWN_TIME, this.cooldownTime);
     }

@@ -6,7 +6,8 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import snownee.jade.api.BlockAccessor;
 import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
@@ -17,7 +18,7 @@ public enum ChocolateInMoldComponentProvider implements IBlockComponentProvider 
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig iPluginConfig) {
-        ResourceLocation blockKey = ForgeRegistries.BLOCKS.getKey(accessor.getBlock());
+        ResourceLocation blockKey = BuiltInRegistries.BLOCK.getKey(accessor.getBlock());
         if (blockKey == null) {
             return;
         }

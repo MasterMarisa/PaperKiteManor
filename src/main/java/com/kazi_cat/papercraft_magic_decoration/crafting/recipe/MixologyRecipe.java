@@ -2,7 +2,7 @@ package com.kazi_cat.papercraft_magic_decoration.crafting.recipe;
 
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
 import net.minecraft.core.NonNullList;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -11,8 +11,8 @@ import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-
-public record MixologyRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack result) implements Recipe<SimpleContainer> {
+import com.modporter.generated.papercraft_magic_decoration.compat.LegacyRecipeIds;
+public record MixologyRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack result) implements Recipe<SimpleContainer>, LegacyRecipeIds.SourceOwned {
     @Override
     public boolean matches(SimpleContainer simpleContainer, Level level) {
         for (int i = 0; i < 4; i++) {
@@ -24,7 +24,7 @@ public record MixologyRecipe(ResourceLocation id, NonNullList<Ingredient> ingred
     }
 
     @Override
-    public ItemStack assemble(SimpleContainer simpleContainer, RegistryAccess registryAccess) {
+    public ItemStack assemble(SimpleContainer simpleContainer, HolderLookup.Provider registryAccess) {
         return getResultItem(registryAccess).copy();
     }
 
@@ -34,11 +34,10 @@ public record MixologyRecipe(ResourceLocation id, NonNullList<Ingredient> ingred
     }
 
     @Override
-    public ItemStack getResultItem(RegistryAccess registryAccess) {
+    public ItemStack getResultItem(HolderLookup.Provider registryAccess) {
         return this.result;
     }
 
-    @Override
     public ResourceLocation getId() {
         return this.id;
     }
@@ -54,4 +53,9 @@ public record MixologyRecipe(ResourceLocation id, NonNullList<Ingredient> ingred
 
     @Override
     public boolean canCraftInDimensions(int width, int height) { return false; }
+    
+    @Override
+public ResourceLocation modporter$sourceRecipeId() {
+    return getId();
+}
 }

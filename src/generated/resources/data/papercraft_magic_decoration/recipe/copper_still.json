@@ -1,0 +1,27 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "A": {
+            "item": "minecraft:copper_block"
+        },
+        "B": {
+            "item": "minecraft:copper_ingot"
+        },
+        "C": {
+            "item": "minecraft:blaze_rod"
+        },
+        "D": {
+            "item": "minecraft:iron_ingot"
+        }
+    },
+    "pattern": [
+        "ABB",
+        "C B",
+        "DDD"
+    ],
+    "result": {
+        "id": "papercraft_magic_decoration:copper_still"
+    },
+    "show_notification": true
+}

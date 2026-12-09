@@ -14,7 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 public class PaperMakingRecipe extends SingleItemRecipe {
     public PaperMakingRecipe(ResourceLocation id, Ingredient ingredient, ItemStack result) {
         super(ModRecipes.PAPERMAKING_RECIPE, ModRecipes.PAPERMAKING_SERIALIZER.get(),
-                id, StringUtils.EMPTY, ingredient, result);
+                StringUtils.EMPTY, ingredient, result);
     }
 
     @Override

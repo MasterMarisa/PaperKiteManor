@@ -31,7 +31,7 @@ public class SmeltableBlockDataReloadListener extends SimpleJsonResourceReloadLi
     protected void apply(Map<ResourceLocation, JsonElement> resources, ResourceManager resourceManager, ProfilerFiller profiler) {
         INSTANCE.clear();
         for (var entry : resources.entrySet()) {
-            var result = SmeltableBlockData.CODEC.parse(JsonOps.INSTANCE, entry.getValue());
+            var result = SmeltableBlockData.CODEC.codec().parse(JsonOps.INSTANCE, entry.getValue());
             if (result.result().isPresent()) {
                 SmeltableBlockData data = result.result().get();
                 INSTANCE.put(data.block(), data);

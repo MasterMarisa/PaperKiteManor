@@ -6,22 +6,24 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModContainers;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.SlotItemHandler;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class DirtHoleContainer extends AbstractContainerMenu {
-    public static final MenuType<DirtHoleContainer> TYPE = IForgeMenuType.create(DirtHoleContainer::new);
+    public static final MenuType<DirtHoleContainer> TYPE = IMenuTypeExtension.create(DirtHoleContainer::new);
 
     protected final DirtHoleBlockEntity blockEntity;
     protected final Level level;
 
+    @SuppressWarnings("this-escape")
     public DirtHoleContainer(int containerId, Inventory playerInv, DirtHoleBlockEntity blockEntity) {
         super(ModContainers.DIRT_HOLE_CONTAINER.get(), containerId);
         this.blockEntity = blockEntity;

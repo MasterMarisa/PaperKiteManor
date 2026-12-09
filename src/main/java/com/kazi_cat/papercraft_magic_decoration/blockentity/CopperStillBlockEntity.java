@@ -21,10 +21,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import net.minecraft.core.HolderLookup;
+
 
 public class CopperStillBlockEntity extends BaseBlockEntity {
     protected static final String TAG_ITEMS = "items";
@@ -34,7 +36,6 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
 
     protected final RecipeManager.CachedCheck<DistillationContainer, DistillationRecipe> quickCheck = RecipeManager.createCheck(ModRecipes.DISTILLATION_RECIPE);
     protected final ItemStackHandler items = new ItemStackHandler(9) {
-        @Override
         protected void onContentsChanged(int slot) { refresh(); }
         @Override
         protected int getStackLimit(int slot, ItemStack stack) { return 1; }
@@ -62,10 +63,7 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
 
             // 播放炼药台音效
             if (this.currentTick % 20 == 0) {
-                level.playSound(null, this.worldPosition,
-                        SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS,
-                        0.5f + random.nextFloat() / 0.5f,
-                        0.8f + random.nextFloat() / 0.5f);
+                level.playSound(null, this.worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5f + random.nextFloat() / 0.5f, 0.8f + random.nextFloat() / 0.5f);
             }
         }
 
@@ -182,25 +180,25 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put(TAG_ITEMS, this.items.serializeNBT());
-        tag.put(TAG_WINE_BASE, this.wineBase.save(new CompoundTag()));
-        tag.put(TAG_RESULT, this.result.save(new CompoundTag()));
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put(TAG_ITEMS, this.items.serializeNBT(registries));
+        tag.put(TAG_WINE_BASE, this.wineBase.saveOptional(registries));
+        tag.put(TAG_RESULT, this.result.saveOptional(registries));
         tag.putInt(TAG_CURRENT_TICK, this.currentTick);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains(TAG_ITEMS)) {
-            this.items.deserializeNBT(tag.getCompound(TAG_ITEMS));
+            this.items.deserializeNBT(registries, tag.getCompound(TAG_ITEMS));
         }
         if (tag.contains(TAG_WINE_BASE)) {
-            this.wineBase = ItemStack.of(tag.getCompound(TAG_WINE_BASE));
+            this.wineBase = ItemStack.parseOptional(registries, tag.getCompound(TAG_WINE_BASE));
         }
         if (tag.contains(TAG_RESULT)) {
-            this.result = ItemStack.of(tag.getCompound(TAG_RESULT));
+            this.result = ItemStack.parseOptional(registries, tag.getCompound(TAG_RESULT));
         }
         if (tag.contains(TAG_CURRENT_TICK)) {
             this.currentTick = tag.getInt(TAG_CURRENT_TICK);

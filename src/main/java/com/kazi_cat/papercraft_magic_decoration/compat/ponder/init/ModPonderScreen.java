@@ -6,8 +6,8 @@ import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.ResourceLocation;
 
 public class ModPonderScreen {
+
     public static void register(PonderSceneRegistrationHelper<ResourceLocation> helper) {
-        helper.forComponents(new ResourceLocation(PaperKiteManor.MOD_ID, "copper_still"))
-                .addStoryBoard("copper_still/introduction", CopperStillScenes::introduction);
+        helper.forComponents(ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, "copper_still")).addStoryBoard("copper_still/introduction", CopperStillScenes::introduction);
     }
 }

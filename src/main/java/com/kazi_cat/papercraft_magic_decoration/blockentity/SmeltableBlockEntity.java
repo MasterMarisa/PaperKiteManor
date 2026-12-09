@@ -12,6 +12,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.HolderLookup;
+
 
 public class SmeltableBlockEntity extends BaseBlockEntity {
     public static final String PROGRESS = "progress";
@@ -113,16 +115,16 @@ public class SmeltableBlockEntity extends BaseBlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         this.progress = tag.getInt(PROGRESS);
         this.flips = tag.getInt(FLIPS);
         this.lastFlipped = tag.getLong(LAST_FLIPPED);
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putInt(PROGRESS, progress);
         tag.putInt(FLIPS, flips);
         tag.putLong(LAST_FLIPPED, lastFlipped);

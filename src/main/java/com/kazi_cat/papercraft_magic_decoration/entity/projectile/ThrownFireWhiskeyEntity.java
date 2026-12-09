@@ -14,9 +14,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
-import net.minecraftforge.network.PlayMessages;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.api.distmarker.OnlyIn;
+import net.neoforged.neoforge.network.PlayMessages;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class ThrownFireWhiskeyEntity extends TeamedThrownProjectile {
@@ -55,7 +55,7 @@ public class ThrownFireWhiskeyEntity extends TeamedThrownProjectile {
         Entity target = hitResult.getEntity();
         target.level().levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, target.blockPosition(), Block.getId(ModBlocks.FIRE_WHISKEY.get().defaultBlockState()));
         this.playSound(SoundEvents.SNOW_HIT, 1.0F, (this.random.nextFloat() - this.random.nextFloat()) * 0.2F + 1.0F);
-        target.setSecondsOnFire(10);
+        target.igniteForSeconds(10);
     }
 
     public static ThrownFireWhiskeyEntity shootTowards(LivingEntity source, LivingEntity target) {

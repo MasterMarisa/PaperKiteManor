@@ -8,14 +8,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 public interface ModCreativeTabs {
     DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, PaperKiteManor.MOD_ID);
 
-    RegistryObject<CreativeModeTab> MANOR_MAIN_TAB = TABS.register("manor_main", () -> CreativeModeTab.builder()
+    DeferredHolder<CreativeModeTab, CreativeModeTab> MANOR_MAIN_TAB = TABS.register("manor_main", () -> CreativeModeTab.builder()
             .title(Component.translatable("item_group.papercraft_magic_decoration.manor_main.name"))
             .icon(ModItems.AMETHYST_SCISSORS.get()::getDefaultInstance)
             .displayItems((par, output) -> {
@@ -65,12 +64,12 @@ public interface ModCreativeTabs {
                 output.accept(ModItems.DUSTY_PAINTING.get());
             }).build());
 
-    RegistryObject<CreativeModeTab> MANOR_FOOD_TAB = TABS.register("manor_food", () -> CreativeModeTab.builder()
+    DeferredHolder<CreativeModeTab, CreativeModeTab> MANOR_FOOD_TAB = TABS.register("manor_food", () -> CreativeModeTab.builder()
             .title(Component.translatable("item_group.papercraft_magic_decoration.manor_food.name"))
             .icon(DrinkRegistry.getItem(DrinkRegistry.LAND_NO1)::getDefaultInstance)
             .displayItems((par, output) -> {
                 DrinkRegistry.DRINK_DATA_MAP.keySet().forEach(key -> {
-                    Item item = ForgeRegistries.ITEMS.getValue(key);
+                    Item item = BuiltInRegistries.ITEM.get(key);
                     if (item != null) {
                         output.accept(item);
                     }
@@ -118,7 +117,7 @@ public interface ModCreativeTabs {
                 output.accept(chocolateBox);
             }).withTabsBefore(PaperKiteManor.modLoc("manor_main")).build());
 
-    RegistryObject<CreativeModeTab> MANOR_DECORATION_TAB = TABS.register("manor_decoration", () -> CreativeModeTab.builder()
+    DeferredHolder<CreativeModeTab, CreativeModeTab> MANOR_DECORATION_TAB = TABS.register("manor_decoration", () -> CreativeModeTab.builder()
             .title(Component.translatable("item_group.papercraft_magic_decoration.manor_decoration.name"))
             .icon(ModItems.ROSES_IN_WATER_BOTTLE.get()::getDefaultInstance)
             .displayItems((par, output) -> {

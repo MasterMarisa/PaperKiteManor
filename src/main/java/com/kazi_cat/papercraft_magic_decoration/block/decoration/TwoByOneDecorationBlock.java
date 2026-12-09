@@ -6,6 +6,7 @@ import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -40,6 +41,7 @@ public class TwoByOneDecorationBlock extends MultipartBlock implements SimpleWat
     protected final EnumMap<Direction, VoxelShape> shapesFront;
     protected final EnumMap<Direction, VoxelShape> shapesBehind;
 
+    @SuppressWarnings("this-escape")
     public TwoByOneDecorationBlock(Properties properties, VoxelShape shapeFront, VoxelShape shapeBehind) {
         super(properties, 2);
         this.shapesFront = VoxelShapeUtils.horizontalShapes(shapeFront);
@@ -56,17 +58,16 @@ public class TwoByOneDecorationBlock extends MultipartBlock implements SimpleWat
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos,
-                                 Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.getItemInHand(hand).isEmpty()) {
             BlockPos ep = state.getValue(partProperty) == 0 ? pos : pos.relative(state.getValue(FACING).getCounterClockWise());
             if (level.getBlockEntity(ep) instanceof SimpleAnimatedBlockEntity be) {
                 be.triggerAnimation();
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

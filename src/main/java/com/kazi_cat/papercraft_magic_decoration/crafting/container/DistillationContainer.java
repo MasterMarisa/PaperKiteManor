@@ -9,6 +9,7 @@ import java.util.List;
 public class DistillationContainer extends SimpleContainer {
     private final ItemStack wineBase;
 
+    @SuppressWarnings("this-escape")
     public DistillationContainer(List<ItemStack> items, ItemStack wineBase) {
         super(items.size());
         for (int i = 0; i < items.size(); i++) {

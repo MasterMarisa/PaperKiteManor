@@ -35,6 +35,7 @@ public class ThreeByThreeDecorationBlock extends MultipartBlock implements Simpl
 
     private final EnumMap<Direction, VoxelShape>[] shapeMap;
 
+    @SuppressWarnings("this-escape")
     public ThreeByThreeDecorationBlock(Properties properties, VoxelShape... shapes) {
         super(properties, 9);
         this.shapeMap = new EnumMap[shapes.length];

@@ -25,10 +25,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import org.joml.Vector3d;
-
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
@@ -39,14 +38,17 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class BlockGeoModelGenerator implements DataProvider {
+
     private static final ToIntFunction<String> ORDER_FIELDS = Util.make(new Object2IntOpenHashMap<>(), map -> {
         map.put("variants", 0);
         map.defaultReturnValue(1);
     });
 
     private final Map<String, MappingBuilder> data = Maps.newLinkedHashMap();
+
     private final PackOutput output;
 
     public BlockGeoModelGenerator(PackOutput output) {
@@ -65,7 +67,6 @@ public class BlockGeoModelGenerator implements DataProvider {
         simple(ModBlocks.LONG_STORAGE_TABLE);
         simple(ModBlocks.EDGED_CHALKBOARD);
         simple(ModBlocks.OLD_ORGAN);
-
         // 狼牙棒火腿肠
         ModelData sausage = ModelData.simple("0", "sausage_mace_weapon");
         ModelData rawSausage = ModelData.simple("1", "sausage_mace_weapon", "raw_sausage_mace_weapon", "sausage_mace_weapon");
@@ -76,13 +77,15 @@ public class BlockGeoModelGenerator implements DataProvider {
         this.add("sausage_mace_weapon", new MappingBuilder(ModBlocks.SAUSAGE_MACE_WEAPON_BLOCK.get()).forAllStates(state -> {
             boolean cooked = state.getValue(SmeltableBlock.COOKED);
             AttachFace face = state.getValue(BlockStateProperties.ATTACH_FACE);
-            return switch (face) {
-                case WALL -> cooked ? sausage : rawSausage;
-                case FLOOR -> cooked ? sausageFloor : rawSausageFloor;
-                case CEILING -> cooked ? sausageCeiling : rawSausageCeiling;
+            return switch(face) {
+                case WALL ->
+                    cooked ? sausage : rawSausage;
+                case FLOOR ->
+                    cooked ? sausageFloor : rawSausageFloor;
+                case CEILING ->
+                    cooked ? sausageCeiling : rawSausageCeiling;
             };
         }));
-
         // 漫画肉
         ModelData rawMangaMeat = ModelData.simple("0", "manga_meat", "raw_manga_meat_grill", "manga_meat_grill");
         ModelData mangaMeat = ModelData.simple("1", "manga_meat", "manga_meat_grill", "manga_meat_grill");
@@ -95,8 +98,8 @@ public class BlockGeoModelGenerator implements DataProvider {
         }));
     }
 
-    public void simple(RegistryObject<Block> block) {
-        var blockKey = ForgeRegistries.BLOCKS.getKey(block.get());
+    public void simple(DeferredHolder<Block, Block> block) {
+        var blockKey = BuiltInRegistries.BLOCK.getKey(block.get());
         if (blockKey == null) {
             throw new IllegalArgumentException("Block not registered: " + block.getId());
         }
@@ -104,8 +107,8 @@ public class BlockGeoModelGenerator implements DataProvider {
         this.add(blockKey.getPath(), builder);
     }
 
-    public void smeltable(RegistryObject<Block> block, ModelData raw, ModelData cooked) {
-        var blockKey = ForgeRegistries.BLOCKS.getKey(block.get());
+    public void smeltable(DeferredHolder<Block, Block> block, ModelData raw, ModelData cooked) {
+        var blockKey = BuiltInRegistries.BLOCK.getKey(block.get());
         if (blockKey == null) {
             throw new IllegalArgumentException("Block not registered: " + block.getId());
         }
@@ -116,8 +119,8 @@ public class BlockGeoModelGenerator implements DataProvider {
     /**
      * 使用方块注册名的 path 部分作为文件名
      */
-    public final void add(RegistryObject<Block> key, MappingBuilder value) {
-        var blockKey = ForgeRegistries.BLOCKS.getKey(key.get());
+    public final void add(DeferredHolder<Block, Block> key, MappingBuilder value) {
+        var blockKey = BuiltInRegistries.BLOCK.getKey(key.get());
         if (blockKey == null) {
             throw new IllegalArgumentException("Block not registered: " + key.getId());
         }
@@ -131,16 +134,13 @@ public class BlockGeoModelGenerator implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         this.addMappings();
-
         List<CompletableFuture<?>> futures = Lists.newArrayList();
         var pathProvider = this.output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "geomodel/blockstate_mappings");
-
         for (var entry : data.entrySet()) {
-            var filePath = pathProvider.json(new ResourceLocation(PaperKiteManor.MOD_ID, entry.getKey()));
+            var filePath = pathProvider.json(ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, entry.getKey()));
             var future = this.saveStable(cache, entry.getValue().toJson(), filePath);
             futures.add(future);
         }
-
         return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
     }
 
@@ -150,13 +150,11 @@ public class BlockGeoModelGenerator implements DataProvider {
             try {
                 ByteArrayOutputStream stream = new ByteArrayOutputStream();
                 HashingOutputStream hashing = new HashingOutputStream(Hashing.sha1(), stream);
-
                 try (JsonWriter writer = new JsonWriter(new OutputStreamWriter(hashing, StandardCharsets.UTF_8))) {
                     writer.setSerializeNulls(false);
                     writer.setIndent("  ");
                     GsonHelper.writeValue(writer, json, Comparator.comparingInt(ORDER_FIELDS));
                 }
-
                 output.writeIfNeeded(path, stream.toByteArray(), hashing.hash());
             } catch (IOException ioexception) {
                 LOGGER.error("Failed to save file to {}", path, ioexception);
@@ -170,9 +168,13 @@ public class BlockGeoModelGenerator implements DataProvider {
     }
 
     public static class MappingBuilder {
+
         private final Block owner;
+
         private final Map<BlockState, ModelData> mappings = new LinkedHashMap<>();
+
         private final Set<ModelData> models = new LinkedHashSet<>();
+
         private final Set<BlockState> coveredStates = new HashSet<>();
 
         public MappingBuilder(Block owner) {
@@ -184,13 +186,9 @@ public class BlockGeoModelGenerator implements DataProvider {
             missingStates.removeAll(coveredStates);
             Preconditions.checkState(missingStates.isEmpty(), "Blockstate for block %s does not cover all states. Missing: %s", owner, missingStates);
             JsonObject variantsJson = new JsonObject();
-            mappings.entrySet().stream()
-                    .sorted(Map.Entry.comparingByKey(Comparator.comparing(MappingBuilder::stateToVariantString)))
-                    .forEach(entry -> variantsJson.addProperty(stateToVariantString(entry.getKey()), entry.getValue().name));
-
+            mappings.entrySet().stream().sorted(Map.Entry.comparingByKey(Comparator.comparing(MappingBuilder::stateToVariantString))).forEach(entry -> variantsJson.addProperty(stateToVariantString(entry.getKey()), entry.getValue().name));
             JsonObject modelsJson = new JsonObject();
             models.forEach(model -> modelsJson.add(model.name, model.toJson()));
-
             JsonObject main = new JsonObject();
             main.add("variants", variantsJson);
             main.add("models", modelsJson);
@@ -223,7 +221,8 @@ public class BlockGeoModelGenerator implements DataProvider {
 
         public MappingBuilder forAllStatesExcept(Function<BlockState, ModelData> mapper, Predicate<BlockState> except) {
             for (BlockState fullState : owner.getStateDefinition().getPossibleStates()) {
-                if (except.test(fullState)) continue;
+                if (except.test(fullState))
+                    continue;
                 coveredStates.add(fullState);
                 mappings.put(fullState, mapper.apply(fullState));
                 models.add(mapper.apply(fullState));
@@ -238,12 +237,19 @@ public class BlockGeoModelGenerator implements DataProvider {
     }
 
     public static class ModelData {
+
         public String name;
+
         public ResourceLocation model;
+
         public ResourceLocation texture;
+
         public ResourceLocation animation;
+
         public Vector3d translation;
+
         public Vector3d rotation;
+
         public Vector3d scale;
 
         public ModelData(String name, ResourceLocation model, ResourceLocation texture, ResourceLocation animation) {
@@ -275,12 +281,7 @@ public class BlockGeoModelGenerator implements DataProvider {
         }
 
         public static ModelData simple(String name, String model, String texture, String animation) {
-            return new ModelData(
-                    name,
-                    PaperKiteManor.modLoc("geo/%s.geo.json".formatted(model)),
-                    PaperKiteManor.modLoc("textures/block/%s.png".formatted(texture)),
-                    PaperKiteManor.modLoc("animations/%s.animation.json".formatted(animation))
-            );
+            return new ModelData(name, PaperKiteManor.modLoc("geo/%s.geo.json".formatted(model)), PaperKiteManor.modLoc("textures/block/%s.png".formatted(texture)), PaperKiteManor.modLoc("animations/%s.animation.json".formatted(animation)));
         }
 
         private static JsonArray toArray(Vector3d vector3d) {
@@ -301,16 +302,12 @@ public class BlockGeoModelGenerator implements DataProvider {
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) return true;
-            if (o == null || getClass() != o.getClass()) return false;
+            if (this == o)
+                return true;
+            if (o == null || getClass() != o.getClass())
+                return false;
             ModelData that = (ModelData) o;
-            return Objects.equals(name, that.name)
-                    && Objects.equals(model, that.model)
-                    && Objects.equals(texture, that.texture)
-                    && Objects.equals(animation, that.animation)
-                    && Objects.equals(translation, that.translation)
-                    && Objects.equals(rotation, that.rotation)
-                    && Objects.equals(scale, that.scale);
+            return Objects.equals(name, that.name) && Objects.equals(model, that.model()) && Objects.equals(texture, that.texture()) && Objects.equals(animation, that.animation()) && Objects.equals(translation, that.translation) && Objects.equals(rotation, that.rotation) && Objects.equals(scale, that.scale);
         }
     }
 }

@@ -12,6 +12,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -41,6 +42,13 @@ import java.util.List;
 
 @SuppressWarnings({"deprecation","unchecked"})
 public class MonsterSteakBlock extends MultipartBlock implements SmeltableBlock, SimpleWaterloggedBlock, EntityBlock {
+    public static final com.mojang.serialization.MapCodec<MonsterSteakBlock> CODEC = simpleCodec(MonsterSteakBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return CODEC;
+    }
+
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
@@ -71,6 +79,7 @@ public class MonsterSteakBlock extends MultipartBlock implements SmeltableBlock,
             ))
     };
 
+    @SuppressWarnings("this-escape")
     public MonsterSteakBlock(Properties properties) {
         super(properties, 6);
 

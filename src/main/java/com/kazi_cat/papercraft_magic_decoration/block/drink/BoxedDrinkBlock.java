@@ -3,6 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.block.drink;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BoxedDrinkBlock extends DrinkBlock {
     public static final BooleanProperty BOXED = BooleanProperty.create("boxed");
 
+    @SuppressWarnings("this-escape")
     public BoxedDrinkBlock(Properties properties, int maxCount, VoxelShape... shapes) {
         super(properties, maxCount, shapes);
 
@@ -35,15 +37,14 @@ public class BoxedDrinkBlock extends DrinkBlock {
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        ItemStack itemInHand = player.getItemInHand(hand);
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         if (hand == InteractionHand.MAIN_HAND && itemInHand.is(Items.PAPER)) {
             level.setBlockAndUpdate(pos, state.setValue(BOXED, !state.getValue(BOXED)));
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 
-        return super.use(state, level, pos, player, hand, hitResult);
+        return super.useItemOn(itemstack, state, level, pos, player, hand, hitResult);
     }
 
     protected void createBoxedBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

@@ -16,7 +16,7 @@ public class MangaMeatItem extends ItemNameGeoBlockItem {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         entity.eat(level, stack.copy());
         ItemStack remainder = stack.copy();
-        remainder.hurtAndBreak(1, entity, (p) -> p.broadcastBreakEvent(entity.getUsedItemHand()));
+        remainder.hurtAndBreak(1, entity, net.minecraft.world.entity.LivingEntity.getSlotForHand(entity.getUsedItemHand()));
         return remainder;
     }
 
@@ -30,7 +30,7 @@ public class MangaMeatItem extends ItemNameGeoBlockItem {
     }
 
     @Override
-    public int getUseDuration(ItemStack itemStack) {
+    public int getUseDuration(ItemStack itemStack, net.minecraft.world.entity.LivingEntity entity) {
         return 100;
     }
 }

@@ -3,6 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.item;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.ChocolateInMoldBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemNameBlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;

@@ -1,9 +1,8 @@
 plugins {
     id 'eclipse'
     id 'idea'
-    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
-    id 'org.parchmentmc.librarian.forgegradle' version '1.+'
-    id 'org.spongepowered.mixin' version '0.7.+'
+    id("net.neoforged.moddev") version "2.0.140"
+
 }
 
 version = mod_version
@@ -13,44 +12,62 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+validateAccessTransformers = true
+accessTransformers {
+    file('src/main/resources/META-INF/accesstransformer.cfg')
+}
+    version = project.neo_forge_version
 
-minecraft {
-    mappings channel: mapping_channel, version: mapping_version
-    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
-    copyIdeResources = true
+    parchment {
+        minecraftVersion = "1.21.1"
+        mappingsVersion = "2024.11.17"
+    }
+
     runs {
-        configureEach {
-            jvmArgs = [
-                    "-XX:+IgnoreUnrecognizedVMOptions",
-                    "-XX:+AllowEnhancedClassRedefinition"
-            ]
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            property 'mixin.env.remapRefMap', 'true'
-            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
-            // 控制台彩色打印
-            property 'terminal.jline', 'true'
-            mods {
-                "${mod_id}" {
-                    source sourceSets.main
-                }
-            }
-        }
         client {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            client()
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+        clientWorld {
+            client()
+            programArguments.addAll '--quickPlayPath', 'quickplay/modporter_smoke_world.json', '--quickPlaySingleplayer', 'modporter_smoke_world'
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
         }
         server {
-            property 'forge.enabledGameTestNamespaces', mod_id
-            args '--nogui'
+            server()
+            programArgument '--nogui'
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = org.slf4j.event.Level.DEBUG
         }
         gameTestServer {
-            property 'forge.enabledGameTestNamespaces', mod_id
+            type = "gameTestServer"
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         data {
-            workingDirectory project.file('run-data')
-            args '--mod', mod_id, '--all', '--output', file('src/generated/resources/'), '--existing', file('src/main/resources/')
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+    }
+
+    mods {
+        "${project.mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.matching { it.name == 'prepareGameTestServerRun' }.configureEach {
+    doLast {
+        def gameTestStructures = file('src/main/resources/gameteststructures')
+        if (gameTestStructures.exists()) {
+            copy {
+                from gameTestStructures
+                into file('run/gameteststructures')
+            }
         }
     }
 }
@@ -59,15 +76,7 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
     exclude '.cache/**'
 }
-
-mixin {
-    add sourceSets.main, "${mod_id}.refmap.json"
-    config "${mod_id}.mixins.json"
-
-    debug.verbose = true
-    debug.export = true
-    hotSwap = true
-}
+// Removed: mixin block not needed with moddev
 
 repositories {
     maven {
@@ -127,37 +136,36 @@ repositories {
 }
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // NeoForge dependency is now configured via neoForge { } block
 
-    implementation fg.deobf("curse.maven:kaleidoscope-cookery-1309203:7966280")
-    implementation fg.deobf("curse.maven:kaleidoscope-tavern-1475175:7785541")
+    implementation "curse.maven:kaleidoscope-cookery-1309203:7966280"
+    implementation "curse.maven:kaleidoscope-tavern-1475175:7785541"
 
     // JEI
-    compileOnly fg.deobf("mezz.jei:jei-1.20.1-common-api:${jei_version}")
-    compileOnly fg.deobf("mezz.jei:jei-1.20.1-forge-api:${jei_version}")
-    runtimeOnly fg.deobf("mezz.jei:jei-1.20.1-forge:${jei_version}")
+    compileOnly "mezz.jei:jei-1.21.1-common-api:19.21.2.313"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge:19.21.2.313"
+    runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.21.2.313"
 
     // Jade
-    implementation fg.deobf("maven.modrinth:jade:11.13.1+forge")
+    implementation "maven.modrinth:jade:15.11.0+neoforge"
 
     // Ponder
-    implementation fg.deobf("net.createmod.ponder:Ponder-Forge-1.20.1:1.0.80")
-    runtimeOnly fg.deobf("maven.modrinth:create:1.20.1-6.0.6")
+    implementation "net.createmod.ponder:ponder-neoforge:1.0.87+mc1.21.1"
+    runtimeOnly "maven.modrinth:create:6.0.10+mc1.21.1"
 
     // Patchouli
     implementation "curse.maven:patchouli-306770:6842247"
 
     // geckolib
-    implementation fg.deobf("curse.maven:geckolib-388172:7553267")
+    implementation "maven.modrinth:geckolib:4.9.6"
 }
 
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
-            forge_version          : forge_version,
-            forge_version_range    : forge_version_range,
+            neo_forge_version          : neo_forge_version,
+            neoforge_version_range    : neoforge_version_range,
             loader_version_range   : loader_version_range,
             mod_id                 : mod_id,
             mod_name               : mod_name,
@@ -168,7 +176,7 @@ tasks.named('processResources', ProcessResources).configure {
     ]
 
     inputs.properties replaceProperties
-    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]
     }
 }
@@ -180,7 +188,6 @@ tasks.named('jar', Jar).configure {
                 "Implementation-Version": "${version}"
         ])
     }
-    finalizedBy 'reobfJar'
 }
 
 tasks.withType(JavaCompile).configureEach {

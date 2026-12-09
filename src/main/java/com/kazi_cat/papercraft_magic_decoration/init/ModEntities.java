@@ -8,26 +8,27 @@ import com.kazi_cat.papercraft_magic_decoration.entity.projectile.ThrownVodkaEnt
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-
-@Mod.EventBusSubscriber(modid = PaperKiteManor.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.fml.common.EventBusSubscriber;
+@EventBusSubscriber(modid = PaperKiteManor.MOD_ID)
 public class ModEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, PaperKiteManor.MOD_ID);
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, PaperKiteManor.MOD_ID);
 
-    public static final RegistryObject<EntityType<AoaoEntity>> AOAO = ENTITY_TYPES.register("aoao", () -> AoaoEntity.TYPE);
-    public static final RegistryObject<EntityType<WhiteRabbitMaidEntity>> WHITE_RABBIT_MAID = ENTITY_TYPES.register("white_rabbit_maid", () -> WhiteRabbitMaidEntity.TYPE);
-    public static final RegistryObject<EntityType<BlackCatLobbyBoyEntity>> BLACK_CAT_LOBBY_BOY = ENTITY_TYPES.register("black_cat_lobby_boy", () -> BlackCatLobbyBoyEntity.TYPE);
-    public static final RegistryObject<EntityType<AirFlowCarpEntity>> AIR_FLOW_CARP = ENTITY_TYPES.register("air_flow_carp", () -> AirFlowCarpEntity.TYPE);
-    public static final RegistryObject<EntityType<PaperTigerEntity>> PAPER_TIGER = ENTITY_TYPES.register("paper_tiger", () -> PaperTigerEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<AoaoEntity>> AOAO = ENTITY_TYPES.register("aoao", () -> AoaoEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<WhiteRabbitMaidEntity>> WHITE_RABBIT_MAID = ENTITY_TYPES.register("white_rabbit_maid", () -> WhiteRabbitMaidEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<BlackCatLobbyBoyEntity>> BLACK_CAT_LOBBY_BOY = ENTITY_TYPES.register("black_cat_lobby_boy", () -> BlackCatLobbyBoyEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<AirFlowCarpEntity>> AIR_FLOW_CARP = ENTITY_TYPES.register("air_flow_carp", () -> AirFlowCarpEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<PaperTigerEntity>> PAPER_TIGER = ENTITY_TYPES.register("paper_tiger", () -> PaperTigerEntity.TYPE);
 
-    public static final RegistryObject<EntityType<FlyingChickenEntity>> FLYING_CHICKEN = ENTITY_TYPES.register("flying_chicken_projectile", () -> FlyingChickenEntity.TYPE);
-    public static final RegistryObject<EntityType<ThrownVodkaEntity>> THROWN_VODKA = ENTITY_TYPES.register("thrown_vodka", () -> ThrownVodkaEntity.TYPE);
-    public static final RegistryObject<EntityType<ThrownFireWhiskeyEntity>> THROWN_FIRE_WHISKEY = ENTITY_TYPES.register("thrown_fire_whiskey", () -> ThrownFireWhiskeyEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<FlyingChickenEntity>> FLYING_CHICKEN = ENTITY_TYPES.register("flying_chicken_projectile", () -> FlyingChickenEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownVodkaEntity>> THROWN_VODKA = ENTITY_TYPES.register("thrown_vodka", () -> ThrownVodkaEntity.TYPE);
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownFireWhiskeyEntity>> THROWN_FIRE_WHISKEY = ENTITY_TYPES.register("thrown_fire_whiskey", () -> ThrownFireWhiskeyEntity.TYPE);
 
     @SubscribeEvent
     static void addEntityAttributeEvent(EntityAttributeCreationEvent event) {

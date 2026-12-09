@@ -9,11 +9,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.items.ItemStackHandler;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.HolderLookup;
+
 
 public class KaziLuckyCatBlockEntity extends SimpleAnimatedBlockEntity implements MenuProvider {
     private static final String TAG_ITEMS = "items";
@@ -29,7 +33,6 @@ public class KaziLuckyCatBlockEntity extends SimpleAnimatedBlockEntity implement
         super(ModBlocks.KAZI_LUCKY_CAT_BE.get(), pos, state);
     }
 
-    @Override
     public AABB getRenderBoundingBox() {
         return AABBUtils.fromTo(worldPosition, worldPosition.above());
     }
@@ -45,17 +48,17 @@ public class KaziLuckyCatBlockEntity extends SimpleAnimatedBlockEntity implement
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains(TAG_ITEMS)) {
-            items.deserializeNBT(tag.getCompound(TAG_ITEMS));
+            items.deserializeNBT(registries, tag.getCompound(TAG_ITEMS));
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put(TAG_ITEMS, items.serializeNBT());
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put(TAG_ITEMS, items.serializeNBT(registries));
     }
 
     public ItemStackHandler getItems() { return this.items; }

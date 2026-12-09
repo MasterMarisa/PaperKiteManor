@@ -6,24 +6,26 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModContainers;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.SlotItemHandler;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
 
 import java.util.Objects;
 
 public class KaziLuckyCatContainer extends AbstractContainerMenu {
-    public static final MenuType<KaziLuckyCatContainer> TYPE = IForgeMenuType.create(KaziLuckyCatContainer::new);
+    public static final MenuType<KaziLuckyCatContainer> TYPE = IMenuTypeExtension.create(KaziLuckyCatContainer::new);
 
     protected final KaziLuckyCatBlockEntity blockEntity;
     protected final Level level;
 
+    @SuppressWarnings("this-escape")
     public KaziLuckyCatContainer(int containerId, Inventory playerInv, KaziLuckyCatBlockEntity blockEntity) {
         super(ModContainers.KAZI_LUCKY_CAT_CONTAINER.get(), containerId);
         this.blockEntity = blockEntity;

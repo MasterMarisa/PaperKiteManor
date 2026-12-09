@@ -29,6 +29,7 @@ public class VariantDecorationBlock extends HorizontalDirectionalBlock implement
     protected final IntegerProperty variantProperty;
     protected final EnumMap<Direction, VoxelShape> shapes;
 
+    @SuppressWarnings("this-escape")
     public VariantDecorationBlock(Properties properties, VoxelShape shape, int variants) {
         super(properties);
         this.variantProperty = IntegerProperty.create("variant", 0, variants - 1);

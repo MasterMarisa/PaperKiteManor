@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -18,20 +19,29 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraftforge.common.IPlantable;
+import net.minecraft.tags.BlockTags;
+import net.neoforged.neoforge.common.util.TriState;
+
 
 // TODO 泡沫种植箱的连接材质
 @SuppressWarnings("deprecation")
 public class FoamBoxWithDirtBlock extends FarmBlock {
+    public static final com.mojang.serialization.MapCodec<net.minecraft.world.level.block.FarmBlock> CODEC = simpleCodec(FoamBoxWithDirtBlock::new);
+
+    @Override
+    public com.mojang.serialization.MapCodec<net.minecraft.world.level.block.FarmBlock> codec() {
+        return CODEC;
+    }
+
+    @SuppressWarnings("this-escape")
     public FoamBoxWithDirtBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(this.stateDefinition.any().setValue(MOISTURE, MAX_MOISTURE));
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
-        ItemStack itemInHand = player.getItemInHand(hand);
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         BlockState aboveState = level.getBlockState(pos.above());
         if (itemInHand.is(Items.ROTTEN_FLESH) && aboveState.getBlock() instanceof BonemealableBlock bonemealable) {
             if (level instanceof ServerLevel serverLevel) {
@@ -39,18 +49,19 @@ public class FoamBoxWithDirtBlock extends FarmBlock {
                 bonemealable.performBonemeal(serverLevel, level.getRandom(), pos.above(), aboveState);
                 level.levelEvent(1505, pos.above(), 0);
             }
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override
-    public boolean canSustainPlant(BlockState state, BlockGetter level, BlockPos pos, Direction facing, IPlantable plantable) {
-        return true;
+    public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, BlockState plant) {
+        if (facing.getAxis() != Direction.Axis.Y) return TriState.FALSE;
+        if (plant.is(BlockTags.CROPS)) return TriState.TRUE;
+        return super.canSustainPlant(state, level, soilPosition, facing, plant);
     }
-
-    @Override
+@Override
     public void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {}
 
     @Override

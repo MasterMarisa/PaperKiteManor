@@ -8,6 +8,7 @@ import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -47,6 +49,7 @@ public class AnimatedOneByTwoBlock extends MultipartBlock implements SimpleWater
     protected final EnumMap<Direction, VoxelShape> shapesLeft;
     protected final EnumMap<Direction, VoxelShape> shapesRight;
 
+    @SuppressWarnings("this-escape")
     public AnimatedOneByTwoBlock(Properties properties, VoxelShape shapeLeft, VoxelShape shapesRight) {
         super(properties, 2);
         this.shapesLeft = VoxelShapeUtils.horizontalShapes(shapeLeft);
@@ -63,19 +66,18 @@ public class AnimatedOneByTwoBlock extends MultipartBlock implements SimpleWater
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos,
-                                 Player player, InteractionHand hand, BlockHitResult hit) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.getItemInHand(hand).isEmpty()) {
             Direction facing = state.getValue(FACING);
             BlockPos ep = state.getValue(partProperty) == 0 ? pos : pos.relative(facing.getClockWise());
             if (level.getBlockEntity(ep) instanceof SimpleAnimatedBlockEntity be) {
                 if (be.triggerAnimation()) {
-                    return InteractionResult.SUCCESS;
+                    return net.minecraft.world.ItemInteractionResult.SUCCESS;
                 }
             }
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

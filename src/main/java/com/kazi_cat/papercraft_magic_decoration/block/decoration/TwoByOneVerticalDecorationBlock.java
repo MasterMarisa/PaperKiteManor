@@ -36,6 +36,7 @@ public class TwoByOneVerticalDecorationBlock extends MultipartBlock implements S
     protected final EnumMap<Direction, VoxelShape> shapesBelow;
     protected final EnumMap<Direction, VoxelShape> shapesAbove;
 
+    @SuppressWarnings("this-escape")
     public TwoByOneVerticalDecorationBlock(Properties properties, VoxelShape shapeBelow, VoxelShape shapeAbove) {
         super(properties, 2);
         this.shapesBelow = VoxelShapeUtils.horizontalShapes(shapeBelow);

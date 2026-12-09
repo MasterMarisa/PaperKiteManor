@@ -9,16 +9,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.HolderLookup;
+
 
 public class DirtHoleBlockEntity extends BaseBlockEntity implements MenuProvider {
     private static final String TAG_ITEMS = "items";
 
     protected ItemStackHandler items = new ItemStackHandler(4) {
-        @Override
         protected void onContentsChanged(int slot) {
             refresh();
         }
@@ -39,16 +41,16 @@ public class DirtHoleBlockEntity extends BaseBlockEntity implements MenuProvider
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put(TAG_ITEMS, this.items.serializeNBT());
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put(TAG_ITEMS, this.items.serializeNBT(registries));
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains(TAG_ITEMS, Tag.TAG_COMPOUND)) {
-            this.items.deserializeNBT(tag.getCompound(TAG_ITEMS));
+            this.items.deserializeNBT(registries, tag.getCompound(TAG_ITEMS));
         }
     }
 

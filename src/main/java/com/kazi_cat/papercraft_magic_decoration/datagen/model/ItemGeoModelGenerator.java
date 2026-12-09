@@ -16,9 +16,8 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
-
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
@@ -27,9 +26,12 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ItemGeoModelGenerator implements DataProvider {
+
     private final Map<String, ModelData> data = Maps.newLinkedHashMap();
+
     private final PackOutput output;
 
     public ItemGeoModelGenerator(PackOutput output) {
@@ -47,12 +49,10 @@ public class ItemGeoModelGenerator implements DataProvider {
         simple(ModItems.LONG_STORAGE_TABLE);
         simple(ModItems.EDGED_CHALKBOARD);
         simple(ModItems.OLD_ORGAN);
-
         // 狼牙棒火腿肠
         simple(ModItems.SAUSAGE_MACE_WEAPON);
         ModelData rawSausageMaceWeapon = ModelData.simple("sausage_mace_weapon", "raw_sausage_mace_weapon", "sausage_mace_weapon");
         add(ModItems.RAW_SAUSAGE_MACE_WEAPON, rawSausageMaceWeapon);
-
         // 漫画肉
         ModelData mangaMeat = ModelData.simple("manga_meat", "manga_meat_grill", "manga_meat");
         ModelData rawMangaMeat = ModelData.simple("manga_meat", "raw_manga_meat_grill", "manga_meat");
@@ -60,8 +60,8 @@ public class ItemGeoModelGenerator implements DataProvider {
         add(ModItems.RAW_MANGA_MEAT, rawMangaMeat);
     }
 
-    public void simple(RegistryObject<Item> key) {
-        var itemKey = ForgeRegistries.ITEMS.getKey(key.get());
+    public void simple(DeferredHolder<Item, Item> key) {
+        var itemKey = BuiltInRegistries.ITEM.getKey(key.get());
         if (itemKey == null) {
             throw new IllegalArgumentException("Item not registered: " + key.getId());
         }
@@ -71,29 +71,28 @@ public class ItemGeoModelGenerator implements DataProvider {
     /**
      * 使用方块注册名的 path 部分作为文件名
      */
-    public final void add(RegistryObject<Item> key, ModelData value) {
-        var itemKey = ForgeRegistries.ITEMS.getKey(key.get());
+    public final void add(DeferredHolder<Item, Item> key, ModelData value) {
+        var itemKey = BuiltInRegistries.ITEM.getKey(key.get());
         if (itemKey == null) {
             throw new IllegalArgumentException("Item not registered: " + key.getId());
         }
         this.add(itemKey.getPath(), value);
     }
 
-    public void add(String fileName, ModelData value) { this.data.put(fileName, value); }
+    public void add(String fileName, ModelData value) {
+        this.data.put(fileName, value);
+    }
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         this.addMappings();
-
         List<CompletableFuture<?>> futures = Lists.newArrayList();
         var pathProvider = this.output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "geomodel/item_mappings");
-
         for (var entry : data.entrySet()) {
-            var filePath = pathProvider.json(new ResourceLocation(PaperKiteManor.MOD_ID, entry.getKey()));
+            var filePath = pathProvider.json(ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, entry.getKey()));
             var future = this.saveStable(cache, entry.getValue().toJson(), filePath);
             futures.add(future);
         }
-
         return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
     }
 
@@ -103,13 +102,11 @@ public class ItemGeoModelGenerator implements DataProvider {
             try {
                 ByteArrayOutputStream stream = new ByteArrayOutputStream();
                 HashingOutputStream hashing = new HashingOutputStream(Hashing.sha1(), stream);
-
                 try (JsonWriter writer = new JsonWriter(new OutputStreamWriter(hashing, StandardCharsets.UTF_8))) {
                     writer.setSerializeNulls(false);
                     writer.setIndent("  ");
                     GsonHelper.writeValue(writer, json, null);
                 }
-
                 output.writeIfNeeded(path, stream.toByteArray(), hashing.hash());
             } catch (IOException ioexception) {
                 LOGGER.error("Failed to save file to {}", path, ioexception);
@@ -123,6 +120,7 @@ public class ItemGeoModelGenerator implements DataProvider {
     }
 
     public record ModelData(ResourceLocation model, ResourceLocation texture, ResourceLocation animation) {
+
         public JsonObject toJson() {
             JsonObject json = new JsonObject();
             json.addProperty("model", model.toString());
@@ -136,11 +134,7 @@ public class ItemGeoModelGenerator implements DataProvider {
         }
 
         public static ModelData simple(String model, String texture, String animation) {
-            return new ModelData(
-                    PaperKiteManor.modLoc("geo/%s.geo.json".formatted(model)),
-                    PaperKiteManor.modLoc("textures/block/%s.png".formatted(texture)),
-                    PaperKiteManor.modLoc("%s.animation.json".formatted(animation))
-            );
+            return new ModelData(PaperKiteManor.modLoc("geo/%s.geo.json".formatted(model)), PaperKiteManor.modLoc("textures/block/%s.png".formatted(texture)), PaperKiteManor.modLoc("%s.animation.json".formatted(animation)));
         }
     }
 }

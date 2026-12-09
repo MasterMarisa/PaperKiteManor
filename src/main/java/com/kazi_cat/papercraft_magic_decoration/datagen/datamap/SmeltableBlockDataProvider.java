@@ -19,7 +19,8 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.io.ByteArrayOutputStream;
@@ -90,7 +91,7 @@ public class SmeltableBlockDataProvider implements DataProvider {
      * 使用物品注册名的 path 部分作为文件名
      */
     public void add(Block key, SmeltableBlockData data) {
-        var blockKey = ForgeRegistries.BLOCKS.getKey(key);
+        var blockKey = BuiltInRegistries.BLOCK.getKey(key);
         if (blockKey == null) {
             throw new IllegalArgumentException("Block not registered: " + key.getName());
         }

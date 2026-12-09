@@ -16,7 +16,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Matrix4f;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
 import software.bernie.geckolib.model.GeoModel;
-
 import javax.annotation.Nullable;
 import java.io.IOException;
 import java.io.InputStream;
@@ -30,9 +29,13 @@ import java.util.stream.Collectors;
 
 @SuppressWarnings("unchecked")
 public class BlockGeoModelManager {
+
     public static final String NAMESPACE = "papercraft_magic_decoration";
+
     public static final String PATH = "geomodel/blockstate_mappings";
+
     private static final ConcurrentHashMap<ModelResourceLocation, GeoModel<?>> models;
+
     private static final ConcurrentHashMap<ModelResourceLocation, Matrix4f> transformations;
 
     @Nullable
@@ -51,23 +54,18 @@ public class BlockGeoModelManager {
     public static void loadModelMappings() {
         models.clear();
         ResourceManager resourceManager = Minecraft.getInstance().getResourceManager();
-        Map<ResourceLocation, Resource> resources = resourceManager.listResources(
-                PATH,
-                location -> location.getNamespace().equals(NAMESPACE) && location.getPath().endsWith(".json")
-        );
-
+        Map<ResourceLocation, Resource> resources = resourceManager.listResources(PATH, location -> location.getNamespace().equals(NAMESPACE) && location.getPath().endsWith(".json"));
         int jsonLoaded = 0;
         for (ResourceLocation key : resources.keySet()) {
             Resource resource = resources.get(key);
             String filePath = key.getPath();
-            ResourceLocation blockLocation = new ResourceLocation(PaperKiteManor.MOD_ID, filePath.substring(filePath.lastIndexOf("/") + 1, filePath.lastIndexOf(".")));
-
-            try (InputStream is = resource.open(); InputStreamReader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
+            ResourceLocation blockLocation = ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, filePath.substring(filePath.lastIndexOf("/") + 1, filePath.lastIndexOf(".")));
+            try (InputStream is = resource.open();
+                InputStreamReader reader = new InputStreamReader(is, StandardCharsets.UTF_8)) {
                 JsonObject root = GsonHelper.parse(reader);
                 Map<ModelResourceLocation, String> variantToId = new HashMap<>();
                 Map<String, RecordGeoModel<?>> idToModel = new HashMap<>();
                 Map<String, Matrix4f> idToMatrix = new HashMap<>();
-
                 if (root.has("variants") && root.get("variants").isJsonObject()) {
                     JsonObject variantsObj = root.getAsJsonObject("variants");
                     for (Map.Entry<String, JsonElement> entry : variantsObj.entrySet()) {
@@ -80,26 +78,23 @@ public class BlockGeoModelManager {
                 } else {
                     throw new JsonParseException("JSON 缺少 'variants' 字段或格式错误");
                 }
-
                 if (root.has("models") && root.get("models").isJsonObject()) {
                     JsonObject modelsObj = root.getAsJsonObject("models");
                     for (Map.Entry<String, JsonElement> entry : modelsObj.entrySet()) {
-                        String id = entry.getKey(); // 如 "0"
+                        // 如 "0"
+                        String id = entry.getKey();
                         JsonObject modelObj = entry.getValue().getAsJsonObject();
-
                         // 解析 model 字段
                         String modelPath = getStringOrEmpty(modelObj, "model");
                         String texturePath = getStringOrEmpty(modelObj, "texture");
                         String animationPath = getStringOrEmpty(modelObj, "animation");
-
                         // 创建 ResourceLocation
                         ResourceLocation modelLoc = ResourceLocation.tryParse(modelPath);
                         ResourceLocation textureLoc = ResourceLocation.tryParse(texturePath);
                         ResourceLocation animationLoc = ResourceLocation.tryParse(animationPath);
-                        if (modelLoc == null || textureLoc == null || animationLoc == null) continue;
-
+                        if (modelLoc == null || textureLoc == null || animationLoc == null)
+                            continue;
                         idToModel.put(id, new RecordGeoModel<>(modelLoc, textureLoc, animationLoc));
-
                         double[] translation = getArray3OrEmpty(modelObj, "translation");
                         double[] rotation = getArray3OrEmpty(modelObj, "rotation");
                         double[] scale = getArray3OrEmpty(modelObj, "scale");
@@ -111,7 +106,6 @@ public class BlockGeoModelManager {
                 } else {
                     throw new JsonParseException("JSON 缺少 'models' 字段或格式错误");
                 }
-
                 for (Map.Entry<ModelResourceLocation, String> entry : variantToId.entrySet()) {
                     if (idToModel.containsKey(entry.getValue())) {
                         models.put(entry.getKey(), idToModel.get(entry.getValue()));
@@ -127,25 +121,20 @@ public class BlockGeoModelManager {
                 System.err.println("IO 异常：" + key);
             }
         }
-
         PaperKiteManor.LOGGER.info("已加载完成BlockState -> GeoModel映射, 共成功加载 {} / {} 个 JSON 文件, {} 条映射", jsonLoaded, resources.size(), models.size());
     }
 
     /**
      * 将无序的BlockState变种字符串转换为ModelResourceLocation
      */
-    public static @Nullable ModelResourceLocation convertToModelLocation(ResourceLocation blockLocation, String stateString) {
+    @Nullable
+    public static ModelResourceLocation convertToModelLocation(ResourceLocation blockLocation, String stateString) {
         Map<String, String> propertyMap = parseStateString(stateString);
         if (propertyMap.isEmpty()) {
             return null;
         }
-
-        String sortedVariant = propertyMap.entrySet().stream()
-                .sorted(Map.Entry.comparingByKey())
-                .map(entry -> entry.getKey() + "=" + entry.getValue())
-                .collect(Collectors.joining(","));
-
-        return new ModelResourceLocation(blockLocation, sortedVariant);
+        String sortedVariant = propertyMap.entrySet().stream().sorted(Map.Entry.comparingByKey()).map(entry -> entry.getKey() + "=" + entry.getValue()).collect(Collectors.joining(","));
+        return ModelResourceLocation.standalone(blockLocation);
     }
 
     /**
@@ -156,7 +145,6 @@ public class BlockGeoModelManager {
         if (stateString.isEmpty()) {
             return map;
         }
-
         String[] pairs = stateString.split(",");
         for (String pair : pairs) {
             String[] keyValue = pair.split("=");

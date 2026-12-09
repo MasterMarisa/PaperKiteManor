@@ -25,6 +25,10 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+
+
 
 public class DistillationRecipeCategory implements IRecipeCategory<DistillationRecipe> {
     public static final RecipeType<DistillationRecipe> TYPE = RecipeType.create(PaperKiteManor.MOD_ID, "distillation", DistillationRecipe.class);
@@ -49,7 +53,7 @@ public class DistillationRecipeCategory implements IRecipeCategory<DistillationR
             return List.of();
         }
         List<DistillationRecipe> DistillationRecipes = Lists.newArrayList();
-        DistillationRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.DISTILLATION_RECIPE));
+        DistillationRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.DISTILLATION_RECIPE).stream().map(RecipeHolder::value).toList());
         return DistillationRecipes;
     }
 
@@ -61,8 +65,8 @@ public class DistillationRecipeCategory implements IRecipeCategory<DistillationR
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, DistillationRecipe recipe, IFocusGroup focuses) {
         List<Ingredient> ingredients = NonNullList.withSize(9, Ingredient.EMPTY);
-        for (int i = 0; i < recipe.ingredients().size(); i++) {
-            ingredients.set(i, recipe.ingredients().get(i));
+        for (int i = 0; i < recipe.getIngredients().size(); i++) {
+            ingredients.set(i, recipe.getIngredients().get(i));
         }
         ItemStack output = recipe.result();
 
@@ -89,12 +93,10 @@ public class DistillationRecipeCategory implements IRecipeCategory<DistillationR
         return TITLE;
     }
 
-    @Override
     public int getWidth() {
         return WIDTH;
     }
 
-    @Override
     public int getHeight() {
         return HEIGHT;
     }

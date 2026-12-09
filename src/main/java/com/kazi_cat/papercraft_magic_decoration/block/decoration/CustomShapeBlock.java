@@ -9,6 +9,11 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 @SuppressWarnings("deprecation")
 public class CustomShapeBlock extends Block {
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return simpleCodec(properties -> new CustomShapeBlock(properties, this.shape));
+    }
+
     private final VoxelShape shape;
 
     public CustomShapeBlock(Properties properties, VoxelShape shape) {

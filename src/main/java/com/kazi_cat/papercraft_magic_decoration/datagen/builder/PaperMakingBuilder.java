@@ -3,8 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.datagen.builder;
 import com.google.gson.JsonObject;
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
-import net.minecraft.advancements.CriterionTriggerInstance;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -13,11 +12,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.function.Consumer;
+import net.minecraft.advancements.Criterion;
+import com.mojang.serialization.JsonOps;
+
+
 
 public class PaperMakingBuilder implements RecipeBuilder {
     private static final String NAME = "papermaking";
@@ -50,7 +54,7 @@ public class PaperMakingBuilder implements RecipeBuilder {
     }
 
     @Override
-    public RecipeBuilder unlockedBy(String name, CriterionTriggerInstance trigger) {
+    public RecipeBuilder unlockedBy(String name, Criterion<?> trigger) {
         return this;
     }
 
@@ -63,24 +67,24 @@ public class PaperMakingBuilder implements RecipeBuilder {
     public Item getResult() { return this.result.getItem(); }
 
     @Override
-    public void save(Consumer<FinishedRecipe> output) {
+    public void save(RecipeOutput output) {
         String path = RecipeBuilder.getDefaultRecipeId(this.getResult()).getPath();
         ResourceLocation filePath = PaperKiteManor.modLoc(NAME + "/" + path);
         this.save(output, filePath);
     }
 
     @Override
-    public void save(Consumer<FinishedRecipe> output, String recipeId) {
+    public void save(RecipeOutput output, String recipeId) {
         ResourceLocation filePath = PaperKiteManor.modLoc(NAME + "/" + recipeId);
         this.save(output, filePath);
     }
 
     @Override
-    public void save(Consumer<FinishedRecipe> recipeOutput, ResourceLocation id) {
+    public void save(RecipeOutput recipeOutput, ResourceLocation id) {
         recipeOutput.accept(new PaperMakingBuilderFinishedRecipe(id, this.ingredient, this.result));
     }
 
-    public static class PaperMakingBuilderFinishedRecipe implements FinishedRecipe {
+    public static class PaperMakingBuilderFinishedRecipe implements RecipeOutput {
         private final ResourceLocation id;
         private final Ingredient ingredient;
         private final ItemStack result;
@@ -93,19 +97,17 @@ public class PaperMakingBuilder implements RecipeBuilder {
 
         @Override
         public void serializeRecipeData(JsonObject json) {
-            json.add("ingredient", this.ingredient.toJson());
+            json.add("ingredient", net.minecraft.world.item.crafting.Ingredient.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, this.ingredient).getOrThrow());
 
             JsonObject resultJson = new JsonObject();
-            resultJson.addProperty("item", Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(this.result.getItem())).toString());
+            resultJson.addProperty("item", Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(this.result.getItem())).toString());
             json.add("result", resultJson);
         }
 
-        @Override
         public ResourceLocation getId() {
             return this.id;
         }
 
-        @Override
         public RecipeSerializer<?> getType() {
             return ModRecipes.PAPERMAKING_SERIALIZER.get();
         }

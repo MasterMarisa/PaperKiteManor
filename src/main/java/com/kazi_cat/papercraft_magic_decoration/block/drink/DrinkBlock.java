@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -28,7 +29,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.apache.commons.compress.utils.Lists;
 import org.jetbrains.annotations.Nullable;
 
@@ -46,6 +47,7 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
     protected final IntegerProperty countProperty;
     protected final EnumMap<Direction, VoxelShape>[][][] shapes;
 
+    @SuppressWarnings("this-escape")
     public DrinkBlock(Properties properties, int maxCount, VoxelShape... shapes) {
         super(properties);
         this.maxCount = maxCount;
@@ -73,12 +75,11 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        ItemStack itemInHand = player.getItemInHand(hand);
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
 
         if (itemInHand.is(this.asItem())) {
             int count = state.getValue(this.countProperty);
@@ -94,7 +95,7 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
                 if (!player.isCreative()) {
                     itemInHand.shrink(1);
                 }
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
         }
 
@@ -104,7 +105,7 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
                 int x = Mth.clamp(state.getValue(X_OFFSET) + direction.getStepX(), 0, 4);
                 int z = Mth.clamp(state.getValue(Z_OFFSET) + direction.getStepZ(), 0, 4);
                 level.setBlockAndUpdate(pos, state.setValue(X_OFFSET, x).setValue(Z_OFFSET, z));
-                return InteractionResult.SUCCESS;
+                return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
 
             int count = state.getValue(this.countProperty);
@@ -116,10 +117,10 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
                 level.removeBlock(pos, false);
             }
             ItemHandlerHelper.giveItemToPlayer(player, this.asItem().getDefaultInstance());
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

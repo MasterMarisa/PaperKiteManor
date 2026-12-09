@@ -5,21 +5,23 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModContainers;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.common.extensions.IForgeMenuType;
-import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.items.SlotItemHandler;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
+import net.neoforged.neoforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.SlotItemHandler;
 
 public class BunnySuitcaseContainer extends AbstractContainerMenu {
-    public static final MenuType<BunnySuitcaseContainer> TYPE = IForgeMenuType.create(BunnySuitcaseContainer::new);
+    public static final MenuType<BunnySuitcaseContainer> TYPE = IMenuTypeExtension.create(BunnySuitcaseContainer::new);
 
     protected final WhiteRabbitMaidEntity entity;
     protected final Level level;
 
+    @SuppressWarnings("this-escape")
     public BunnySuitcaseContainer(int containerId, Inventory playerInv, WhiteRabbitMaidEntity entity) {
         super(ModContainers.BUNNY_SUITCASE_CONTAINER.get(), containerId);
         this.entity = entity;

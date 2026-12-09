@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.core.HolderLookup;
+
 
 public class OldOrganBlockEntity extends SimpleAnimatedBlockEntity {
     public static final String TAG_COOLDOWN = "cooldown";
@@ -32,16 +34,16 @@ public class OldOrganBlockEntity extends SimpleAnimatedBlockEntity {
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains(TAG_COOLDOWN)) {
             cooldown = tag.getInt(TAG_COOLDOWN);
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
         tag.putInt(TAG_COOLDOWN, cooldown);
     }
 }

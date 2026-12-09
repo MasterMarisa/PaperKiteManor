@@ -16,6 +16,7 @@ import software.bernie.geckolib.model.data.EntityModelData;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
 public class WhiteRabbitMaidRenderer extends GeoEntityRenderer<WhiteRabbitMaidEntity> {
+    @SuppressWarnings("this-escape")
     public WhiteRabbitMaidRenderer(EntityRendererProvider.Context renderManager) {
         super(renderManager, new RecordGeoModel<>(
                 PaperKiteManor.modLoc("geo/white_rabbit_maid.geo.json"),

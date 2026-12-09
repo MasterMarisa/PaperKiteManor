@@ -22,14 +22,16 @@ import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraftforge.client.model.generators.BlockStateProvider;
-import net.minecraftforge.client.model.generators.ConfiguredModel;
-import net.minecraftforge.client.model.generators.ModelFile;
-import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class BlockStateGenerator extends BlockStateProvider {
+
     public BlockStateGenerator(PackOutput output, ExistingFileHelper exFileHelper) {
         super(output, PaperKiteManor.MOD_ID, exFileHelper);
     }
@@ -66,26 +68,20 @@ public class BlockStateGenerator extends BlockStateProvider {
         simpleBlock(ModBlocks.FOAM_BOX_WITH_DIRT.get(), new ModelFile.UncheckedModelFile(modLoc("block/foam_box_with_dirt")));
         simpleBlock(ModBlocks.VODKA.get(), new ModelFile.UncheckedModelFile(modLoc("block/vodka")));
         simpleBlock(ModBlocks.FIRE_WHISKEY.get(), new ModelFile.UncheckedModelFile(modLoc("block/fire_whiskey")));
-
         crop(ModBlocks.COFFEE_PASTINACA_SATIVA, "coffee_pastinaca_sativa");
-
         smeltable(ModBlocks.SAUSAGE_MACE_WEAPON_BLOCK.get(), "sausage_mace_weapon");
         smeltable(ModBlocks.MANGA_MEAT.get(), "manga_meat");
-
         multipartSmeltable(ModBlocks.SALMON_HEAD.get(), "salmon_head");
         multipartSmeltable(ModBlocks.CHUNKY_SALMON.get(), "chunky_salmon", ChunkySalmonBlock.VARIANT);
         multipartSmeltable(ModBlocks.MONSTER_STEAK.get(), "monster_steak");
-
         variant(ModBlocks.TRAY_BLOCK.get(), "tray", ((VariantDecorationBlock) ModBlocks.TRAY_BLOCK.get()).getVariantProperty());
         variant(ModBlocks.KNITTED_LEOPARD_RUG.get(), "knitted_leopard_rug", ((VariantDecorationBlock) ModBlocks.KNITTED_LEOPARD_RUG.get()).getVariantProperty());
-
         multipart(ModBlocks.COFFEE_PASTINACA_SATIVA_RIM.get(), "coffee_pastinaca_sativa_rim");
         multipart(ModBlocks.ROSES_IN_WATER_BOTTLE.get(), "roses_in_water_bottle");
         multipart(ModBlocks.CUPBOARD.get(), "cupboard");
         multipart(ModBlocks.FIREPLACE_DECORATION.get(), "fireplace_decoration");
         multipart(ModBlocks.LARGE_DINING_TABLE.get(), "large_dining_table");
         multipart(ModBlocks.RED_VELVET_CHAISE_LONGUE.get(), "red_velvet_chaise_longue");
-
         horizontalBlock(ModBlocks.OLD_ORGAN.get(), new ModelFile.UncheckedModelFile(modLoc("block/old_organ")));
         horizontalBlock(ModBlocks.WOODWORKING_TABLE.get(), new ModelFile.UncheckedModelFile(modLoc("block/woodworking_table")));
         horizontalBlock(ModBlocks.LONG_STORAGE_TABLE.get(), new ModelFile.UncheckedModelFile(modLoc("block/long_storage_table")));
@@ -122,12 +118,17 @@ public class BlockStateGenerator extends BlockStateProvider {
             int part = state.getValue(((MultipartBlock) ModBlocks.OVERSIZED_BOX_OF_CHOCOLATES.get()).getPartProperty());
             String name;
             if (opened) {
-                name = switch (content) {
-                    case 0 -> "empty";
-                    case 1 -> "truffle";
-                    case 2 -> "milk";
-                    case 3 -> "praline";
-                    default -> "";
+                name = switch(content) {
+                    case 0 ->
+                        "empty";
+                    case 1 ->
+                        "truffle";
+                    case 2 ->
+                        "milk";
+                    case 3 ->
+                        "praline";
+                    default ->
+                        "";
                 };
             } else {
                 name = "unopened";
@@ -151,23 +152,21 @@ public class BlockStateGenerator extends BlockStateProvider {
             ResourceLocation file = modLoc("block/umbrella_cashew%s".formatted(mature ? "_mature" : ""));
             return new ModelFile.UncheckedModelFile(file);
         });
-
         getVariantBuilder(ModBlocks.SPORES_COLLECTION_PLATE.get()).forAllStates(state -> {
             boolean filled = state.getValue(SporesCollectionPlateBlock.FILLED);
             ResourceLocation file = modLoc("block/spores_collection_plate%s".formatted(filled ? "_filled" : ""));
             return ConfiguredModel.builder().modelFile(new ModelFile.UncheckedModelFile(file)).build();
         });
-
         axisBlock((RotatedPillarBlock) ModBlocks.CANOPY_TREE_LIMB.get(), new ModelFile.UncheckedModelFile(modLoc("block/canopy_tree_limb")), new ModelFile.UncheckedModelFile(modLoc("block/canopy_tree_limb_horizontal")));
-
         buttonBlock((ButtonBlock) ModBlocks.LOUD_BUTTON.get(), new ModelFile.UncheckedModelFile(modLoc("block/loud_button")), new ModelFile.UncheckedModelFile(modLoc("block/loud_button")));
-
         DrinkRegistry.DRINK_DATA_MAP.forEach((key, data) -> {
-            Block block = ForgeRegistries.BLOCKS.getValue(key);
+            Block block = BuiltInRegistries.BLOCK.get(key);
             if (block != null) {
-                switch (data.getBlockType()) {
-                    case SIMPLE -> drink(block, key.getPath());
-                    case BOXED -> boxedDrink(block, key.getPath());
+                switch(data.getBlockType()) {
+                    case SIMPLE ->
+                        drink(block, key.getPath());
+                    case BOXED ->
+                        boxedDrink(block, key.getPath());
                 }
             }
         });
@@ -175,7 +174,7 @@ public class BlockStateGenerator extends BlockStateProvider {
 
     public void drink(Block block, String name) {
         if (block instanceof DrinkBlock drink) {
-            ResourceLocation air = new ResourceLocation("minecraft:air");
+            ResourceLocation air = ResourceLocation.parse("minecraft:air");
             horizontalBlock(block, state -> {
                 int count = state.getValue(drink.getCountProperty());
                 int x = state.getValue(DrinkBlock.X_OFFSET);
@@ -188,7 +187,7 @@ public class BlockStateGenerator extends BlockStateProvider {
 
     public void boxedDrink(Block block, String name) {
         if (block instanceof BoxedDrinkBlock drink) {
-            ResourceLocation air = new ResourceLocation("minecraft:air");
+            ResourceLocation air = ResourceLocation.parse("minecraft:air");
             horizontalBlock(block, state -> {
                 int count = state.getValue(drink.getCountProperty());
                 int x = state.getValue(DrinkBlock.X_OFFSET);
@@ -200,13 +199,11 @@ public class BlockStateGenerator extends BlockStateProvider {
         }
     }
 
-    public void crop(RegistryObject<Block> block, String name) {
+    public void crop(DeferredHolder<Block, Block> block, String name) {
         getVariantBuilder(block.get()).forAllStates(state -> {
             int age = state.getValue(CropBlock.AGE);
             ResourceLocation file = modLoc("block/crop/%s/age%d".formatted(name, age));
-            return ConfiguredModel.builder()
-                    .modelFile(new ModelFile.UncheckedModelFile(file))
-                    .build();
+            return ConfiguredModel.builder().modelFile(new ModelFile.UncheckedModelFile(file)).build();
         });
     }
 
@@ -222,7 +219,7 @@ public class BlockStateGenerator extends BlockStateProvider {
         if (!(block instanceof MultipartBlock multipart)) {
             return;
         }
-       variant(block, name, multipart.getPartProperty());
+        variant(block, name, multipart.getPartProperty());
     }
 
     public void smeltable(Block block, String name) {

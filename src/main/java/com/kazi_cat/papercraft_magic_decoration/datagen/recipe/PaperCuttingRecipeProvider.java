@@ -3,18 +3,22 @@ package com.kazi_cat.papercraft_magic_decoration.datagen.recipe;
 import com.kazi_cat.papercraft_magic_decoration.datagen.builder.PaperCuttingBuilder;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Consumer;
+import net.minecraft.core.HolderLookup;
+import java.util.concurrent.CompletableFuture;
+
+
 
 public class PaperCuttingRecipeProvider extends ModRecipeProvider {
-    public PaperCuttingRecipeProvider(PackOutput output) {
-        super(output);
+    public PaperCuttingRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> consumer) {
+    public void buildRecipes(RecipeOutput consumer) {
         PaperCuttingBuilder.builder()
                 .setIngredient(ModItems.BLACK_PAPER_BLOCK.get())
                 .setResult(new ItemStack(ModItems.BLACK_PAPER.get(), 8))

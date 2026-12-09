@@ -6,37 +6,49 @@ import com.kazi_cat.papercraft_magic_decoration.network.message.SmeltableBlockDa
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.network.NetworkDirection;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.PacketDistributor;
-import net.minecraftforge.network.simple.SimpleChannel;
-
+import net.minecraft.world.entity.EquipmentSlot;
 import java.util.Optional;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.registration.NetworkRegistry;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 
 public class NetworkHandler {
-    private static final String VERSION = "1.0.0";
-    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(PaperKiteManor.modLoc("network"), () -> "1.0.0", (it) -> it.equals("1.0.0"), (it) -> it.equals("1.0.0"));
+
+    public static void registerPackets() {
+    }
 
     public static void init() {
-        CHANNEL.registerMessage(0, OffersSyncS2CMessage.class,
-                OffersSyncS2CMessage::encode, OffersSyncS2CMessage::decode,
-                OffersSyncS2CMessage::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-
-        CHANNEL.registerMessage(1, SmeltableBlockDataSyncS2CMessage.class,
-                SmeltableBlockDataSyncS2CMessage::encode, SmeltableBlockDataSyncS2CMessage::decode,
-                SmeltableBlockDataSyncS2CMessage::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        registerPackets();
     }
 
-    public static void sendToClientPlayer(Object message, Player player) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> (ServerPlayer)player), message);
+    public static void register() {
+        registerPackets();
     }
 
-    public static void sendToTrackingEntity(Object message, Entity centerEntity) {
-        CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> centerEntity), message);
+    public static <T extends CustomPacketPayload> void sendToPlayer(ServerPlayer player, T msg) {
+        if (NetworkRegistry.hasChannel(player.connection, msg.type().id())) {
+            PacketDistributor.sendToPlayer(player, msg);
+        }
     }
 
-    public static void sendToServer(Object message) {
-        CHANNEL.sendToServer(message);
+    public static <T extends CustomPacketPayload> void sendToPlayer(T msg, ServerPlayer player) {
+        sendToPlayer(player, msg);
+    }
+
+    public static <T extends CustomPacketPayload> void sendToAllClients(T msg) {
+        PacketDistributor.sendToAllPlayers(msg);
+    }
+
+    public static <T extends CustomPacketPayload> void sendToClientPlayer(T message, Player player) {
+        PacketDistributor.sendToPlayer((ServerPlayer) player, message);
+    }
+
+    public static <T extends CustomPacketPayload> void sendToTrackingEntity(T message, Entity centerEntity) {
+        PacketDistributor.sendToPlayersTrackingEntity(centerEntity, message);
+    }
+
+    public static <T extends CustomPacketPayload> void sendToServer(T message) {
+        PacketDistributor.sendToServer(message);
     }
 
 }

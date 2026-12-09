@@ -14,7 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 public class PaperCuttingRecipe extends SingleItemRecipe {
     public PaperCuttingRecipe(ResourceLocation id, Ingredient ingredient, ItemStack result) {
         super(ModRecipes.PAPERCUTTING_RECIPE, ModRecipes.PAPERCUTTING_SERIALIZER.get(),
-                id, StringUtils.EMPTY, ingredient, result);
+                StringUtils.EMPTY, ingredient, result);
     }
 
     @Override

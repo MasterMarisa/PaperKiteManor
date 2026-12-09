@@ -6,7 +6,7 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
@@ -24,6 +24,18 @@ import org.jetbrains.annotations.Nullable;
 
 @SuppressWarnings("deprecation")
 public class LoudButtonBlock extends ButtonBlock implements EntityBlock {
+    public static final com.mojang.serialization.MapCodec<net.minecraft.world.level.block.ButtonBlock> CODEC = simpleCodec(LoudButtonBlock::new);
+
+    @Override
+    public com.mojang.serialization.MapCodec<net.minecraft.world.level.block.ButtonBlock> codec() {
+        return CODEC;
+    }
+
+
+    public LoudButtonBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
     protected static final VoxelShape CEILING_AABB = Block.box(4.5, 9, 4.5, 11.5, 16, 11.5);
     protected static final VoxelShape FLOOR_AABB = Block.box(4.5, 0, 4.5, 11.5, 7, 11.5);
     protected static final VoxelShape NORTH_AABB = Block.box(4.5, 4.5, 9, 11.5, 11.5, 16);
@@ -48,7 +60,8 @@ public class LoudButtonBlock extends ButtonBlock implements EntityBlock {
                 BlockSetType.WARPED, 20, true);
     }
 
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (state.getValue(POWERED)) {
             return InteractionResult.CONSUME;
         } else {
@@ -58,7 +71,6 @@ public class LoudButtonBlock extends ButtonBlock implements EntityBlock {
         }
     }
 
-    @Override
     public void press(BlockState state, Level level, BlockPos pos) {
         super.press(state, level, pos);
         if (level.getBlockEntity(pos) instanceof SimpleAnimatedBlockEntity be) {

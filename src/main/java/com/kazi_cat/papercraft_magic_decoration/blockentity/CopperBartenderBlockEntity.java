@@ -15,6 +15,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -29,7 +30,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
@@ -38,6 +39,8 @@ import software.bernie.geckolib.core.animation.AnimationController;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import net.minecraft.core.HolderLookup;
+
 
 public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBlockEntity, MenuProvider {
     private static final String TAG_ITEMS = "items";
@@ -146,17 +149,17 @@ public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBl
     public boolean isShaking() { return this.currentTick > 0; }
 
     @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put(TAG_ITEMS, this.items.serializeNBT());
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.saveAdditional(tag, registries);
+        tag.put(TAG_ITEMS, this.items.serializeNBT(registries));
         tag.putInt(TAG_CURRENT_TICK, this.currentTick);
     }
 
     @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+        super.loadAdditional(tag, registries);
         if (tag.contains(TAG_ITEMS, Tag.TAG_COMPOUND)) {
-            this.items.deserializeNBT(tag.getCompound(TAG_ITEMS));
+            this.items.deserializeNBT(registries, tag.getCompound(TAG_ITEMS));
         }
         if (tag.contains(TAG_CURRENT_TICK)) {
             this.currentTick = tag.getInt(TAG_CURRENT_TICK);

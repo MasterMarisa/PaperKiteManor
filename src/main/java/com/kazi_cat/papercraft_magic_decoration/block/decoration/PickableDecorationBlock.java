@@ -6,6 +6,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
@@ -36,6 +37,7 @@ public class PickableDecorationBlock extends HorizontalDirectionalBlock implemen
     protected final Supplier<List<ItemStack>> pickupLoot;
     protected final EnumMap<Direction, VoxelShape> shapes;
 
+    @SuppressWarnings("this-escape")
     public PickableDecorationBlock(Properties properties, Supplier<List<ItemStack>> pickupLoot, VoxelShape shape) {
         super(properties);
         this.pickupLoot = pickupLoot;
@@ -47,9 +49,9 @@ public class PickableDecorationBlock extends HorizontalDirectionalBlock implemen
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!player.isSecondaryUseActive() && player.getMainHandItem().isEmpty()) {
             for (var stack : pickupLoot.get()) {
@@ -63,9 +65,9 @@ public class PickableDecorationBlock extends HorizontalDirectionalBlock implemen
                     soundType.getPitch() * 0.8f
             );
             level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     @Override

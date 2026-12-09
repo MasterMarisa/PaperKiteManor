@@ -4,19 +4,23 @@ import com.google.common.collect.Lists;
 import com.kazi_cat.papercraft_magic_decoration.datagen.builder.DistillationBuilder;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import net.minecraft.data.PackOutput;
-import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.function.Consumer;
+import net.minecraft.core.HolderLookup;
+import java.util.concurrent.CompletableFuture;
+
+
 
 public class DistillationRecipeProvider extends ModRecipeProvider {
-    public DistillationRecipeProvider(PackOutput output) {
-        super(output);
+    public DistillationRecipeProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+        super(output, lookupProvider);
     }
 
     @Override
-    public void buildRecipes(Consumer<FinishedRecipe> consumer) {
+    public void buildRecipes(RecipeOutput consumer) {
         DistillationBuilder.builder()
                 .setWineBase(Ingredient.of(ModItems.WHISKEY_RAW.get()))
                 .setIngredients(Lists.newArrayList(

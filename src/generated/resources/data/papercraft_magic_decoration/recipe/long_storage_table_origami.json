@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "key": {
+        "A": {
+            "item": "papercraft_magic_decoration:blue_paper_block"
+        },
+        "B": {
+            "item": "papercraft_magic_decoration:cotton_serge"
+        },
+        "C": {
+            "item": "papercraft_magic_decoration:blue_paper"
+        }
+    },
+    "pattern": [
+        "ABA",
+        "CCC"
+    ],
+    "result": {
+        "id": "papercraft_magic_decoration:long_storage_table_origami"
+    },
+    "show_notification": true
+}

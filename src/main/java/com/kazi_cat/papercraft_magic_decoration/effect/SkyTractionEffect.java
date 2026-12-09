@@ -12,12 +12,12 @@ public class SkyTractionEffect extends BaseEffect {
     public SkyTractionEffect(int color) { super(color); }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true;
     }
 
     @Override
-    public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
         Level level = livingEntity.level();
         if (livingEntity.onGround()) {
             if (level.canSeeSkyFromBelowWater(livingEntity.blockPosition())) {
@@ -29,5 +29,7 @@ public class SkyTractionEffect extends BaseEffect {
                 }
             }
         }
+    
+        return true;
     }
 }

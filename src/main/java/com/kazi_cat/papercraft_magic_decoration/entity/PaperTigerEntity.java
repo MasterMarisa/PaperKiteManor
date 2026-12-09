@@ -5,12 +5,11 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModSounds;
 import com.kazi_cat.papercraft_magic_decoration.init.tag.TagMod;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.protocol.Packet;
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -21,8 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.network.PlayMessages;
+import net.neoforged.neoforge.network.PlayMessages;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.core.animation.AnimatableManager;
@@ -31,6 +29,8 @@ import software.bernie.geckolib.core.animation.AnimationState;
 import software.bernie.geckolib.core.animation.RawAnimation;
 import software.bernie.geckolib.core.object.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
+import net.minecraft.world.entity.EntityDimensions;
+
 
 public class PaperTigerEntity extends PathfinderMob implements GeoEntity {
     public static final EntityType<PaperTigerEntity> TYPE = EntityType.Builder
@@ -96,8 +96,7 @@ public class PaperTigerEntity extends PathfinderMob implements GeoEntity {
             this.setRot(this.getYRot(), this.getXRot());
             this.yBodyRot = entity.getYRot();
             this.yHeadRot = entity.getYRot();
-            this.setMaxUpStep(1.0F);
-            if (entity instanceof LivingEntity passenger) {
+if (entity instanceof LivingEntity passenger) {
                 this.setSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED));
                 float forward = passenger.zza;
                 float strafe = passenger.xxa;
@@ -136,15 +135,11 @@ public class PaperTigerEntity extends PathfinderMob implements GeoEntity {
         this.updateSwingTime();
     }
 
-    @Override
-    protected float getStandingEyeHeight(Pose poseIn, EntityDimensions sizeIn) {
-        return 1.2F;
-    }
+@Override
+public EntityDimensions getDefaultDimensions(Pose poseIn) {
+		return super.getDefaultDimensions(poseIn).withEyeHeight(1.2F);
+	}
 
-    @Override
-    public Packet<ClientGamePacketListener> getAddEntityPacket() {
-        return NetworkHooks.getEntitySpawningPacket(this);
-    }
 
     @Override
     protected void registerGoals() {
@@ -195,5 +190,12 @@ public class PaperTigerEntity extends PathfinderMob implements GeoEntity {
     @Override
     public AnimatableInstanceCache getAnimatableInstanceCache() {
         return this.cache;
+    }
+
+
+
+    @Override
+    public float maxUpStep() {
+        return 1.0F;
     }
 }

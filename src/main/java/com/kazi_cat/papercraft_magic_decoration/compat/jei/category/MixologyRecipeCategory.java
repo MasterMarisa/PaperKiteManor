@@ -24,6 +24,10 @@ import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.CraftingRecipe;
+
+
 
 public class MixologyRecipeCategory implements IRecipeCategory<MixologyRecipe> {
     public static final RecipeType<MixologyRecipe> TYPE = RecipeType.create(PaperKiteManor.MOD_ID, "mixology", MixologyRecipe.class);
@@ -48,7 +52,7 @@ public class MixologyRecipeCategory implements IRecipeCategory<MixologyRecipe> {
             return List.of();
         }
         List<MixologyRecipe> mixologyRecipes = Lists.newArrayList();
-        mixologyRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.MIXOLOGY_RECIPE));
+        mixologyRecipes.addAll(level.getRecipeManager().getAllRecipesFor(ModRecipes.MIXOLOGY_RECIPE).stream().map(RecipeHolder::value).toList());
         return mixologyRecipes;
     }
 
@@ -59,7 +63,7 @@ public class MixologyRecipeCategory implements IRecipeCategory<MixologyRecipe> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, MixologyRecipe recipe, IFocusGroup focuses) {
-        List<Ingredient> ingredients = recipe.ingredients();
+        List<Ingredient> ingredients = recipe.getIngredients();
         ItemStack output = recipe.result();
 
         builder.addSlot(RecipeIngredientRole.INPUT, 61, 117).addIngredients(ingredients.get(0));
@@ -79,12 +83,10 @@ public class MixologyRecipeCategory implements IRecipeCategory<MixologyRecipe> {
         return TITLE;
     }
 
-    @Override
     public int getWidth() {
         return WIDTH;
     }
 
-    @Override
     public int getHeight() {
         return HEIGHT;
     }

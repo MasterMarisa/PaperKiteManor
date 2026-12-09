@@ -28,6 +28,7 @@ public class AnimatedRangedAttackGoal extends Goal {
         this(mob, animState, speedModifier, attackInterval, attackInterval, attackRadius);
     }
 
+    @SuppressWarnings("this-escape")
     public AnimatedRangedAttackGoal(RangedAttackMob mob, Consumer<Boolean> animState, double speedModifier, int attackIntervalMin, int attackIntervalMax, float attackRadius) {
         this.rangedAttackMob = mob;
         this.mob = (Mob) mob;

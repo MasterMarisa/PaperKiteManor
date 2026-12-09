@@ -6,7 +6,7 @@ import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -29,8 +29,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.items.ItemStackHandler;
-import net.minecraftforge.network.NetworkHooks;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -39,10 +38,23 @@ import java.util.List;
 
 @SuppressWarnings("deprecation")
 public class KaziLuckyCatBlock extends MultipartBlock implements SimpleWaterloggedBlock, EntityBlock {
+    public static final com.mojang.serialization.MapCodec<KaziLuckyCatBlock> CODEC = simpleCodec(KaziLuckyCatBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return CODEC;
+    }
+
+
+    public KaziLuckyCatBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final EnumMap<Direction, VoxelShape> SHAPES = VoxelShapeUtils.horizontalShapes(Block.box(0, 0, 1, 16, 16, 15));
 
+    @SuppressWarnings("this-escape")
     public KaziLuckyCatBlock() {
         super(BlockBehaviour.Properties.of()
                 .noOcclusion()
@@ -60,13 +72,12 @@ public class KaziLuckyCatBlock extends MultipartBlock implements SimpleWaterlogg
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide() && !player.isSecondaryUseActive()) {
             BlockPos ep = state.getValue(partProperty) == 0 ? pos : pos.below();
             if (level.getBlockEntity(ep) instanceof KaziLuckyCatBlockEntity be) {
                 if (player instanceof ServerPlayer serverPlayer) {
-                    NetworkHooks.openScreen(serverPlayer, be, ep);
+                    (serverPlayer).openMenu(be, ep);
                     be.triggerAnimation();
                 }
                 return InteractionResult.SUCCESS;

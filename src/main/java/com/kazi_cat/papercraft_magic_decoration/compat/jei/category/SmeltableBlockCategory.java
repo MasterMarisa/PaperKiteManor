@@ -82,12 +82,10 @@ public class SmeltableBlockCategory implements IRecipeCategory<SmeltableBlockDat
         return TITLE;
     }
 
-    @Override
     public int getWidth() {
         return WIDTH;
     }
 
-    @Override
     public int getHeight() {
         return HEIGHT;
     }

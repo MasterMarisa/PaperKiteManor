@@ -1,0 +1,10 @@
+{
+    "type": "minecraft:stonecutting",
+    "count": 4,
+    "ingredient": {
+        "item": "papercraft_magic_decoration:gift_from_kazi_manor"
+    },
+    "result": {
+        "id": "papercraft_magic_decoration:loud_button"
+    }
+}

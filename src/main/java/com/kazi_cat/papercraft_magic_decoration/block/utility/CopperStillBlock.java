@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -37,7 +38,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraftforge.items.ItemStackHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Collections;
@@ -46,6 +47,18 @@ import java.util.List;
 
 @SuppressWarnings({"deprecation","unchecked"})
 public class CopperStillBlock extends MultipartBlock implements SimpleWaterloggedBlock, EntityBlock {
+    public static final com.mojang.serialization.MapCodec<CopperStillBlock> CODEC = simpleCodec(CopperStillBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.Block> codec() {
+        return CODEC;
+    }
+
+
+    public CopperStillBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
+        super(properties);
+    }
+
     public static final IntegerProperty STATUS = IntegerProperty.create("status", 0, 3);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
@@ -67,6 +80,7 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
             )
     };
 
+    @SuppressWarnings("this-escape")
     public CopperStillBlock() {
         super(BlockBehaviour.Properties.of()
                 .noOcclusion()
@@ -86,9 +100,9 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (hand != InteractionHand.MAIN_HAND) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
         int part = state.getValue(partProperty);
@@ -102,44 +116,44 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
         };
 
         if (!(level.getBlockEntity(ep) instanceof CopperStillBlockEntity be)) {
-            return InteractionResult.PASS;
+            return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        ItemStack itemInHand = player.getItemInHand(hand);
+        net.minecraft.world.item.ItemStack itemInHand = itemstack;
         switch (part) {
             case 0 -> {
                 if (!itemInHand.isEmpty() && be.addFuel(level, player, itemInHand)) {
-                    return InteractionResult.SUCCESS;
+                    return net.minecraft.world.ItemInteractionResult.SUCCESS;
                 }
             }
             case 2 -> {
                 if (itemInHand.isEmpty()) {
                     if (be.removeIngredient(level, player)) {
-                        return InteractionResult.SUCCESS;
+                        return net.minecraft.world.ItemInteractionResult.SUCCESS;
                     }
                 } else {
                     if (be.addIngredient(level, player, itemInHand)) {
-                        return InteractionResult.SUCCESS;
+                        return net.minecraft.world.ItemInteractionResult.SUCCESS;
                     }
                 }
             }
             default -> {
                 if (itemInHand.isEmpty()) {
                     if (be.takeOutResult(level, player)) {
-                        return InteractionResult.SUCCESS;
+                        return net.minecraft.world.ItemInteractionResult.SUCCESS;
                     }
                     if (be.removeWineBase(level, player)) {
-                        return InteractionResult.SUCCESS;
+                        return net.minecraft.world.ItemInteractionResult.SUCCESS;
                     }
                 } else {
                     if (be.addWineBase(level, player, itemInHand)) {
-                        return InteractionResult.SUCCESS;
+                        return net.minecraft.world.ItemInteractionResult.SUCCESS;
                     }
                 }
             }
         }
 
-        return InteractionResult.PASS;
+        return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

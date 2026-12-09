@@ -9,6 +9,7 @@ import com.kazi_cat.papercraft_magic_decoration.utils.VoxelShapeUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -38,12 +39,20 @@ import java.util.EnumMap;
 
 @SuppressWarnings("deprecation")
 public class ChunkySalmonBlock extends HorizontalDirectionalBlock implements SmeltableBlock, SimpleWaterloggedBlock, EntityBlock {
+    public static final com.mojang.serialization.MapCodec<ChunkySalmonBlock> CODEC = simpleCodec(ChunkySalmonBlock::new);
+
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends net.minecraft.world.level.block.HorizontalDirectionalBlock> codec() {
+        return CODEC;
+    }
+
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty VARIANT = IntegerProperty.create("variant", 0, 3);
 
     private static final EnumMap<Direction, VoxelShape> SHAPES = VoxelShapeUtils.horizontalShapes(Block.box(0, 0, 0, 16, 10, 16));
 
+    @SuppressWarnings("this-escape")
     public ChunkySalmonBlock(Properties properties) {
         super(properties);
 
@@ -59,14 +68,13 @@ public class ChunkySalmonBlock extends HorizontalDirectionalBlock implements Sme
     }
 
     @Override
-    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
-                                 InteractionHand hand, BlockHitResult hitResult) {
+    protected net.minecraft.world.ItemInteractionResult useItemOn(net.minecraft.world.item.ItemStack itemstack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (hand == InteractionHand.MAIN_HAND && player.getItemInHand(hand).isEmpty() && player.isSecondaryUseActive()) {
             level.setBlockAndUpdate(pos, state.cycle(VARIANT));
-            return InteractionResult.SUCCESS;
+            return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 
-        return super.use(state, level, pos, player, hand, hitResult);
+        return super.useItemOn(itemstack, state, level, pos, player, hand, hitResult);
     }
 
     protected void overrideBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

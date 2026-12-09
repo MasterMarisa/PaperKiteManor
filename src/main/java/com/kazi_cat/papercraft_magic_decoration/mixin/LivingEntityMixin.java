@@ -13,7 +13,7 @@ public abstract class LivingEntityMixin {
     @Inject(method = "getFrictionInfluencedSpeed", at = @At("RETURN"), cancellable = true)
     private void getFrictionInfluencedSpeed(float pFriction, CallbackInfoReturnable<Float> cir) {
         LivingEntity living = (LivingEntity) (Object) this;
-        if (living.onGround() && living.hasEffect(ModEffects.SILKY_FEEL.get())) {
+        if (living.onGround() && living.hasEffect(ModEffects.SILKY_FEEL)) {
             float speed = living.getSpeed() * (0.21600002F / (0.941192F));
             cir.setReturnValue(speed);
         }
@@ -22,7 +22,7 @@ public abstract class LivingEntityMixin {
     @Inject(method = "shouldDiscardFriction", at = @At("RETURN"), cancellable = true)
     public void shouldDiscardFriction(CallbackInfoReturnable<Boolean> cir) {
         LivingEntity living = (LivingEntity) (Object) this;
-        if (living.hasEffect(ModEffects.SILKY_FEEL.get())) {
+        if (living.hasEffect(ModEffects.SILKY_FEEL)) {
             cir.setReturnValue(true);
         }
     }
@@ -30,7 +30,7 @@ public abstract class LivingEntityMixin {
     @Inject(method = "updateWalkAnimation", at = @At("HEAD"), cancellable = true)
     public void updateWalkAnimation(float pPartialTick, CallbackInfo ci) {
         LivingEntity living = (LivingEntity) (Object) this;
-        if (living.hasEffect(ModEffects.SILKY_FEEL.get())) {
+        if (living.hasEffect(ModEffects.SILKY_FEEL)) {
             ci.cancel();
             living.walkAnimation.update(0, 0.4F);
         }

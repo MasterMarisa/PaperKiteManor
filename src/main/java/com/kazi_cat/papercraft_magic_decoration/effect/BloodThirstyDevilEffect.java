@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
@@ -13,16 +14,16 @@ public class BloodThirstyDevilEffect extends BaseEffect {
     public BloodThirstyDevilEffect(int color) { super(color); }
 
     @Override
-    public boolean isDurationEffectTick(int duration, int amplifier) {
+    public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         // 为了避免卡顿，每半秒检查一次
         return duration % 10 == 0;
     }
 
     @Override
-    public void applyEffectTick(LivingEntity livingEntity, int amplifier) {
+    public boolean applyEffectTick(LivingEntity livingEntity, int amplifier) {
         Level level = livingEntity.level();
         if (livingEntity.getHealth() >= livingEntity.getMaxHealth() / 2) {
-            return;
+            return true;
         }
 
         List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, new AABB(livingEntity.blockPosition()).inflate(4));
@@ -37,5 +38,7 @@ public class BloodThirstyDevilEffect extends BaseEffect {
                         0.02);
             }
         });
+    
+        return true;
     }
 }

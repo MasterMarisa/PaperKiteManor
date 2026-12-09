@@ -1,119 +1,119 @@
 {
-  "credit": "Made with Blockbench",
-  "parent": "builtin/entity",
-  "texture_size": [
-    64,
-    64
-  ],
-  "display": {
-    "thirdperson_righthand": {
-      "rotation": [
-        -89.75,
-        0,
-        -180
-      ],
-      "translation": [
-        0,
-        19.5,
-        -8.75
-      ]
+    "credit": "Made with Blockbench",
+    "parent": "builtin/entity",
+    "texture_size": [
+        64,
+        64
+    ],
+    "display": {
+        "thirdperson_righthand": {
+            "rotation": [
+                -89.75,
+                0,
+                -180
+            ],
+            "translation": [
+                0,
+                19.5,
+                -8.75
+            ]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [
+                -89.75,
+                0,
+                -180
+            ],
+            "translation": [
+                0,
+                19.5,
+                -8.75
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                -103,
+                -7,
+                -180
+            ],
+            "translation": [
+                8.75,
+                3,
+                -10.25
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [
+                -103,
+                -7,
+                -180
+            ],
+            "translation": [
+                8.75,
+                3,
+                -10.25
+            ],
+            "scale": [
+                0.5,
+                0.5,
+                0.5
+            ]
+        },
+        "ground": {
+            "scale": [
+                0.3,
+                0.3,
+                0.3
+            ]
+        },
+        "gui": {
+            "rotation": [
+                -50,
+                -36,
+                -120
+            ],
+            "translation": [
+                -0.5,
+                -0.25,
+                0
+            ],
+            "scale": [
+                0.35,
+                0.35,
+                0.35
+            ]
+        },
+        "head": {
+            "rotation": [
+                -90,
+                0,
+                0
+            ],
+            "translation": [
+                0,
+                20.75,
+                7.25
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                90,
+                0
+            ],
+            "translation": [
+                -1.5,
+                -7.75,
+                -6
+            ]
+        }
     },
-    "thirdperson_lefthand": {
-      "rotation": [
-        -89.75,
-        0,
-        -180
-      ],
-      "translation": [
-        0,
-        19.5,
-        -8.75
-      ]
-    },
-    "firstperson_righthand": {
-      "rotation": [
-        -103,
-        -7,
-        -180
-      ],
-      "translation": [
-        8.75,
-        3,
-        -10.25
-      ],
-      "scale": [
-        0.5,
-        0.5,
-        0.5
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
-        -103,
-        -7,
-        -180
-      ],
-      "translation": [
-        8.75,
-        3,
-        -10.25
-      ],
-      "scale": [
-        0.5,
-        0.5,
-        0.5
-      ]
-    },
-    "ground": {
-      "scale": [
-        0.3,
-        0.3,
-        0.3
-      ]
-    },
-    "gui": {
-      "rotation": [
-        -50,
-        -36,
-        -120
-      ],
-      "translation": [
-        -0.5,
-        -0.25,
-        0
-      ],
-      "scale": [
-        0.35,
-        0.35,
-        0.35
-      ]
-    },
-    "head": {
-      "rotation": [
-        -90,
-        0,
-        0
-      ],
-      "translation": [
-        0,
-        20.75,
-        7.25
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        90,
-        0
-      ],
-      "translation": [
-        -1.5,
-        -7.75,
-        -6
-      ]
+    "textures": {
+        "particle": "papercraft_magic_decoration:block/sausage_mace_weapon"
     }
-  },
-  "textures": {
-    "particle": "papercraft_magic_decoration:item/sausage_mace_weapon"
-  }
 }

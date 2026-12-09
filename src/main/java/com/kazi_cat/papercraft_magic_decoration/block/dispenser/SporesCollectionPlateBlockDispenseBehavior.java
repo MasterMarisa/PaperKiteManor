@@ -6,7 +6,7 @@ import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockSource;
+import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
@@ -31,9 +31,9 @@ public class SporesCollectionPlateBlockDispenseBehavior extends OptionalDispense
     protected ItemStack execute(BlockSource source, ItemStack stack) {
         this.setSuccess(false);
         if (stack.is(Items.GLASS_BOTTLE)) {
-            ServerLevel level = source.getLevel();
-            Direction facing = source.getBlockState().getValue(DispenserBlock.FACING);
-            BlockPos pos = source.getPos().relative(facing, 2);
+            ServerLevel level = source.level();
+            Direction facing = source.state().getValue(DispenserBlock.FACING);
+            BlockPos pos = source.pos().relative(facing, 2);
             BlockState state = level.getBlockState(pos);
             if (state.is(ModBlocks.SPORES_COLLECTION_PLATE.get()) && state.getValue(SporesCollectionPlateBlock.FILLED)) {
                 stack.shrink(1);
