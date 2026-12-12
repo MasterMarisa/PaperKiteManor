@@ -23,6 +23,11 @@ import java.util.EnumMap;
 
 @SuppressWarnings("deprecation")
 public class SimpleDecorationBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     private final EnumMap<Direction, VoxelShape> shapes;

@@ -16,13 +16,12 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.network.PlayMessages;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class ThrownFireWhiskeyEntity extends TeamedThrownProjectile {
     public static final EntityType<ThrownFireWhiskeyEntity> TYPE = EntityType.Builder
             .<ThrownFireWhiskeyEntity>of(ThrownFireWhiskeyEntity::new, MobCategory.MISC)
-            .setCustomClientFactory(ThrownFireWhiskeyEntity::new)
+
             .setShouldReceiveVelocityUpdates(true)
             .setTrackingRange(64)
             .setUpdateInterval(1)
@@ -41,14 +40,13 @@ public class ThrownFireWhiskeyEntity extends TeamedThrownProjectile {
         super(type, entity, world);
     }
 
-    public ThrownFireWhiskeyEntity(PlayMessages.SpawnEntity packet, Level world) { super(TYPE, world); }
 
     @Override
     @OnlyIn(Dist.CLIENT)
     public ItemStack getItem() { return ModItems.FIRE_WHISKEY.get().getDefaultInstance(); }
 
     @Override
-    protected ItemStack getPickupItem() { return ModItems.FIRE_WHISKEY.get().getDefaultInstance(); }
+    protected ItemStack getDefaultPickupItem() { return ModItems.FIRE_WHISKEY.get().getDefaultInstance(); }
 
     @Override
     protected void onHitEnemy(EntityHitResult hitResult) {

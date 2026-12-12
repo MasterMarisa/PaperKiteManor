@@ -19,7 +19,7 @@ import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 import snownee.jade.api.ui.IElement;
 import snownee.jade.api.ui.IElementHelper;
-import snownee.jade.impl.ui.ProgressArrowElement;
+
 
 public enum SmeltableBlockComponent implements IBlockComponentProvider {
     INSTANCE;
@@ -55,7 +55,7 @@ public enum SmeltableBlockComponent implements IBlockComponentProvider {
                 && be.hasHeatSource(level)) {
             IElementHelper helper = IElementHelper.get();
             tooltip.add(helper.item(Items.CAMPFIRE.getDefaultInstance()));
-            tooltip.append(new ProgressArrowElement(be.getProgressPercent()));
+            tooltip.append(helper.progress(be.getProgressPercent()));
             tooltip.append(helper.item(data.result().getDefaultInstance()));
         }
     }

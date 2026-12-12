@@ -25,13 +25,14 @@ import net.minecraft.core.registries.Registries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
+import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 
 
+@EventBusSubscriber(modid = PaperKiteManor.MOD_ID)
 public class CommonRegistry {
     public static void onSetupEvent(FMLCommonSetupEvent event) {
         event.enqueueWork(CommonRegistry::addDispenserBehavior);
-        event.enqueueWork(CommonRegistry::registerBrewingRecipes);
-        event.enqueueWork(CommonRegistry::registerSpawnPlacements);
         event.enqueueWork(NetworkHandler::init);
     }
 
@@ -70,8 +71,8 @@ public class CommonRegistry {
         DispenserBlock.registerBehavior(Items.GLASS_BOTTLE, new SporesCollectionPlateBlockDispenseBehavior(DispenserBlock.DISPENSER_REGISTRY.get(Items.GLASS_BOTTLE)));
     }
 
-        @SubscribeEvent
-    public void registerBrewingRecipes(final RegisterBrewingRecipesEvent event) {
+    @SubscribeEvent
+    public static void registerBrewingRecipes(final RegisterBrewingRecipesEvent event) {
 event.getBuilder().addRecipe(Ingredient.of(Items.JUNGLE_SAPLING),
         Ingredient.of(ModItems.VITALITY_SPORES.get()),
         ModItems.MINI_PALM_TREE.get().getDefaultInstance());
@@ -80,18 +81,21 @@ event.getBuilder().addRecipe(Ingredient.of(Items.DARK_OAK_SAPLING),
         ModItems.MINI_CANOPY_TREE.get().getDefaultInstance());
     }
 
-    @SuppressWarnings("deprecation")
-    private static void registerSpawnPlacements() {
-        SpawnPlacements.register(ModEntities.AOAO.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
+    public static void registerSpawnPlacements(RegisterSpawnPlacementsEvent event) {
+        event.register(ModEntities.AOAO.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
-        SpawnPlacements.register(ModEntities.WHITE_RABBIT_MAID.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
+        event.register(ModEntities.WHITE_RABBIT_MAID.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
-        SpawnPlacements.register(ModEntities.BLACK_CAT_LOBBY_BOY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
+        event.register(ModEntities.BLACK_CAT_LOBBY_BOY.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
 
-        SpawnPlacements.register(ModEntities.AIR_FLOW_CARP.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8));
+        event.register(ModEntities.AIR_FLOW_CARP.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (entityType, world, reason, pos, random) -> (world.getBlockState(pos.below()).is(BlockTags.ANIMALS_SPAWNABLE_ON) && world.getRawBrightness(pos, 0) > 8),
+                RegisterSpawnPlacementsEvent.Operation.REPLACE);
     }
 }

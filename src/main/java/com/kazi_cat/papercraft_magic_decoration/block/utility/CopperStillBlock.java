@@ -56,7 +56,7 @@ public class CopperStillBlock extends MultipartBlock implements SimpleWaterlogge
 
 
     public CopperStillBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
-        super(properties);
+        super(properties, 4);
     }
 
     public static final IntegerProperty STATUS = IntegerProperty.create("status", 0, 3);

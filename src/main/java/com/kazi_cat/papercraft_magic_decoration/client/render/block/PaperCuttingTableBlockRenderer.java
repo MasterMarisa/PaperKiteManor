@@ -19,8 +19,8 @@ public class PaperCuttingTableBlockRenderer extends BaseGeoBlockRenderer<PaperCu
     }
 
     @Override
-    public void postRender(PoseStack poseStack, PaperCuttingTableBlockEntity animatable, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, float red, float green, float blue, float alpha) {
-        super.postRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, red, green, blue, alpha);
+    public void postRender(PoseStack poseStack, PaperCuttingTableBlockEntity animatable, BakedGeoModel model, MultiBufferSource bufferSource, VertexConsumer buffer, boolean isReRender, float partialTick, int packedLight, int packedOverlay, int color) {
+        super.postRender(poseStack, animatable, model, bufferSource, buffer, isReRender, partialTick, packedLight, packedOverlay, color);
         ItemStack content = animatable.getContent();
         if (content.isEmpty()) return;
 

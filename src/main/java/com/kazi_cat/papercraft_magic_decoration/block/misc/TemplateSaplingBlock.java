@@ -26,15 +26,15 @@ public class TemplateSaplingBlock extends SaplingBlock {
 
     private final Entry[] treeTemplates;
 
+    private static final TreeGrower NO_GROWTH = new TreeGrower(
+            "template_sapling",
+            Optional.empty(),
+            Optional.empty(),
+            Optional.empty());
+
     @SuppressWarnings("this-escape")
     public TemplateSaplingBlock(Properties properties, Entry... treeTemplates) {
-        super(new TreeGrower() {
-            @Nullable
-            @Override
-            protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean hasFlowers) {
-                return null;
-            }
-        }, properties);
+        super(NO_GROWTH, properties);
         this.treeTemplates = treeTemplates;
     }
 

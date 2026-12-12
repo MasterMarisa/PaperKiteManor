@@ -1,27 +1,27 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "redstone",
-    "key": {
-        "A": {
-            "item": "minecraft:carved_pumpkin"
-        },
-        "B": {
-            "item": "minecraft:copper_ingot"
-        },
-        "C": {
-            "item": "minecraft:iron_ingot"
-        },
-        "D": {
-            "item": "minecraft:piston"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "minecraft:carved_pumpkin"
     },
-    "pattern": [
-        " A ",
-        "BCB",
-        "BDB"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:copper_bartender"
+    "B": {
+      "item": "minecraft:copper_ingot"
     },
-    "show_notification": true
+    "C": {
+      "item": "minecraft:iron_ingot"
+    },
+    "D": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BCB",
+    "BDB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:copper_bartender"
+  }
 }

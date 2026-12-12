@@ -1,27 +1,27 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:black_paper_block"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:yellow_paper_block"
-        },
-        "C": {
-            "item": "papercraft_magic_decoration:cotton_serge_block"
-        },
-        "D": {
-            "item": "papercraft_magic_decoration:cotton_serge"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:black_paper_block"
     },
-    "pattern": [
-        "ABA",
-        "BCB",
-        "D D"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:paper_fold_tiger"
+    "B": {
+      "item": "papercraft_magic_decoration:yellow_paper_block"
     },
-    "show_notification": true
+    "C": {
+      "item": "papercraft_magic_decoration:cotton_serge_block"
+    },
+    "D": {
+      "item": "papercraft_magic_decoration:cotton_serge"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "BCB",
+    "D D"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:paper_fold_tiger"
+  }
 }

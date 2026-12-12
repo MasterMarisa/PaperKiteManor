@@ -1,24 +1,24 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:cotton_serge"
-        },
-        "B": {
-            "item": "minecraft:dirt"
-        },
-        "C": {
-            "item": "papercraft_magic_decoration:yellow_paper"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:cotton_serge"
     },
-    "pattern": [
-        "ABA",
-        "CBC",
-        "ACA"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:foam_box_with_dirt"
+    "B": {
+      "item": "minecraft:dirt"
     },
-    "show_notification": true
+    "C": {
+      "item": "papercraft_magic_decoration:yellow_paper"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "CBC",
+    "ACA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:foam_box_with_dirt"
+  }
 }

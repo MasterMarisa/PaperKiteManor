@@ -1,24 +1,24 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "minecraft:chicken"
-        },
-        "B": {
-            "item": "minecraft:wheat"
-        },
-        "C": {
-            "item": "minecraft:paper"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:chicken"
     },
-    "pattern": [
-        "ABA",
-        "BAB",
-        "CCC"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:breaded_raw_chicken"
+    "B": {
+      "item": "minecraft:wheat"
     },
-    "show_notification": true
+    "C": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "BAB",
+    "CCC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:breaded_raw_chicken"
+  }
 }

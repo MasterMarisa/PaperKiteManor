@@ -18,13 +18,13 @@ import net.neoforged.neoforge.common.util.TriState;
 public class DoubleIceShockEvent {
     @SubscribeEvent
     public static void onCriticalHit(CriticalHitEvent event) {
-        if (event.isVanillaCritical() || event.getResult() == CriticalHitTriState.TRUE) {
+        if (event.isVanillaCritical() || event.isCriticalHit()) {
             if (event.getTarget().level().isClientSide() || !(event.getTarget() instanceof LivingEntity living)) return;
             if (!event.getEntity().hasEffect(ModEffects.DOUBLE_ICE_SHOCK)) return;
             MobEffectInstance effectInstance = Objects.requireNonNull(event.getEntity().getEffect(ModEffects.DOUBLE_ICE_SHOCK));
 
-            event.setDamageModifier(event.getDamageModifier() * (effectInstance.getAmplifier() + 2));
-            event.setResult(CriticalHitTriState.TRUE);
+            event.setDamageMultiplier(event.getDamageMultiplier() * (effectInstance.getAmplifier() + 2));
+            event.setCriticalHit(true);
 
             living.addEffect(new MobEffectInstance(
                     MobEffects.MOVEMENT_SLOWDOWN,

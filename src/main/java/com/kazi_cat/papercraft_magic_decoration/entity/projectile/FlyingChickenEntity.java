@@ -15,13 +15,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.network.PlayMessages;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class FlyingChickenEntity extends TeamedThrownProjectile {
     public static final EntityType<FlyingChickenEntity> TYPE = EntityType.Builder
             .<FlyingChickenEntity>of(FlyingChickenEntity::new, MobCategory.MISC)
-            .setCustomClientFactory(FlyingChickenEntity::new)
+
             .setShouldReceiveVelocityUpdates(true)
             .setTrackingRange(64)
             .setUpdateInterval(1)
@@ -40,7 +39,6 @@ public class FlyingChickenEntity extends TeamedThrownProjectile {
         super(type, entity, world);
     }
 
-    public FlyingChickenEntity(PlayMessages.SpawnEntity packet, Level world) { super(TYPE, world); }
 
     @Override
     @OnlyIn(Dist.CLIENT)
@@ -49,7 +47,7 @@ public class FlyingChickenEntity extends TeamedThrownProjectile {
     }
 
     @Override
-    protected ItemStack getPickupItem() {
+    protected ItemStack getDefaultPickupItem() {
         return ModItems.FRIED_CHICKEN_LEG.get().getDefaultInstance();
     }
 

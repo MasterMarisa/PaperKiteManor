@@ -10,11 +10,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class AnimatedSmeltableBlockEntity extends SmeltableBlockEntity implements GeoBlockEntity {
@@ -37,7 +37,7 @@ public class AnimatedSmeltableBlockEntity extends SmeltableBlockEntity implement
         if (this.getBlockState().getBlock() instanceof ICustomRenderBoundingBox provider) {
             return provider.getRenderBoundingBox(this.getBlockState(), this.worldPosition);
         }
-        return super.getRenderBoundingBox();
+        return new net.minecraft.world.phys.AABB(this.worldPosition);
     }
 
     @Override

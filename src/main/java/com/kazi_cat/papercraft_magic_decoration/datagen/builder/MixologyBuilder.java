@@ -1,29 +1,18 @@
 package com.kazi_cat.papercraft_magic_decoration.datagen.builder;
 
-import com.google.gson.JsonArray;
-import com.google.gson.JsonObject;
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
-import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
+import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.MixologyRecipe;
+import net.minecraft.advancements.Criterion;
 import net.minecraft.core.NonNullList;
-import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeBuilder;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.Objects;
-import java.util.function.Consumer;
-import net.minecraft.advancements.Criterion;
-import com.mojang.serialization.JsonOps;
-
-
 
 public class MixologyBuilder implements RecipeBuilder {
     private static final String NAME = "mixology";
@@ -74,62 +63,18 @@ public class MixologyBuilder implements RecipeBuilder {
     @Override
     public void save(RecipeOutput output) {
         String path = RecipeBuilder.getDefaultRecipeId(this.getResult()).getPath();
-        ResourceLocation filePath = PaperKiteManor.modLoc(NAME + "/" + path);
-        this.save(output, filePath);
+        this.save(output, PaperKiteManor.modLoc(NAME + "/" + path));
     }
 
     @Override
     public void save(RecipeOutput output, String recipeId) {
-        ResourceLocation filePath = PaperKiteManor.modLoc(NAME + "/" + recipeId);
-        this.save(output, filePath);
+        this.save(output, PaperKiteManor.modLoc(NAME + "/" + recipeId));
     }
 
     @Override
     public void save(RecipeOutput recipeOutput, ResourceLocation id) {
-        recipeOutput.accept(new MixologyBuilderFinishedRecipe(id, this.ingredients, this.result));
-    }
-
-    public static class MixologyBuilderFinishedRecipe implements RecipeOutput {
-        private final ResourceLocation id;
-        private final NonNullList<Ingredient> ingredients;
-        private final ItemStack result;
-
-        public MixologyBuilderFinishedRecipe(ResourceLocation id, NonNullList<Ingredient> ingredients, ItemStack result) {
-            this.id = id;
-            this.ingredients = ingredients;
-            this.result = result;
-        }
-
-        @Override
-        public void serializeRecipeData(JsonObject json) {
-            JsonArray ingredients = new JsonArray();
-            for (Ingredient ingredient : this.ingredients) {
-                ingredients.add(net.minecraft.world.item.crafting.Ingredient.CODEC.encodeStart(com.mojang.serialization.JsonOps.INSTANCE, ingredient).getOrThrow());
-            }
-            json.add("ingredients", ingredients);
-
-            JsonObject resultJson = new JsonObject();
-            resultJson.addProperty("item", Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(this.result.getItem())).toString());
-            resultJson.addProperty("count", this.result.getCount());
-            json.add("result", resultJson);
-        }
-
-        public ResourceLocation getId() {
-            return this.id;
-        }
-
-        public RecipeSerializer<?> getType() { return ModRecipes.MIXOLOGY_SERIALIZER.get(); }
-
-        @Override
-        @Nullable
-        public JsonObject serializeAdvancement() {
-            return null;
-        }
-
-        @Override
-        @Nullable
-        public ResourceLocation getAdvancementId() {
-            return null;
-        }
+        NonNullList<Ingredient> inputs = NonNullList.create();
+        inputs.addAll(this.ingredients);
+        recipeOutput.accept(id, new MixologyRecipe(inputs, this.result), null);
     }
 }

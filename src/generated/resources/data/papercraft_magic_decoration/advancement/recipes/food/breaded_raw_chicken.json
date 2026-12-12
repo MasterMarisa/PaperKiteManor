@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:chicken"
-            ]
+            "items": "minecraft:chicken"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_chicken",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_chicken"
     ]
   ],
   "rewards": {
     "recipes": [
       "papercraft_magic_decoration:breaded_raw_chicken"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

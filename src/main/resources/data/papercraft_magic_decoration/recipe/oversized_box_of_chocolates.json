@@ -22,7 +22,9 @@
     ],
     "result": {
         "id": "papercraft_magic_decoration:oversized_box_of_chocolates",
-        "nbt": "{content:[I;1,2,3,2,3,1]}"
+        "components": {
+            "minecraft:custom_data": "{content:[I;1,2,3,2,3,1]}"
+        }
     },
     "show_notification": true
 }

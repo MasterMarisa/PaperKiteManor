@@ -1,21 +1,22 @@
 {
-    "type": "minecraft:crafting_shapeless",
-    "category": "misc",
-    "ingredients": [
-        {
-            "item": "minecraft:milk_bucket"
-        },
-        {
-            "item": "minecraft:sugar"
-        },
-        {
-            "item": "minecraft:cocoa_beans"
-        },
-        {
-            "item": "minecraft:cocoa_beans"
-        }
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:milk_cocoa_in_mold"
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
     }
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:milk_cocoa_in_mold"
+  }
 }

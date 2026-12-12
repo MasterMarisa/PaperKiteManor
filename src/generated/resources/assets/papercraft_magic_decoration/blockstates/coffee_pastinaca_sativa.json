@@ -10,19 +10,19 @@
       "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age2"
     },
     "age=3": {
-      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age3"
+      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age2"
     },
     "age=4": {
-      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age4"
+      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age2"
     },
     "age=5": {
-      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age5"
+      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age2"
     },
     "age=6": {
-      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age6"
+      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age2"
     },
     "age=7": {
-      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age7"
+      "model": "papercraft_magic_decoration:block/crop/coffee_pastinaca_sativa/age2"
     }
   }
 }

@@ -124,6 +124,6 @@
     }
   },
   "textures": {
-    "particle": "item/copper_bartender"
+    "particle": "papercraft_magic_decoration:block/copper_bartender"
   }
 }

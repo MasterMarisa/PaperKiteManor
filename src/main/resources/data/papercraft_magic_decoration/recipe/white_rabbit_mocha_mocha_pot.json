@@ -20,6 +20,15 @@
     ],
     "result": {
         "id": "papercraft_magic_decoration:mocha_pot",
-        "nbt": "{BlockEntityTag:{currentTick:1200,result:{Count:2b,id:\"papercraft_magic_decoration:white_rabbit_mocha\"}}}"
+        "components": {
+            "minecraft:block_entity_data": {
+                "id": "papercraft_magic_decoration:mocha_pot",
+                "currentTick": 1200,
+                "result": {
+                    "id": "papercraft_magic_decoration:white_rabbit_mocha",
+                    "count": 2
+                }
+            }
+        }
     }
 }

@@ -2,7 +2,7 @@ package com.kazi_cat.papercraft_magic_decoration.client.render.item;
 
 import com.kazi_cat.papercraft_magic_decoration.client.model.ItemGeoModelManager;
 import net.minecraft.world.item.Item;
-import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 

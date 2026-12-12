@@ -29,11 +29,11 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -79,7 +79,7 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
             return true;
         }
 
-        return quickCheck.getRecipeFor(new SimpleContainer(content), user.level()).map(recipe -> {
+        return quickCheck.getRecipeFor(new SingleRecipeInput(content), user.level()).map(recipe -> {
             triggerAnim("main_controller", "animate");
             if (user.level() instanceof ServerLevel serverLevel) {
                 ItemParticleOption option = new ItemParticleOption(ParticleTypes.ITEM, content.copy());
@@ -96,7 +96,7 @@ public class PaperCuttingTableBlockEntity extends BaseBlockEntity implements Geo
                     worldPosition.getX() + 0.5,
                     worldPosition.getY() + 1.25,
                     worldPosition.getZ() + 0.5,
-                    recipe.getResult().copy());
+                    recipe.value().getResult().copy());
             itemEntity.setDefaultPickUpDelay();
             user.level().addFreshEntity(itemEntity);
             refresh();

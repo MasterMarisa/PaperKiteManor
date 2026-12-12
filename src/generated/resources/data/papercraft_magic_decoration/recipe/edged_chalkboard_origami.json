@@ -1,21 +1,21 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:white_paper"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:blue_paper"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:white_paper"
     },
-    "pattern": [
-        " A ",
-        "BBB",
-        "BBB"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:edged_chalkboard_origami"
-    },
-    "show_notification": true
+    "B": {
+      "item": "papercraft_magic_decoration:blue_paper"
+    }
+  },
+  "pattern": [
+    " A ",
+    "BBB",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:edged_chalkboard_origami"
+  }
 }

@@ -20,6 +20,6 @@ public class DatapackReloadListenerEvent {
     @SubscribeEvent
     public static void onDatapackSyncEvent(OnDatapackSyncEvent event) {
         SmeltableBlockDataSyncS2CMessage message = SmeltableBlockDataSyncS2CMessage.fromServer();
-        event.getPlayers().forEach(player -> NetworkHandler.sendToClientPlayer(message, player));
+        event.getRelevantPlayers().forEach(player -> NetworkHandler.sendToClientPlayer(message, player));
     }
 }

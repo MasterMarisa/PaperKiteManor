@@ -23,6 +23,6 @@ public class EyesGlowLayer<T extends GeoEntity> extends GeoRenderLayer<T> {
     @Override
     public void render(PoseStack poseStack, GeoEntity animatable, BakedGeoModel bakedModel, RenderType renderType, MultiBufferSource bufferSource, VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
         RenderType glowRenderType = RenderType.eyes(glowLayer);
-        getRenderer().reRender(getDefaultBakedModel((T) animatable), poseStack, bufferSource, (T) animatable, glowRenderType, bufferSource.getBuffer(glowRenderType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, 1, 1, 1, 1);
+        getRenderer().reRender(getDefaultBakedModel((T) animatable), poseStack, bufferSource, (T) animatable, glowRenderType, bufferSource.getBuffer(glowRenderType), partialTick, packedLight, OverlayTexture.NO_OVERLAY, -1);
     }
 }

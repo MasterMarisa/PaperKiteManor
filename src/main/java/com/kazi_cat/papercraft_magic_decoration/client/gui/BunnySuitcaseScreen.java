@@ -19,7 +19,6 @@ public class BunnySuitcaseScreen extends AbstractContainerScreen<BunnySuitcaseCo
 
     @Override
     protected void renderBg(GuiGraphics graphics, float v, int i, int i1) {
-        renderBackground(graphics);
         graphics.blit(backgroundImage, this.leftPos, this.topPos, 0, 0, 176, 166, 176, 166);
     }
 

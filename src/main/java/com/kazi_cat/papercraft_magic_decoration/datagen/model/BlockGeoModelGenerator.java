@@ -307,7 +307,7 @@ public class BlockGeoModelGenerator implements DataProvider {
             if (o == null || getClass() != o.getClass())
                 return false;
             ModelData that = (ModelData) o;
-            return Objects.equals(name, that.name) && Objects.equals(model, that.model()) && Objects.equals(texture, that.texture()) && Objects.equals(animation, that.animation()) && Objects.equals(translation, that.translation) && Objects.equals(rotation, that.rotation) && Objects.equals(scale, that.scale);
+            return Objects.equals(name, that.name) && Objects.equals(model, that.model) && Objects.equals(texture, that.texture) && Objects.equals(animation, that.animation) && Objects.equals(translation, that.translation) && Objects.equals(rotation, that.rotation) && Objects.equals(scale, that.scale);
         }
     }
 }

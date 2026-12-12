@@ -32,32 +32,27 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
-import com.modporter.generated.papercraft_magic_decoration.compat.Capability;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import com.modporter.generated.papercraft_magic_decoration.compat.LazyOptional;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.CombinedInvWrapper;
 import net.neoforged.neoforge.items.wrapper.EntityArmorInvWrapper;
 import net.neoforged.neoforge.items.wrapper.EntityHandsInvWrapper;
-import net.neoforged.neoforge.network.PlayMessages;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import javax.annotation.Nullable;
-import com.modporter.generated.papercraft_magic_decoration.compat.LazyOptional;
 import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
 
 
 
 public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttackMob, GeoEntity, MenuProvider {
 
-    public static final EntityType<WhiteRabbitMaidEntity> TYPE = EntityType.Builder.<WhiteRabbitMaidEntity>of(WhiteRabbitMaidEntity::new, MobCategory.CREATURE).setCustomClientFactory(WhiteRabbitMaidEntity::new).setShouldReceiveVelocityUpdates(true).fireImmune().setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 1.2f).build("white_rabbit_maid");
+    public static final EntityType<WhiteRabbitMaidEntity> TYPE = EntityType.Builder.<WhiteRabbitMaidEntity>of(WhiteRabbitMaidEntity::new, MobCategory.CREATURE).setShouldReceiveVelocityUpdates(true).fireImmune().setTrackingRange(64).setUpdateInterval(3).sized(0.6f, 1.2f).build("white_rabbit_maid");
 
     public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(WhiteRabbitMaidEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -78,9 +73,6 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
 
     private long lastSwing;
 
-    public WhiteRabbitMaidEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(TYPE, world);
-    }
 
     public WhiteRabbitMaidEntity(EntityType<WhiteRabbitMaidEntity> type, Level world) {
         super(type, world);
@@ -151,7 +143,7 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
     public AgeableMob getBreedOffspring(ServerLevel level, AgeableMob pOtherParent) {
         WhiteRabbitMaidEntity entity = ModEntities.WHITE_RABBIT_MAID.get().create(level);
         if (entity != null) {
-            entity.finalizeSpawn(level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null, null);
+            entity.finalizeSpawn(level, level.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null);
         }
         return entity;
     }
@@ -182,11 +174,8 @@ public class WhiteRabbitMaidEntity extends TamableAnimal implements RangedAttack
         this.entityData.set(SHOOT, value);
     }
 
-    @Override
-    public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
-        if (this.isAlive() && capability == Capabilities.ItemHandler.BLOCK)
-            return LazyOptional.of(() -> wrapper).cast();
-        return super.getCapability(capability, side);
+    public CombinedInvWrapper getInventoryWrapper() {
+        return this.wrapper;
     }
 
     @Override

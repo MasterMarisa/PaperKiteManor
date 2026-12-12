@@ -1,5 +1,5 @@
 {
   "model": "papercraft_magic_decoration:geo/long_storage_table.geo.json",
   "texture": "papercraft_magic_decoration:textures/block/long_storage_table.png",
-  "animation": "papercraft_magic_decoration:long_storage_table.animation.json"
+  "animation": "papercraft_magic_decoration:animations/long_storage_table.animation.json"
 }

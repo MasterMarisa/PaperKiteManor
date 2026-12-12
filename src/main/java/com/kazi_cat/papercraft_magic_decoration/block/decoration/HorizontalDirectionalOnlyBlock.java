@@ -17,6 +17,11 @@ import java.util.EnumMap;
 
 @SuppressWarnings("deprecation")
 public class HorizontalDirectionalOnlyBlock extends HorizontalDirectionalBlock {
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     @Nullable
     private final EnumMap<Direction, VoxelShape> shapes;
 

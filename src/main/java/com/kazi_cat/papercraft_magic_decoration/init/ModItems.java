@@ -156,7 +156,10 @@ public interface ModItems {
     DeferredHolder<Item, Item> PAPER_FOLD_TIGER = ITEMS.register("paper_fold_tiger", () -> new Item(new Item.Properties()));
 
     // 唱片
-    DeferredHolder<Item, Item> KAZI_STAR = ITEMS.register("kazi_star", () -> com.modporter.generated.papercraft_magic_decoration.compat.LegacyRecordItems.create(0, ModSounds.KAZI_STAR, new Item.Properties().stacksTo(1), 1540, net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.JUKEBOX_SONG, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, "kazi_star"))));
+    DeferredHolder<Item, Item> KAZI_STAR = ITEMS.register("kazi_star", () -> new Item(new Item.Properties()
+            .stacksTo(1)
+            .rarity(Rarity.EPIC)
+            .jukeboxPlayable(JukeboxSongRegistry.KAZI_STAR)));
 
     // 刷怪蛋
     DeferredHolder<Item, Item> AOAO_SPAWN_EGG = ITEMS.register("aoao_spawn_egg", () -> new DeferredSpawnEggItem(ModEntities.AOAO, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));

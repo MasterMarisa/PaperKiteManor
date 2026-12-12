@@ -3,7 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.network.message;
 import com.kazi_cat.papercraft_magic_decoration.entity.BlackCatLobbyBoyEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
@@ -19,7 +19,7 @@ public record OffersSyncS2CMessage(int entityId, List<BlackCatLobbyBoyEntity.Off
     public static final CustomPacketPayload.Type<OffersSyncS2CMessage> TYPE =
             new CustomPacketPayload.Type<>(ResourceLocation.fromNamespaceAndPath("papercraft_magic_decoration", "offers_sync_s2cmessage"));
 
-    public static final StreamCodec<FriendlyByteBuf, OffersSyncS2CMessage> STREAM_CODEC =
+    public static final StreamCodec<RegistryFriendlyByteBuf, OffersSyncS2CMessage> STREAM_CODEC =
             StreamCodec.of((buf, message) -> OffersSyncS2CMessage.encode(message, buf), OffersSyncS2CMessage::decode);
 
     @Override
@@ -27,18 +27,18 @@ public record OffersSyncS2CMessage(int entityId, List<BlackCatLobbyBoyEntity.Off
         return TYPE;
     }
 
-    public static void encode(OffersSyncS2CMessage message, FriendlyByteBuf buf) {
+    public static void encode(OffersSyncS2CMessage message, RegistryFriendlyByteBuf buf) {
         buf.writeVarInt(message.entityId());
         buf.writeVarInt(message.offers().size());
-        message.offers().forEach(o -> buf.writeJsonWithCodec(CompoundTag.CODEC, o.serializeNBT(com.modporter.generated.papercraft_magic_decoration.compat.ModPorterRegistries.current())));
+        message.offers().forEach(o -> buf.writeJsonWithCodec(CompoundTag.CODEC, o.serializeNBT(buf.registryAccess())));
     }
 
-    public static OffersSyncS2CMessage decode(FriendlyByteBuf buf) {
+    public static OffersSyncS2CMessage decode(RegistryFriendlyByteBuf buf) {
         int entityId = buf.readVarInt();
         List<BlackCatLobbyBoyEntity.Offer> offers = new ArrayList<>();
         int length = buf.readVarInt();
         for (int i = 0; i < length; i++) {
-            offers.add(BlackCatLobbyBoyEntity.Offer.of(buf.readJsonWithCodec(CompoundTag.CODEC)));
+            offers.add(BlackCatLobbyBoyEntity.Offer.of(buf.registryAccess(), buf.readJsonWithCodec(CompoundTag.CODEC)));
         }
         return new OffersSyncS2CMessage(entityId, offers);
     }

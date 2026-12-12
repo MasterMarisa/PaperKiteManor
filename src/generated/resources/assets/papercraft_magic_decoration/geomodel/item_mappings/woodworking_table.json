@@ -1,5 +1,5 @@
 {
   "model": "papercraft_magic_decoration:geo/woodworking_table.geo.json",
   "texture": "papercraft_magic_decoration:textures/block/woodworking_table.png",
-  "animation": "papercraft_magic_decoration:woodworking_table.animation.json"
+  "animation": "papercraft_magic_decoration:animations/woodworking_table.animation.json"
 }

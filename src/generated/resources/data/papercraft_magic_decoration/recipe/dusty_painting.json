@@ -1,21 +1,21 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "minecraft:stick"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:cotton_serge"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:stick"
     },
-    "pattern": [
-        "AAA",
-        "ABA",
-        "AAA"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:dusty_painting"
-    },
-    "show_notification": true
+    "B": {
+      "item": "papercraft_magic_decoration:cotton_serge"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:dusty_painting"
+  }
 }

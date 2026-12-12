@@ -37,8 +37,11 @@ public class PaperKiteManor {
         modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.init.registry.CommonRegistry::onBuildCreativeModeTabContents);
         modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.init.registry.CommonRegistry::onBlockRegistryEvent);
         modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.init.registry.CommonRegistry::onSetupEvent);
+        modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.init.registry.CommonRegistry::registerSpawnPlacements);
         modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.datagen.DataGenerators::gatherData);
         if (net.neoforged.fml.loading.FMLLoader.getDist() == net.neoforged.api.distmarker.Dist.CLIENT) {
+            modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.client.init.ClientSetup::onClientSetup);
+            modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.client.init.ClientSetup::onRegisterScreens);
             modEventBus.addListener(com.kazi_cat.papercraft_magic_decoration.client.init.ClientSetup::onRegisterRenderers);
         }
         modEventBus.addListener(ModNetwork::register);

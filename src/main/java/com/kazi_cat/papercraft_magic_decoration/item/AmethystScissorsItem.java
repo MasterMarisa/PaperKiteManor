@@ -52,7 +52,7 @@ public class AmethystScissorsItem extends ShearsItem {
                     }
                     level.playSound(context.getPlayer(), pos, SoundEvents.SNOW_GOLEM_SHEAR, SoundSource.PLAYERS);
                     level.destroyBlock(pos, false, context.getPlayer(), Block.UPDATE_ALL);
-                    ItemUtils.spawnItemEntity(level, pos.getCenter(), recipe.getResult().copy());
+                    ItemUtils.spawnItemEntity(level, pos.getCenter(), recipe.value().getResult().copy());
                     return InteractionResult.SUCCESS;
                 }).orElse(super.useOn(context));
     }

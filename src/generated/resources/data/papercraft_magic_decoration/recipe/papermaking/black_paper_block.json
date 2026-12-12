@@ -4,6 +4,7 @@
     "item": "minecraft:amethyst_block"
   },
   "result": {
-    "item": "papercraft_magic_decoration:black_paper_block"
+    "count": 1,
+    "id": "papercraft_magic_decoration:black_paper_block"
   }
 }

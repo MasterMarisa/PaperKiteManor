@@ -38,6 +38,11 @@ import java.util.List;
 
 @SuppressWarnings({"unchecked","deprecation"})
 public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final IntegerProperty X_OFFSET = IntegerProperty.create("x_offset", 0, 4);
     public static final IntegerProperty Z_OFFSET = IntegerProperty.create("z_offset", 0, 4);

@@ -104,6 +104,6 @@
     }
   },
   "textures": {
-    "particle": "papercraft_magic_decoration:block/manga_meat_particle"
+    "particle": "papercraft_magic_decoration:block/manga_meat_grill"
   }
 }

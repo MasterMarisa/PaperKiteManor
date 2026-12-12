@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "minecraft:porkchop"
-            ]
+            "items": "minecraft:porkchop"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_porkchop",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_porkchop"
     ]
   ],
   "rewards": {
     "recipes": [
       "papercraft_magic_decoration:raw_sausage_mace_weapon"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

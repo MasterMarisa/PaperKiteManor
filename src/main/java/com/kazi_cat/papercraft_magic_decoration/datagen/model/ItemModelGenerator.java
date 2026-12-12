@@ -157,12 +157,12 @@ public class ItemModelGenerator extends ItemModelProvider {
         });
     }
 
-    public void handheldItem(Item item) {
+    public ItemModelBuilder handheldItem(Item item) {
         ResourceLocation itemKey = BuiltInRegistries.ITEM.getKey(item);
         if (itemKey == null) {
             throw new IllegalArgumentException("Item not registered: " + Item.getId(item));
         }
-        getBuilder(itemKey.toString()).parent(new ModelFile.UncheckedModelFile("item/handheld")).texture("layer0", ResourceLocation.fromNamespaceAndPath(itemKey.getNamespace(), "item/" + itemKey.getPath()));
+        return getBuilder(itemKey.toString()).parent(new ModelFile.UncheckedModelFile("item/handheld")).texture("layer0", ResourceLocation.fromNamespaceAndPath(itemKey.getNamespace(), "item/" + itemKey.getPath()));
     }
 
     public void drinkItem(Item item) {

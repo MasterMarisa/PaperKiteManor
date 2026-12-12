@@ -1,21 +1,21 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "minecraft:iron_ingot"
-        },
-        "B": {
-            "item": "minecraft:bucket"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_ingot"
     },
-    "pattern": [
-        " A ",
-        "A A",
-        " B "
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:mocha_pot"
-    },
-    "show_notification": true
+    "B": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "pattern": [
+    " A ",
+    "A A",
+    " B "
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:mocha_pot"
+  }
 }

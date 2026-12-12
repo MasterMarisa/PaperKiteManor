@@ -113,7 +113,7 @@ public class SmeltableBlockDataProvider implements DataProvider {
         var pathProvider = this.output.createPathProvider(PackOutput.Target.DATA_PACK, "datamap/smeltable_block_data");
 
         for (var entry : data.entrySet()) {
-            SmeltableBlockData.CODEC
+            SmeltableBlockData.CODEC.codec()
                     .encodeStart(JsonOps.INSTANCE, entry.getValue())
                     .resultOrPartial(PaperKiteManor.LOGGER::error)
                     .ifPresent(json -> {

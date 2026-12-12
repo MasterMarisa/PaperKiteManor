@@ -1,21 +1,21 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:blue_paper"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:blue_paper_block"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:blue_paper"
     },
-    "pattern": [
-        "AAA",
-        "ABA",
-        "AAA"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:woodworking_table_origami"
-    },
-    "show_notification": true
+    "B": {
+      "item": "papercraft_magic_decoration:blue_paper_block"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ABA",
+    "AAA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:woodworking_table_origami"
+  }
 }

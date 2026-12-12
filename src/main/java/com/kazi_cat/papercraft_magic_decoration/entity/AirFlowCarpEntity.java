@@ -25,15 +25,14 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.network.PlayMessages;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.world.entity.EntityDimensions;
 
@@ -41,7 +40,7 @@ import net.minecraft.world.entity.EntityDimensions;
 public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
     public static final EntityType<AirFlowCarpEntity> TYPE = EntityType.Builder
             .<AirFlowCarpEntity>of(AirFlowCarpEntity::new, MobCategory.CREATURE)
-            .setCustomClientFactory(AirFlowCarpEntity::new)
+
             .setShouldReceiveVelocityUpdates(true)
             .setTrackingRange(64)
             .setUpdateInterval(3)
@@ -50,7 +49,6 @@ public class AirFlowCarpEntity extends TamableAnimal implements GeoEntity {
 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    public AirFlowCarpEntity(PlayMessages.SpawnEntity packet, Level world) { this(TYPE, world); }
 
     @SuppressWarnings("this-escape")
     public AirFlowCarpEntity(EntityType<AirFlowCarpEntity> type, Level world) {
@@ -125,7 +123,6 @@ if (entity instanceof LivingEntity passenger) {
             this.calculateEntityAnimation(true);
             return;
         }
-        this.setMaxUpStep(0.5F);
         super.travel(dir);
     }
 
@@ -138,7 +135,7 @@ if (entity instanceof LivingEntity passenger) {
     public @Nullable AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageAble) {
         AirFlowCarpEntity entity = ModEntities.AIR_FLOW_CARP.get().create(serverWorld);
         if (entity != null) {
-            entity.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null, null);
+            entity.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null);
         }
         return entity;
     }
@@ -226,6 +223,6 @@ public EntityDimensions getDefaultDimensions(Pose poseIn) {
 
     @Override
     public float maxUpStep() {
-        return 1.0F;
+        return this.isVehicle() ? 1.0F : 0.5F;
     }
 }

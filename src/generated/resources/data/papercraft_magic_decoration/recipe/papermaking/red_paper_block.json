@@ -4,6 +4,7 @@
     "item": "minecraft:glowstone"
   },
   "result": {
-    "item": "papercraft_magic_decoration:red_paper_block"
+    "count": 1,
+    "id": "papercraft_magic_decoration:red_paper_block"
   }
 }

@@ -33,7 +33,7 @@ public class LoudButtonBlock extends ButtonBlock implements EntityBlock {
 
 
     public LoudButtonBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
-        super(properties);
+        super(BlockSetType.WARPED, 20, properties);
     }
 
     protected static final VoxelShape CEILING_AABB = Block.box(4.5, 9, 4.5, 11.5, 16, 11.5);
@@ -50,14 +50,13 @@ public class LoudButtonBlock extends ButtonBlock implements EntityBlock {
     protected static final VoxelShape PRESSED_EAST_AABB = Block.box(0, 4.5, 4.5, 5, 11.5, 11.5);
 
     public LoudButtonBlock() {
-        super(BlockBehaviour.Properties.of()
+        this(BlockBehaviour.Properties.of()
                         .sound(SoundType.LANTERN)
                         .strength(1f, 10f)
                         .lightLevel(s -> 5)
                         .noOcclusion()
                         .hasPostProcess((bs, br, bp) -> true)
-                        .emissiveRendering((bs, br, bp) -> true),
-                BlockSetType.WARPED, 20, true);
+                        .emissiveRendering((bs, br, bp) -> true));
     }
 
     @Override
@@ -65,14 +64,14 @@ public class LoudButtonBlock extends ButtonBlock implements EntityBlock {
         if (state.getValue(POWERED)) {
             return InteractionResult.CONSUME;
         } else {
-            this.press(state, level, pos);
+            this.press(state, level, pos, player);
             level.gameEvent(player, GameEvent.BLOCK_ACTIVATE, pos);
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
     }
 
-    public void press(BlockState state, Level level, BlockPos pos) {
-        super.press(state, level, pos);
+    public void press(BlockState state, Level level, BlockPos pos, Player player) {
+        super.press(state, level, pos, player);
         if (level.getBlockEntity(pos) instanceof SimpleAnimatedBlockEntity be) {
             level.playSound(null, pos, ModSounds.LOUD_BUTTON_PRESSED.get(), SoundSource.BLOCKS);
             be.triggerAnimation();

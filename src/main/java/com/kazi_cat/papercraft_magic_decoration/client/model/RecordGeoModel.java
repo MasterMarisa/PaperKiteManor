@@ -1,7 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.client.model;
 
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.core.animatable.GeoAnimatable;
+import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.model.GeoModel;
 
 public class RecordGeoModel<T extends GeoAnimatable> extends GeoModel<T> {

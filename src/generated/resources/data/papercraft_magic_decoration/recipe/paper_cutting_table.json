@@ -1,24 +1,24 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "minecraft:paper"
-        },
-        "B": {
-            "tag": "minecraft:planks"
-        },
-        "C": {
-            "tag": "minecraft:wooden_slabs"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:paper"
     },
-    "pattern": [
-        "AAA",
-        "BCB",
-        "BCB"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:paper_cutting_table"
+    "B": {
+      "tag": "minecraft:planks"
     },
-    "show_notification": true
+    "C": {
+      "tag": "minecraft:wooden_slabs"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:paper_cutting_table"
+  }
 }

@@ -119,6 +119,6 @@
     }
   },
   "textures": {
-    "particle": "papercraft_magic_decoration:item/paper_cutting_table"
+    "particle": "papercraft_magic_decoration:block/paper_cutting_table"
   }
 }

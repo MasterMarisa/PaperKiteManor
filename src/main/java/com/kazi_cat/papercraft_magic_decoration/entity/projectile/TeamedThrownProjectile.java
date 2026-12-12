@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.ItemSupplier;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
@@ -23,11 +24,13 @@ public abstract class TeamedThrownProjectile extends AbstractArrow implements It
     }
 
     public TeamedThrownProjectile(EntityType<? extends TeamedThrownProjectile> type, double x, double y, double z, Level world) {
-        super(type, x, y, z, world);
+        super(type, x, y, z, world, ItemStack.EMPTY, null);
+        this.setPickupItemStack(this.getDefaultPickupItem());
     }
 
     public TeamedThrownProjectile(EntityType<? extends TeamedThrownProjectile> type, LivingEntity entity, Level world) {
-        super(type, entity, world);
+        super(type, entity, world, ItemStack.EMPTY, null);
+        this.setPickupItemStack(this.getDefaultPickupItem());
     }
 
 
@@ -70,7 +73,6 @@ public abstract class TeamedThrownProjectile extends AbstractArrow implements It
         projectile.shoot(dx, dy - projectile.getY() + Math.hypot(dx, dz) * 0.2F, dz, 1f * 2, 12.0F);
         projectile.setSilent(true);
         projectile.setBaseDamage(5);
-        projectile.setKnockback(1);
         source.level().addFreshEntity(projectile);
         source.level().playSound(null, source.getX(), source.getY(), source.getZ(), SoundEvents.SPLASH_POTION_THROW, SoundSource.PLAYERS, 1, 1f / (RandomSource.create().nextFloat() * 0.5f + 1));
     }

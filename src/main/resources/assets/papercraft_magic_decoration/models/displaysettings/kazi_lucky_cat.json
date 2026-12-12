@@ -129,6 +129,6 @@
     }
   },
   "textures": {
-    "particle": "papercraft_magic_decoration:item/kazi_lucky_cat"
+    "particle": "papercraft_magic_decoration:block/kazi_lucky_cat"
   }
 }

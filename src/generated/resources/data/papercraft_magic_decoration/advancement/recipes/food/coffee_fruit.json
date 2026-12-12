@@ -11,9 +11,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "papercraft_magic_decoration:vitality_spores"
-            ]
+            "items": "papercraft_magic_decoration:vitality_spores"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_vitality_spores",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_vitality_spores"
     ]
   ],
   "rewards": {
     "recipes": [
       "papercraft_magic_decoration:coffee_fruit"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

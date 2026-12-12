@@ -24,20 +24,19 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.network.PlayMessages;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class AoaoEntity extends TamableAnimal implements RangedAttackMob, GeoEntity {
     public static final EntityType<AoaoEntity> TYPE = EntityType.Builder
             .<AoaoEntity>of(AoaoEntity::new, MobCategory.CREATURE)
-            .setCustomClientFactory(AoaoEntity::new)
+
             .setShouldReceiveVelocityUpdates(true)
             .setTrackingRange(64)
             .setUpdateInterval(3)
@@ -51,9 +50,6 @@ public class AoaoEntity extends TamableAnimal implements RangedAttackMob, GeoEnt
     private boolean swinging;
     private long lastSwing;
 
-    public AoaoEntity(PlayMessages.SpawnEntity packet, Level world) {
-        this(TYPE, world);
-    }
 
     public AoaoEntity(EntityType<AoaoEntity> type, Level world) {
         super(type, world);
@@ -119,7 +115,7 @@ public class AoaoEntity extends TamableAnimal implements RangedAttackMob, GeoEnt
     public @Nullable AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageAble) {
         AoaoEntity entity = ModEntities.AOAO.get().create(serverWorld);
         if (entity != null) {
-            entity.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null, null);
+            entity.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null);
         }
         return entity;
     }
@@ -163,7 +159,7 @@ public class AoaoEntity extends TamableAnimal implements RangedAttackMob, GeoEnt
         return ModSounds.AOAO_DEATH.get();
     }
 
-    private PlayState movementPredicate(software.bernie.geckolib.core.animation.AnimationState<AoaoEntity> event) {
+    private PlayState movementPredicate(software.bernie.geckolib.animation.AnimationState<AoaoEntity> event) {
         if ((event.isMoving() || !(event.getLimbSwingAmount() > -0.15F && event.getLimbSwingAmount() < 0.15F))) {
             return event.setAndContinue(RawAnimation.begin().thenLoop("animation.aoao.walking"));
         }
@@ -173,7 +169,7 @@ public class AoaoEntity extends TamableAnimal implements RangedAttackMob, GeoEnt
         return event.setAndContinue(RawAnimation.begin().thenLoop("animation.aoao.idle"));
     }
 
-    private PlayState attackingPredicate(software.bernie.geckolib.core.animation.AnimationState<AoaoEntity> event) {
+    private PlayState attackingPredicate(software.bernie.geckolib.animation.AnimationState<AoaoEntity> event) {
         if (getAttackAnim(event.getPartialTick()) > 0f && !this.swinging) {
             this.swinging = true;
             this.lastSwing = level().getGameTime();

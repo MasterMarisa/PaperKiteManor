@@ -4,7 +4,8 @@ import com.kazi_cat.papercraft_magic_decoration.blockentity.MochaPotBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.InteractionResult;
@@ -91,8 +92,8 @@ public class MochaPotBlock extends HorizontalDirectionalBlock implements SimpleW
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
-        CompoundTag tag = context.getItemInHand(.getOrDefault(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag());
-        boolean boiled = tag != null && tag.getBoolean("boiled");
+        CustomData data = context.getItemInHand().getOrDefault(DataComponents.BLOCK_ENTITY_DATA, CustomData.EMPTY);
+        boolean boiled = data.copyTag().getBoolean("boiled");
         return this.defaultBlockState().setValue(BOILED, boiled)
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);

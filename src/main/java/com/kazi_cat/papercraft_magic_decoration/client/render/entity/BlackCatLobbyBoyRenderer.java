@@ -10,8 +10,8 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import software.bernie.geckolib.constant.DataTickets;
-import software.bernie.geckolib.core.animatable.model.CoreGeoBone;
-import software.bernie.geckolib.core.animation.AnimationState;
+import software.bernie.geckolib.cache.object.GeoBone;
+import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.data.EntityModelData;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
@@ -25,7 +25,7 @@ public class BlackCatLobbyBoyRenderer extends GeoEntityRenderer<BlackCatLobbyBoy
         ) {
             @Override
             public void setCustomAnimations(BlackCatLobbyBoyEntity animatable, long instanceId, AnimationState<BlackCatLobbyBoyEntity> animationState) {
-                CoreGeoBone head = getAnimationProcessor().getBone("head");
+                GeoBone head = getAnimationProcessor().getBone("head");
                 if (head != null) {
                     EntityModelData entityData = animationState.getData(DataTickets.ENTITY_MODEL_DATA);
                     head.setRotX(entityData.headPitch() * Mth.DEG_TO_RAD);

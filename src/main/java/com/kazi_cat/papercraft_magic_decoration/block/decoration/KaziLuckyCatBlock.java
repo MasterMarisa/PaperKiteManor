@@ -47,7 +47,7 @@ public class KaziLuckyCatBlock extends MultipartBlock implements SimpleWaterlogg
 
 
     public KaziLuckyCatBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties properties) {
-        super(properties);
+        super(properties, 2);
     }
 
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;

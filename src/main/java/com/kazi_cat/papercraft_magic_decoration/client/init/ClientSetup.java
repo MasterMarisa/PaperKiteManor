@@ -19,11 +19,13 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 
 public class ClientSetup {
-    @SubscribeEvent
-    public static void onClientSetup(RegisterMenuScreensEvent event) {
+    public static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
         event.enqueueWork(BlockGeoModelManager::loadModelMappings);
         event.enqueueWork(ItemGeoModelManager::loadModelMappings);
         event.enqueueWork(PonderCompat::init);
+    }
+
+    public static void onRegisterScreens(RegisterMenuScreensEvent event) {
         event.register(CopperBartenderContainer.TYPE, CopperBartenderScreen::new);
         event.register(DirtHoleContainer.TYPE, DirtHoleScreen::new);
         event.register(KaziLuckyCatContainer.TYPE, KaziLuckyCatScreen::new);

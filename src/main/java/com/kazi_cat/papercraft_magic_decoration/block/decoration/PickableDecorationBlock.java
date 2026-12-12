@@ -32,6 +32,11 @@ import java.util.function.Supplier;
 
 @SuppressWarnings("deprecation")
 public class PickableDecorationBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock {
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
     protected final Supplier<List<ItemStack>> pickupLoot;

@@ -89,6 +89,6 @@
     }
   },
   "textures": {
-    "particle": "papercraft_magic_decoration:item/loud_button"
+    "particle": "papercraft_magic_decoration:block/loud_button"
   }
 }

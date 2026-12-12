@@ -18,7 +18,6 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.phys.EntityHitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.network.PlayMessages;
 
 @OnlyIn(value = Dist.CLIENT, _interface = ItemSupplier.class)
 public class ThrownVodkaEntity extends TeamedThrownProjectile {
@@ -42,7 +41,6 @@ public class ThrownVodkaEntity extends TeamedThrownProjectile {
         super(type, entity, world);
     }
 
-    public ThrownVodkaEntity(PlayMessages.SpawnEntity packet, Level world) { super(TYPE, world); }
 
     @Override
     @OnlyIn(Dist.CLIENT)
@@ -51,7 +49,7 @@ public class ThrownVodkaEntity extends TeamedThrownProjectile {
     }
 
     @Override
-    protected ItemStack getPickupItem() { return ModItems.VODKA.get().getDefaultInstance(); }
+    protected ItemStack getDefaultPickupItem() { return ModItems.VODKA.get().getDefaultInstance(); }
 
     @Override
     protected void onHitEnemy(EntityHitResult hitResult) {

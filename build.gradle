@@ -31,12 +31,6 @@ accessTransformers {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
         }
-        clientWorld {
-            client()
-            programArguments.addAll '--quickPlayPath', 'quickplay/modporter_smoke_world.json', '--quickPlaySingleplayer', 'modporter_smoke_world'
-            systemProperty 'forge.logging.markers', 'REGISTRIES'
-            logLevel = org.slf4j.event.Level.DEBUG
-        }
         server {
             server()
             programArgument '--nogui'
@@ -138,8 +132,9 @@ repositories {
 dependencies {
     // NeoForge dependency is now configured via neoForge { } block
 
-    implementation "curse.maven:kaleidoscope-cookery-1309203:7966280"
-    implementation "curse.maven:kaleidoscope-tavern-1475175:7785541"
+    // Kaleidoscope compatibility (1.21.1 NeoForge builds; was pinned to the Forge 1.20.1 files)
+    implementation "curse.maven:kaleidoscope-cookery-1309203:9788736" // 1.7.0-neoforge+mc1.21.1
+    implementation "curse.maven:kaleidoscope-tavern-1475175:8350856" // 1.2.0-neoforge+mc1.21.1
 
     // JEI
     compileOnly "mezz.jei:jei-1.21.1-common-api:19.21.2.313"
@@ -157,10 +152,13 @@ dependencies {
     implementation "curse.maven:patchouli-306770:6842247"
 
     // geckolib
-    implementation "maven.modrinth:geckolib:4.9.6"
+    implementation "maven.modrinth:geckolib:4.9.6-neoforge"
 }
 
 tasks.named('processResources', ProcessResources).configure {
+    // The sound generator emits a small generated lang file that duplicates the
+    // hand-maintained one; keep the hand-maintained file.
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     var replaceProperties = [
             minecraft_version      : minecraft_version,
             minecraft_version_range: minecraft_version_range,
@@ -179,6 +177,10 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]
     }
+}
+
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
 tasks.named('jar', Jar).configure {

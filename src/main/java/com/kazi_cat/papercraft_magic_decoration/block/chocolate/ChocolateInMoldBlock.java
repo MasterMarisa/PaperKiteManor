@@ -38,6 +38,11 @@ import java.util.function.Supplier;
 
 @SuppressWarnings("deprecation")
 public class ChocolateInMoldBlock extends HorizontalDirectionalBlock implements SimpleWaterloggedBlock, EntityBlock {
+    @Override
+    protected com.mojang.serialization.MapCodec<? extends HorizontalDirectionalBlock> codec() {
+        return com.mojang.serialization.MapCodec.unit(this);
+    }
+
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty MELTED = BooleanProperty.create("melted");
     private static final VoxelShape SHAPE = Shapes.join(

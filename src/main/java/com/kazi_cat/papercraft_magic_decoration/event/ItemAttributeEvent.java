@@ -18,15 +18,17 @@ public class ItemAttributeEvent {
 
     @SubscribeEvent
     static void onItemAttributeModifier(ItemAttributeModifierEvent event) {
-        if (event.getItemStack().is(ModItems.SAUSAGE_MACE_WEAPON.get()) && !event.getSlotType().isArmor() && event.getSlotType().getIndex() == EquipmentSlot.MAINHAND.getIndex()) {
+        if (event.getItemStack().is(ModItems.SAUSAGE_MACE_WEAPON.get())) {
             event.addModifier(
                     Attributes.ATTACK_DAMAGE,
-                    new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, "papercraft_magic_decoration_attack_damage_modifier"), 7.0, AttributeModifier.Operation.ADD_VALUE)
+                    new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, "papercraft_magic_decoration_attack_damage_modifier"), 7.0, AttributeModifier.Operation.ADD_VALUE),
+                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND
             );
 
             event.addModifier(
                     Attributes.ATTACK_SPEED,
-                    new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, "papercraft_magic_decoration_weapon_speed_modifier"), -2.8, AttributeModifier.Operation.ADD_VALUE)
+                    new AttributeModifier(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(PaperKiteManor.MOD_ID, "papercraft_magic_decoration_weapon_speed_modifier"), -2.8, AttributeModifier.Operation.ADD_VALUE),
+                    net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND
             );
         }
     }

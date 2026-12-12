@@ -37,15 +37,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.network.PlayMessages;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
@@ -53,7 +52,7 @@ import java.util.List;
 public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttackMob, GeoEntity, MenuProvider {
     public static final EntityType<BlackCatLobbyBoyEntity> TYPE = EntityType.Builder
             .<BlackCatLobbyBoyEntity>of(BlackCatLobbyBoyEntity::new, MobCategory.CREATURE)
-            .setCustomClientFactory(BlackCatLobbyBoyEntity::new)
+
             .setShouldReceiveVelocityUpdates(true)
             .setTrackingRange(64)
             .setUpdateInterval(3)
@@ -68,7 +67,6 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
     private boolean swinging;
     private long lastSwing;
 
-    public BlackCatLobbyBoyEntity(PlayMessages.SpawnEntity packet, Level world) { this(TYPE, world); }
 
     public BlackCatLobbyBoyEntity(EntityType<BlackCatLobbyBoyEntity> type, Level world) {
         super(type, world);
@@ -192,7 +190,7 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
     public @Nullable AgeableMob getBreedOffspring(ServerLevel serverWorld, AgeableMob ageAble) {
         BlackCatLobbyBoyEntity entity = ModEntities.BLACK_CAT_LOBBY_BOY.get().create(serverWorld);
         if (entity != null) {
-            entity.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null, null);
+            entity.finalizeSpawn(serverWorld, serverWorld.getCurrentDifficultyAt(entity.blockPosition()), MobSpawnType.BREEDING, null);
         }
         return entity;
     }
@@ -285,9 +283,9 @@ public class BlackCatLobbyBoyEntity extends TamableAnimal implements RangedAttac
             return new Offer(price, result, tradeLimit);
         }
 
-        public static Offer of(CompoundTag tag) {
+        public static Offer of(net.minecraft.core.HolderLookup.Provider provider, CompoundTag tag) {
             Offer offer = new Offer();
-            offer.deserializeNBT(com.modporter.generated.papercraft_magic_decoration.compat.ModPorterRegistries.current(), tag);
+            offer.deserializeNBT(provider, tag);
             return offer;
         }
 

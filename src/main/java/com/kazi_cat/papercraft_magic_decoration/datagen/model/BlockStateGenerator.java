@@ -200,8 +200,10 @@ public class BlockStateGenerator extends BlockStateProvider {
     }
 
     public void crop(DeferredHolder<Block, Block> block, String name) {
+        int maxAge = ((CropBlock) block.get()).getMaxAge();
         getVariantBuilder(block.get()).forAllStates(state -> {
-            int age = state.getValue(CropBlock.AGE);
+            // The AGE property still exposes 0..7; clamp so unreachable ages reuse the last model.
+            int age = Math.min(state.getValue(CropBlock.AGE), maxAge);
             ResourceLocation file = modLoc("block/crop/%s/age%d".formatted(name, age));
             return ConfiguredModel.builder().modelFile(new ModelFile.UncheckedModelFile(file)).build();
         });

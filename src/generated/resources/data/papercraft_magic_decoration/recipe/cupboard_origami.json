@@ -1,21 +1,21 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:blue_paper"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:white_paper"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:blue_paper"
     },
-    "pattern": [
-        "ABA",
-        "BAB",
-        "ABA"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:cupboard_origami"
-    },
-    "show_notification": true
+    "B": {
+      "item": "papercraft_magic_decoration:white_paper"
+    }
+  },
+  "pattern": [
+    "ABA",
+    "BAB",
+    "ABA"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:cupboard_origami"
+  }
 }

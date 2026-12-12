@@ -154,8 +154,8 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
         if (itemStack.is(Items.COAL) || itemStack.is(Items.CHARCOAL)) {
             itemStack.shrink(1);
             quickCheck.getRecipeFor(getContainer(), level).ifPresentOrElse(recipe -> {
-                this.result = recipe.result().copy();
-                this.currentTick = recipe.time();
+                this.result = recipe.value().result().copy();
+                this.currentTick = recipe.value().time();
             }, () -> {
                 this.result = new ItemStack(Items.POTION);
                 this.currentTick = 300;

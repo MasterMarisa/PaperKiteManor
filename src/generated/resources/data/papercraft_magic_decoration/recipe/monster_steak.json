@@ -1,21 +1,21 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "minecraft:beef"
-        },
-        "B": {
-            "item": "minecraft:bamboo_trapdoor"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:beef"
     },
-    "pattern": [
-        "AAA",
-        "AAA",
-        "BBB"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:monster_steak"
-    },
-    "show_notification": true
+    "B": {
+      "item": "minecraft:bamboo_trapdoor"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:monster_steak"
+  }
 }

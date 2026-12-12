@@ -17,7 +17,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.MenuProvider;
-import net.minecraft.world.SimpleContainer;
+import com.kazi_cat.papercraft_magic_decoration.crafting.container.MixologyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -33,11 +33,11 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.core.HolderLookup;
 
@@ -47,7 +47,7 @@ public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBl
     private static final String TAG_CURRENT_TICK = "current_tick";
 
     protected final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
-    protected final RecipeManager.CachedCheck<SimpleContainer, MixologyRecipe> quickCheck = RecipeManager.createCheck(ModRecipes.MIXOLOGY_RECIPE);
+    protected final RecipeManager.CachedCheck<MixologyContainer, MixologyRecipe> quickCheck = RecipeManager.createCheck(ModRecipes.MIXOLOGY_RECIPE);
     protected final ItemStackHandler items = new ItemStackHandler(5) {
         @Override
         protected void onContentsChanged(int slot) {
@@ -77,7 +77,7 @@ public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBl
         currentTick--;
         if (currentTick <= 0) {
             quickCheck.getRecipeFor(getContainer(), level).ifPresent(recipe -> {
-                ItemStack result = recipe.assemble(getContainer(), level.registryAccess());
+                ItemStack result = recipe.value().assemble(getContainer(), level.registryAccess());
                 tryPlaceResult(level, result);
                 if (result.isEmpty()) {
                     return;
@@ -119,8 +119,8 @@ public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBl
         }
     }
 
-    public SimpleContainer getContainer() {
-        SimpleContainer container = new SimpleContainer(4);
+    public MixologyContainer getContainer() {
+        MixologyContainer container = new MixologyContainer();
         for (int i = 0; i < 4; i++) {
             ItemStack stack = this.items.getStackInSlot(i);
             if (!stack.isEmpty()) {

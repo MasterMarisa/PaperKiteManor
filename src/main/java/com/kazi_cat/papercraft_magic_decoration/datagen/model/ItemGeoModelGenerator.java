@@ -54,8 +54,8 @@ public class ItemGeoModelGenerator implements DataProvider {
         ModelData rawSausageMaceWeapon = ModelData.simple("sausage_mace_weapon", "raw_sausage_mace_weapon", "sausage_mace_weapon");
         add(ModItems.RAW_SAUSAGE_MACE_WEAPON, rawSausageMaceWeapon);
         // 漫画肉
-        ModelData mangaMeat = ModelData.simple("manga_meat", "manga_meat_grill", "manga_meat");
-        ModelData rawMangaMeat = ModelData.simple("manga_meat", "raw_manga_meat_grill", "manga_meat");
+        ModelData mangaMeat = ModelData.simple("manga_meat", "manga_meat_grill", "manga_meat_grill");
+        ModelData rawMangaMeat = ModelData.simple("manga_meat", "raw_manga_meat_grill", "manga_meat_grill");
         add(ModItems.MANGA_MEAT, mangaMeat);
         add(ModItems.RAW_MANGA_MEAT, rawMangaMeat);
     }
@@ -134,7 +134,7 @@ public class ItemGeoModelGenerator implements DataProvider {
         }
 
         public static ModelData simple(String model, String texture, String animation) {
-            return new ModelData(PaperKiteManor.modLoc("geo/%s.geo.json".formatted(model)), PaperKiteManor.modLoc("textures/block/%s.png".formatted(texture)), PaperKiteManor.modLoc("%s.animation.json".formatted(animation)));
+            return new ModelData(PaperKiteManor.modLoc("geo/%s.geo.json".formatted(model)), PaperKiteManor.modLoc("textures/block/%s.png".formatted(texture)), PaperKiteManor.modLoc("animations/%s.animation.json".formatted(animation)));
         }
     }
 }

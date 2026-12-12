@@ -1,10 +1,10 @@
 {
-    "type": "minecraft:stonecutting",
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "papercraft_magic_decoration:key_under_the_lake"
+  },
+  "result": {
     "count": 8,
-    "ingredient": {
-        "item": "papercraft_magic_decoration:key_under_the_lake"
-    },
-    "result": {
-        "id": "papercraft_magic_decoration:rustic_panelling"
-    }
+    "id": "papercraft_magic_decoration:rustic_panelling"
+  }
 }

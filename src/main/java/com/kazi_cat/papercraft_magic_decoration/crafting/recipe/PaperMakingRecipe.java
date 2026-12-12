@@ -2,23 +2,22 @@ package com.kazi_cat.papercraft_magic_decoration.crafting.recipe;
 
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SingleItemRecipe;
 import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.StringUtils;
 
 public class PaperMakingRecipe extends SingleItemRecipe {
-    public PaperMakingRecipe(ResourceLocation id, Ingredient ingredient, ItemStack result) {
+    public PaperMakingRecipe(Ingredient ingredient, ItemStack result) {
         super(ModRecipes.PAPERMAKING_RECIPE, ModRecipes.PAPERMAKING_SERIALIZER.get(),
                 StringUtils.EMPTY, ingredient, result);
     }
 
     @Override
-    public boolean matches(Container container, Level level) {
+    public boolean matches(SingleRecipeInput container, Level level) {
         return this.ingredient.test(container.getItem(0));
     }
 

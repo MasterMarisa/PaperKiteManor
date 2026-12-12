@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "papercraft_magic_decoration:key_under_the_lake"
-            ]
+            "items": "papercraft_magic_decoration:key_under_the_lake"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_key_under_the_lake",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_key_under_the_lake"
     ]
   ],
   "rewards": {
     "recipes": [
       "papercraft_magic_decoration:stonecutting/underground_door_frames"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

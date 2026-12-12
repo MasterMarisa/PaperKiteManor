@@ -1,27 +1,27 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:cotton_serge"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:cotton_serge_block"
-        },
-        "C": {
-            "item": "papercraft_magic_decoration:blue_paper"
-        },
-        "D": {
-            "item": "papercraft_magic_decoration:blue_paper_block"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:cotton_serge"
     },
-    "pattern": [
-        "A  ",
-        "ABA",
-        "CDC"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:red_velvet_chaise_longue_origami"
+    "B": {
+      "item": "papercraft_magic_decoration:cotton_serge_block"
     },
-    "show_notification": true
+    "C": {
+      "item": "papercraft_magic_decoration:blue_paper"
+    },
+    "D": {
+      "item": "papercraft_magic_decoration:blue_paper_block"
+    }
+  },
+  "pattern": [
+    "A  ",
+    "ABA",
+    "CDC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:red_velvet_chaise_longue_origami"
+  }
 }

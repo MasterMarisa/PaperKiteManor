@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "papercraft_magic_decoration:cotton_serge"
-            ]
+            "items": "papercraft_magic_decoration:cotton_serge"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_cotton_serge",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_cotton_serge"
     ]
   ],
   "rewards": {
     "recipes": [
       "papercraft_magic_decoration:foam_box_with_dirt"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }

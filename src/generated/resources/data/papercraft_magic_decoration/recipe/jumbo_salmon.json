@@ -1,21 +1,21 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "minecraft:salmon"
-        },
-        "B": {
-            "item": "minecraft:bamboo_trapdoor"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "minecraft:salmon"
     },
-    "pattern": [
-        "AAA",
-        "AAA",
-        "BBB"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:jumbo_salmon"
-    },
-    "show_notification": true
+    "B": {
+      "item": "minecraft:bamboo_trapdoor"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:jumbo_salmon"
+  }
 }

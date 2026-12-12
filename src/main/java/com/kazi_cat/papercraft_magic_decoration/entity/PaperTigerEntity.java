@@ -20,14 +20,13 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PlayMessages;
 import software.bernie.geckolib.animatable.GeoEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimatableManager;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.AnimationState;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimatableManager;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.AnimationState;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.PlayState;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import net.minecraft.world.entity.EntityDimensions;
 
@@ -35,7 +34,7 @@ import net.minecraft.world.entity.EntityDimensions;
 public class PaperTigerEntity extends PathfinderMob implements GeoEntity {
     public static final EntityType<PaperTigerEntity> TYPE = EntityType.Builder
             .<PaperTigerEntity>of(PaperTigerEntity::new, MobCategory.CREATURE)
-            .setCustomClientFactory(PaperTigerEntity::new)
+
             .setShouldReceiveVelocityUpdates(true)
             .setTrackingRange(64)
             .setUpdateInterval(3)
@@ -43,7 +42,6 @@ public class PaperTigerEntity extends PathfinderMob implements GeoEntity {
             .build("paper_tiger");
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
-    public PaperTigerEntity(PlayMessages.SpawnEntity packet, Level world) { this(TYPE, world); }
 
     public PaperTigerEntity(EntityType<PaperTigerEntity> type, Level world) {
         super(type, world);
@@ -112,7 +110,6 @@ if (entity instanceof LivingEntity passenger) {
             this.calculateEntityAnimation(true);
             return;
         }
-        this.setMaxUpStep(0.5F);
         super.travel(dir);
     }
 
@@ -196,6 +193,6 @@ public EntityDimensions getDefaultDimensions(Pose poseIn) {
 
     @Override
     public float maxUpStep() {
-        return 1.0F;
+        return this.isVehicle() ? 1.0F : 0.5F;
     }
 }

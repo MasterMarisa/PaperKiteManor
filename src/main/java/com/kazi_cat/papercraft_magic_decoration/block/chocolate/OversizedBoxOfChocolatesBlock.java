@@ -243,9 +243,9 @@ public class OversizedBoxOfChocolatesBlock extends MultipartBlock implements Sim
 
     public static void setContent(ItemStack itemStack, int[] content) {
         {
-            net.minecraft.nbt.CompoundTag modporterCustomData = itemStack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
-            modporterCustomData.putIntArray(TAG_CONTENT, content);
-            itemStack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(modporterCustomData));
+            net.minecraft.nbt.CompoundTag customData = itemStack.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+            customData.putIntArray(TAG_CONTENT, content);
+            itemStack.set(net.minecraft.core.component.DataComponents.CUSTOM_DATA, net.minecraft.world.item.component.CustomData.of(customData));
         }
     }
 }

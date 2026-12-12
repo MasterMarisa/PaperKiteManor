@@ -14,7 +14,10 @@ public class MilkChocolateItem extends BlockItem {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        entity.getActiveEffectsMap().keySet().stream().filter(i -> i.getCategory().equals(MobEffectCategory.HARMFUL)).toList().forEach(entity::removeEffect);
+        entity.getActiveEffectsMap().keySet().stream()
+                .filter(effect -> effect.value().getCategory() == MobEffectCategory.HARMFUL)
+                .toList()
+                .forEach(entity::removeEffect);
         return super.finishUsingItem(stack, level, entity);
     }
 }

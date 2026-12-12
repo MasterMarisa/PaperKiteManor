@@ -1,24 +1,24 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:cotton_serge"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:blue_paper"
-        },
-        "C": {
-            "item": "papercraft_magic_decoration:blue_paper_block"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:cotton_serge"
     },
-    "pattern": [
-        "AAA",
-        "AAA",
-        "BCB"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:large_dining_table_origami"
+    "B": {
+      "item": "papercraft_magic_decoration:blue_paper"
     },
-    "show_notification": true
+    "C": {
+      "item": "papercraft_magic_decoration:blue_paper_block"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "AAA",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:large_dining_table_origami"
+  }
 }

@@ -1,10 +1,10 @@
 {
-    "type": "minecraft:stonecutting",
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "papercraft_magic_decoration:gift_from_kazi_manor"
+  },
+  "result": {
     "count": 8,
-    "ingredient": {
-        "item": "papercraft_magic_decoration:gift_from_kazi_manor"
-    },
-    "result": {
-        "id": "papercraft_magic_decoration:key_under_the_lake"
-    }
+    "id": "papercraft_magic_decoration:key_under_the_lake"
+  }
 }

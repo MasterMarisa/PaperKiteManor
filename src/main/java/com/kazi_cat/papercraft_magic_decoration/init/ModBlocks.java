@@ -446,7 +446,7 @@ public interface ModBlocks {
         if (plant.is(BlockTags.CROPS)) return TriState.TRUE;
         return super.canSustainPlant(state, level, soilPosition, facing, plant);
     }
-);
+});
 
     DeferredHolder<Block, Block> CANOPY_TREE_TRUNK = BLOCKS.register("canopy_tree_trunk", () -> new SimpleDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -579,6 +579,10 @@ public interface ModBlocks {
                     .sound(SoundType.WOOD)
                     .strength(2f, 10f)
                     .noOcclusion()){
+        @Override
+        protected com.mojang.serialization.MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
+            return com.mojang.serialization.MapCodec.unit(this);
+        }
         @Override
         public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
             return true;

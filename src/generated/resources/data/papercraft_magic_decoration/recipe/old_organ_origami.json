@@ -1,27 +1,27 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "category": "misc",
-    "key": {
-        "A": {
-            "item": "papercraft_magic_decoration:white_paper"
-        },
-        "B": {
-            "item": "papercraft_magic_decoration:blue_paper_block"
-        },
-        "C": {
-            "item": "papercraft_magic_decoration:white_paper_block"
-        },
-        "D": {
-            "item": "papercraft_magic_decoration:blue_paper"
-        }
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "item": "papercraft_magic_decoration:white_paper"
     },
-    "pattern": [
-        "AAA",
-        "BCB",
-        "D D"
-    ],
-    "result": {
-        "id": "papercraft_magic_decoration:old_organ_origami"
+    "B": {
+      "item": "papercraft_magic_decoration:blue_paper_block"
     },
-    "show_notification": true
+    "C": {
+      "item": "papercraft_magic_decoration:white_paper_block"
+    },
+    "D": {
+      "item": "papercraft_magic_decoration:blue_paper"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "BCB",
+    "D D"
+  ],
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:old_organ_origami"
+  }
 }

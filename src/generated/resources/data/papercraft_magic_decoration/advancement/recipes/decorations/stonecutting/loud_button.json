@@ -5,9 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "papercraft_magic_decoration:gift_from_kazi_manor"
-            ]
+            "items": "papercraft_magic_decoration:gift_from_kazi_manor"
           }
         ]
       },
@@ -22,14 +20,13 @@
   },
   "requirements": [
     [
-      "has_gift_from_kazi_manor",
-      "has_the_recipe"
+      "has_the_recipe",
+      "has_gift_from_kazi_manor"
     ]
   ],
   "rewards": {
     "recipes": [
       "papercraft_magic_decoration:stonecutting/loud_button"
     ]
-  },
-  "sends_telemetry_event": false
+  }
 }
