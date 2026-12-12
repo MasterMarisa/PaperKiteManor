@@ -49,11 +49,9 @@ public class ItemGeoModelGenerator implements DataProvider {
         simple(ModItems.LONG_STORAGE_TABLE);
         simple(ModItems.EDGED_CHALKBOARD);
         simple(ModItems.OLD_ORGAN);
-        // 狼牙棒火腿肠
         simple(ModItems.SAUSAGE_MACE_WEAPON);
         ModelData rawSausageMaceWeapon = ModelData.simple("sausage_mace_weapon", "raw_sausage_mace_weapon", "sausage_mace_weapon");
         add(ModItems.RAW_SAUSAGE_MACE_WEAPON, rawSausageMaceWeapon);
-        // 漫画肉
         ModelData mangaMeat = ModelData.simple("manga_meat", "manga_meat_grill", "manga_meat_grill");
         ModelData rawMangaMeat = ModelData.simple("manga_meat", "raw_manga_meat_grill", "manga_meat_grill");
         add(ModItems.MANGA_MEAT, mangaMeat);
@@ -68,9 +66,6 @@ public class ItemGeoModelGenerator implements DataProvider {
         this.add(itemKey.getPath(), ModelData.simple(itemKey.getPath()));
     }
 
-    /**
-     * 使用方块注册名的 path 部分作为文件名
-     */
     public final void add(DeferredHolder<Item, Item> key, ModelData value) {
         var itemKey = BuiltInRegistries.ITEM.getKey(key.get());
         if (itemKey == null) {

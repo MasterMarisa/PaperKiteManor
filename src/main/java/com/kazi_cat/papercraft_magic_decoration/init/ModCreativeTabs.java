@@ -1,7 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.init;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.OversizedBoxOfChocolatesBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.food.OversizedBoxOfChocolatesBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.registry.DrinkRegistry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -152,6 +152,8 @@ public interface ModCreativeTabs {
                 output.accept(ModItems.OLD_ORGAN.get());
                 output.accept(ModItems.LARGE_DINING_TABLE.get());
                 output.accept(ModItems.RED_VELVET_CHAISE_LONGUE.get());
+                output.accept(ModItems.PAINTING_NO1_BUNNY_MAID.get());
+                output.accept(ModItems.PAINTING_NO2_AOAO.get());
 
                 output.accept(ModItems.MINI_PALM_TREE.get());
                 output.accept(ModItems.PALM_TREE_CROWN.get());

@@ -27,11 +27,12 @@ public class MochaPotItem extends BlockItem {
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> tooltip, TooltipFlag flag) {
         CompoundTag tag = stack.getOrDefault(net.minecraft.core.component.DataComponents.BLOCK_ENTITY_DATA, net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
-        if (tag != null && tag.contains("result")) {
-            ItemStack itemStack = ItemStack.parseOptional(level.registries(), tag.getCompound("result"));
+        if (tag == null || !tag.contains("result")) {
+            return;
+        }
+        ItemStack itemStack = ItemStack.parseOptional(level.registries(), tag.getCompound("result"));
+        if (!itemStack.isEmpty()) {
             tooltip.add(itemStack.getHoverName().copy().withStyle(ChatFormatting.GRAY));
-        } else {
-            tooltip.add(ItemStack.EMPTY.getHoverName().copy().withStyle(ChatFormatting.GRAY));
         }
     }
 }

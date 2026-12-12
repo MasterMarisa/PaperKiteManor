@@ -25,7 +25,9 @@ public class GardenTrowelItem extends ShovelItem {
 
         if (FLATTENABLES.containsKey(level.getBlockState(pos).getBlock())) {
             level.setBlockAndUpdate(pos, ModBlocks.DIRT_HOLE.get().defaultBlockState());
-            level.playSound(player, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1.0F, 1.0F);
+            if (!level.isClientSide) {
+                level.playSound(player, pos, SoundEvents.SHOVEL_FLATTEN, SoundSource.BLOCKS, 1.0F, 1.0F);
+            }
             if (player != null && !player.isCreative()) {
                 context.getItemInHand().hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
             }

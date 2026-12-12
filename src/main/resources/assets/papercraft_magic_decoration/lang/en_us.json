@@ -15,6 +15,7 @@
   "block.papercraft_magic_decoration.dionysus": "Dionysus",
   "block.papercraft_magic_decoration.kaleidoscope_whiskey_sour": "Kaleidoscope Whiskey Sour",
   "block.papercraft_magic_decoration.long_island_popsicle_tea": "Long Island Popsicle Tea",
+  "block.papercraft_magic_decoration.boilermaker" : "Boilermaker",
   "block.papercraft_magic_decoration.nocturnal_cat_coffee": "Nocturnal Cat Coffee",
   "block.papercraft_magic_decoration.gold_medal_coffee": "Gold Medal Coffee",
   "block.papercraft_magic_decoration.white_rabbit_mocha": "White Rabbit Mocha",
@@ -96,6 +97,8 @@
   "block.papercraft_magic_decoration.foam_box_with_dirt": "Foam Box With Dirt",
   "block.papercraft_magic_decoration.red_velvet_chaise_longue": "Red Velvet Chaise Longue",
   "block.papercraft_magic_decoration.tray": "Tray",
+  "block.papercraft_magic_decoration.painting_no_1_bunny_maid": "Painting No 1 Bunny Maid",
+  "block.papercraft_magic_decoration.painting_no_2_aoao": "Painting No 2 Aoao",
 
   "effect.papercraft_magic_decoration.wines_aroma": "Wines Aroma",
   "effect.papercraft_magic_decoration.bloodthirsty_devil": "Bloodthirsty Devil",
@@ -105,6 +108,7 @@
   "effect.papercraft_magic_decoration.love_band_aid": "Love Band Aid",
   "effect.papercraft_magic_decoration.double_ice_shock": "Double Ice Shock",
   "effect.papercraft_magic_decoration.silky_feel": "Silky Feel",
+  "effect.papercraft_magic_decoration.chunky_boots": "Chunky Boots",
 
   "entity.papercraft_magic_decoration.aoao": "Aoao",
   "entity.papercraft_magic_decoration.white_rabbit_maid": "White Rabbit Maid",
@@ -213,6 +217,7 @@
   "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat": "Kazi Lucky Cat",
   "config.jade.plugin_papercraft_magic_decoration.smeltable_block": "Smeltable Block",
   "config.jade.plugin_papercraft_magic_decoration.chocolate_in_mold": "Chocolate In Mold",
+  "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat_parts": "Kazi Lucky Cat",
   "jade.papercraft_magic_decoration.mocha_pot.heat_time": "Remaining heating time: %d",
   "jade.papercraft_magic_decoration.mocha_pot.heat_finished": "Heating completed",
   "jade.papercraft_magic_decoration.spores_collection_plate.empty": "Empty",
@@ -241,5 +246,7 @@
   "papercraft_magic_decoration.ponder.copper_still.text_2": "Put ingredients into the upper-left material bin.",
   "papercraft_magic_decoration.ponder.copper_still.text_3": "After confirming, add fuel to the still and start distilling.",
   "papercraft_magic_decoration.ponder.copper_still.text_4": "Then, just wait for a moment...",
-  "papercraft_magic_decoration.ponder.copper_still.text_5": "...the distillation is done!"
+  "papercraft_magic_decoration.ponder.copper_still.text_5": "...the distillation is done!",
+  "gui.papercraft_magic_decoration.lobby_boy.price": "Price: %s Amethyst Shards",
+  "gui.papercraft_magic_decoration.lobby_boy.limit": "Remaining: %s"
 }

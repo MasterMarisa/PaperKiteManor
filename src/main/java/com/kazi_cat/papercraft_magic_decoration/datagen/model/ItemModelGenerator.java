@@ -142,6 +142,8 @@ public class ItemModelGenerator extends ItemModelProvider {
         withExistingParent("old_organ", modLoc("displaysettings/old_organ"));
         withExistingParent("large_dining_table", modLoc("block/large_dining_table"));
         withExistingParent("red_velvet_chaise_longue", modLoc("block/red_velvet_chaise_longue"));
+        withExistingParent("painting_no_1_bunny_maid", modLoc("block/painting_no_1_bunny_maid")).guiLight(BlockModel.GuiLight.FRONT);
+        withExistingParent("painting_no_2_aoao", modLoc("block/painting_no_2_aoao")).guiLight(BlockModel.GuiLight.FRONT);
         withExistingParent("vodka", modLoc("block/vodka"));
         withExistingParent("fire_whiskey", modLoc("block/fire_whiskey"));
         DrinkRegistry.DRINK_DATA_MAP.forEach((key, data) -> {

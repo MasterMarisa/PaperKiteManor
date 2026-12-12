@@ -1,10 +1,10 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 import com.google.common.collect.Lists;
-import com.kazi_cat.papercraft_magic_decoration.block.utility.CopperStillBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.CopperStillBlock;
 import com.kazi_cat.papercraft_magic_decoration.crafting.container.DistillationContainer;
 import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.DistillationRecipe;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
 import com.kazi_cat.papercraft_magic_decoration.init.tag.TagMod;
 import com.kazi_cat.papercraft_magic_decoration.utils.ItemUtils;
@@ -45,7 +45,7 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
     protected int currentTick = 0;
 
     public CopperStillBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.COPPER_STILL_BE.get(), pos, state);
+        super(ModBlockEntities.COPPER_STILL_BE.get(), pos, state);
     }
 
     public void tick(Level level) {
@@ -61,7 +61,6 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
                         2, 0.1, 0.08, 0.1, 0.02);
             }
 
-            // 播放炼药台音效
             if (this.currentTick % 20 == 0) {
                 level.playSound(null, this.worldPosition, SoundEvents.BREWING_STAND_BREW, SoundSource.BLOCKS, 0.5f + random.nextFloat() / 0.5f, 0.8f + random.nextFloat() / 0.5f);
             }
@@ -150,7 +149,6 @@ public class CopperStillBlockEntity extends BaseBlockEntity {
             return false;
         }
 
-        // TODO 使用tag来匹配燃料
         if (itemStack.is(Items.COAL) || itemStack.is(Items.CHARCOAL)) {
             itemStack.shrink(1);
             quickCheck.getRecipeFor(getContainer(), level).ifPresentOrElse(recipe -> {

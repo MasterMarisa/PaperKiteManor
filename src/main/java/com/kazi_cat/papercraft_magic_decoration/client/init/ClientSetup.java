@@ -1,5 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.client.init;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
+
 import com.kazi_cat.papercraft_magic_decoration.client.gui.*;
 import com.kazi_cat.papercraft_magic_decoration.client.model.BlockGeoModelManager;
 import com.kazi_cat.papercraft_magic_decoration.client.model.ItemGeoModelManager;
@@ -8,7 +10,6 @@ import com.kazi_cat.papercraft_magic_decoration.client.render.block.CopperStillB
 import com.kazi_cat.papercraft_magic_decoration.client.render.block.PaperCuttingTableBlockRenderer;
 import com.kazi_cat.papercraft_magic_decoration.client.render.entity.*;
 import com.kazi_cat.papercraft_magic_decoration.compat.ponder.PonderCompat;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModEntities;
 import com.kazi_cat.papercraft_magic_decoration.inventory.container.*;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -34,13 +35,13 @@ public class ClientSetup {
     }
 
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(ModBlocks.COPPER_STILL_BE.get(), CopperStillBlockRenderer::new);
-        event.registerBlockEntityRenderer(ModBlocks.SIMPLE_ANIMATED_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlocks.SIMPLE_ANIMATED_BE.get()));
-        event.registerBlockEntityRenderer(ModBlocks.ANIMATED_SMELTABLE_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlocks.ANIMATED_SMELTABLE_BE.get()));
-        event.registerBlockEntityRenderer(ModBlocks.PAPER_CUTTING_TABLE_BE.get(), context -> new PaperCuttingTableBlockRenderer());
-        event.registerBlockEntityRenderer(ModBlocks.COPPER_BARTENDER_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlocks.COPPER_BARTENDER_BE.get()));
-        event.registerBlockEntityRenderer(ModBlocks.KAZI_LUCKY_CAT_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlocks.KAZI_LUCKY_CAT_BE.get()));
-        event.registerBlockEntityRenderer(ModBlocks.OLD_ORGAN_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlocks.OLD_ORGAN_BE.get()));
+        event.registerBlockEntityRenderer(ModBlockEntities.COPPER_STILL_BE.get(), CopperStillBlockRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SIMPLE_ANIMATED_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlockEntities.SIMPLE_ANIMATED_BE.get()));
+        event.registerBlockEntityRenderer(ModBlockEntities.ANIMATED_SMELTABLE_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlockEntities.ANIMATED_SMELTABLE_BE.get()));
+        event.registerBlockEntityRenderer(ModBlockEntities.PAPER_CUTTING_TABLE_BE.get(), context -> new PaperCuttingTableBlockRenderer());
+        event.registerBlockEntityRenderer(ModBlockEntities.COPPER_BARTENDER_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlockEntities.COPPER_BARTENDER_BE.get()));
+        event.registerBlockEntityRenderer(ModBlockEntities.KAZI_LUCKY_CAT_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlockEntities.KAZI_LUCKY_CAT_BE.get()));
+        event.registerBlockEntityRenderer(ModBlockEntities.OLD_ORGAN_BE.get(), context -> new BaseGeoBlockRenderer<>(ModBlockEntities.OLD_ORGAN_BE.get()));
 
         event.registerEntityRenderer(ModEntities.AOAO.get(), AoaoRenderer::new);
         event.registerEntityRenderer(ModEntities.WHITE_RABBIT_MAID.get(), WhiteRabbitMaidRenderer::new);

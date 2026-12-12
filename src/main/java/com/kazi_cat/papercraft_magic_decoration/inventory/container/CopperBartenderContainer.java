@@ -3,6 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.inventory.container;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.CopperBartenderBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModContainers;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -16,20 +17,22 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 public class CopperBartenderContainer extends AbstractContainerMenu {
     public static final MenuType<CopperBartenderContainer> TYPE = IMenuTypeExtension.create(CopperBartenderContainer::new);
 
+    @Nullable
     protected final CopperBartenderBlockEntity blockEntity;
     protected final Level level;
 
     @SuppressWarnings("this-escape")
-    public CopperBartenderContainer(int containerId, Inventory playerInv, CopperBartenderBlockEntity blockEntity) {
+    public CopperBartenderContainer(int containerId, Inventory playerInv, @Nullable CopperBartenderBlockEntity blockEntity) {
         super(ModContainers.COPPER_BARTENDER_CONTAINER.get(), containerId);
         this.blockEntity = blockEntity;
         this.level = playerInv.player.level();
 
-        ItemStackHandler items = blockEntity.getItems();
+        ItemStackHandler items = blockEntity != null ? blockEntity.getItems() : new ItemStackHandler(5);
         this.addSlot(new SlotItemHandler(items, 0, 43, 4));
         this.addSlot(new SlotItemHandler(items, 1, 44, 22));
         this.addSlot(new SlotItemHandler(items, 2, 43, 40));
@@ -45,7 +48,12 @@ public class CopperBartenderContainer extends AbstractContainerMenu {
     }
 
     public CopperBartenderContainer(int containerId, Inventory playerInv, FriendlyByteBuf extraData) {
-        this(containerId, playerInv, (CopperBartenderBlockEntity) playerInv.player.level().getBlockEntity(extraData.readBlockPos()));
+        this(containerId, playerInv, resolveBlockEntity(playerInv, extraData.readBlockPos()));
+    }
+
+    @Nullable
+    private static CopperBartenderBlockEntity resolveBlockEntity(Inventory playerInv, BlockPos pos) {
+        return playerInv.player.level().getBlockEntity(pos) instanceof CopperBartenderBlockEntity be ? be : null;
     }
 
     private void addPlayerInv(Inventory playerInv) {
@@ -94,7 +102,8 @@ public class CopperBartenderContainer extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.blockEntity != null && !this.blockEntity.isShaking()
-                && stillValid(ContainerLevelAccess.create(level, blockEntity.getBlockPos()), player, ModBlocks.COPPER_BARTENDER.get());
+        CopperBartenderBlockEntity be = this.blockEntity;
+        return be != null && !be.isShaking()
+                && stillValid(ContainerLevelAccess.create(level, be.getBlockPos()), player, ModBlocks.COPPER_BARTENDER.get());
     }
 }

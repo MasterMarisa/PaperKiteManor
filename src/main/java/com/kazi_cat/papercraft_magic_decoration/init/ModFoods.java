@@ -168,4 +168,10 @@ public interface ModFoods {
             .nutrition(2).saturationModifier(0.2f)
             .effect(() -> new MobEffectInstance(ModEffects.SKY_TRACTION, 2400, 0), 1)
             .alwaysEdible().build();
+
+    FoodProperties BOILERMAKER = (new FoodProperties.Builder())
+            .nutrition(1).saturationModifier(0.5f)
+            .effect(() -> new MobEffectInstance(ModEffects.CHUNKY_BOOTS, 9600, 0), 1)
+            .effect(() -> new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 9600, 0), 1)
+            .alwaysEdible().build();
 }

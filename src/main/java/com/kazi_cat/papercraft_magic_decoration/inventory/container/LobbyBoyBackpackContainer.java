@@ -1,6 +1,8 @@
 package com.kazi_cat.papercraft_magic_decoration.inventory.container;
 
+import com.kazi_cat.papercraft_magic_decoration.datamap.data.LobbyBoyTradeTable;
 import com.kazi_cat.papercraft_magic_decoration.entity.BlackCatLobbyBoyEntity;
+import com.kazi_cat.papercraft_magic_decoration.entity.trade.Offer;
 import com.kazi_cat.papercraft_magic_decoration.init.ModContainers;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -15,137 +17,200 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
-import net.neoforged.neoforge.items.ItemHandlerHelper;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
 public class LobbyBoyBackpackContainer extends AbstractContainerMenu {
     public static final MenuType<LobbyBoyBackpackContainer> TYPE = IMenuTypeExtension.create(LobbyBoyBackpackContainer::new);
 
+    private static final int PAYMENT_SLOT = 0;
+    private static final int TRADE_SLOT_START = 1;
+    private static final int PLAYER_SLOT_START = TRADE_SLOT_START + LobbyBoyTradeTable.MAX_SLOTS;
+    private static final int PLAYER_SLOT_END = PLAYER_SLOT_START + 36;
+    private static final double MAX_TRADE_DISTANCE_SQR = 8.0D * 8.0D;
+
+    @Nullable
     public final BlackCatLobbyBoyEntity entity;
     protected final Level level;
-    protected final SimpleContainer container;
+
+    private final SimpleContainer payment = new SimpleContainer(1);
+    private final SimpleContainer tradeStorage = new SimpleContainer(LobbyBoyTradeTable.MAX_SLOTS);
 
     @SuppressWarnings("this-escape")
-    public LobbyBoyBackpackContainer(int containerId, Inventory playerInv, BlackCatLobbyBoyEntity entity) {
-        super(ModContainers.LOBBY_BOY_BACKPACK_CONTAINER.get(), containerId);
+    public LobbyBoyBackpackContainer(int containerId, Inventory playerInv, @Nullable BlackCatLobbyBoyEntity entity) {
+        super(TYPE, containerId);
         this.entity = entity;
         this.level = playerInv.player.level();
-        this.container = new SimpleContainer(7);
 
-        this.addSlot(new Slot(container, 0, 25, 21) {
+        this.addSlot(new Slot(this.payment, PAYMENT_SLOT, 25, 21) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return stack.is(Items.AMETHYST_SHARD);
             }
         });
 
-        this.addSlot(new TradeSlot(container, 1, entity, 62, 16));
-        this.addSlot(new TradeSlot(container, 2, entity, 98, 16));
-        this.addSlot(new TradeSlot(container, 3, entity, 134, 16));
-        this.addSlot(new TradeSlot(container, 4, entity, 62, 44));
-        this.addSlot(new TradeSlot(container, 5, entity, 98, 44));
-        this.addSlot(new TradeSlot(container, 6, entity, 134, 44));
+        for (int i = 0; i < LobbyBoyTradeTable.MAX_SLOTS; i++) {
+            int x = 62 + (i % 3) * 36;
+            int y = 16 + (i / 3) * 28;
+            this.addSlot(new TradeSlot(this, this.tradeStorage, i, i, x, y));
+        }
 
-        for (int si = 0; si < 3; ++si)
-            for (int sj = 0; sj < 9; ++sj)
-                this.addSlot(new Slot(playerInv, sj + (si + 1) * 9, 8 + sj * 18, 84 + si * 18));
-        for (int si = 0; si < 9; ++si)
-            this.addSlot(new Slot(playerInv, si, 8 + si * 18, 142));
+        for (int row = 0; row < 3; row++) {
+            for (int col = 0; col < 9; col++) {
+                this.addSlot(new Slot(playerInv, col + (row + 1) * 9, 8 + col * 18, 84 + row * 18));
+            }
+        }
+        for (int col = 0; col < 9; col++) {
+            this.addSlot(new Slot(playerInv, col, 8 + col * 18, 142));
+        }
     }
 
     public LobbyBoyBackpackContainer(int containerId, Inventory playerInv, FriendlyByteBuf extraData) {
-        this(containerId, playerInv, (BlackCatLobbyBoyEntity) playerInv.player.level().getEntity(extraData.readVarInt()));
+        this(containerId, playerInv, resolveEntity(playerInv, extraData.readVarInt()));
+    }
+
+    @Nullable
+    private static BlackCatLobbyBoyEntity resolveEntity(Inventory playerInv, int entityId) {
+        return playerInv.player.level().getEntity(entityId) instanceof BlackCatLobbyBoyEntity cat ? cat : null;
+    }
+
+    public Offer getOffer(int offerIndex) {
+        return this.entity == null ? Offer.EMPTY : this.entity.getOffer(offerIndex);
+    }
+
+    public boolean canPurchase(int offerIndex) {
+        if (this.entity == null || !this.entity.isAlive()) {
+            return false;
+        }
+        Offer offer = this.entity.getOffer(offerIndex);
+        return !offer.isEmpty() && this.payment.getItem(PAYMENT_SLOT).getCount() >= offer.price();
+    }
+
+    public void settle(int offerIndex, Player player) {
+        if (player.level().isClientSide()) {
+            return;
+        }
+        if (!this.canPurchase(offerIndex) || this.entity == null) {
+            return;
+        }
+        Offer offer = this.entity.getOffer(offerIndex);
+        this.payment.removeItem(PAYMENT_SLOT, offer.price());
+        this.entity.consumeOffer(offerIndex);
     }
 
     @Override
-    public ItemStack quickMoveStack(Player player, int i) {
-        ItemStack stack1 = ItemStack.EMPTY;
-        Slot slot = this.slots.get(i);
-        if (slot.hasItem()) {
-            ItemStack stack2 = slot.getItem();
-            stack1 = stack2.copy();
-            if (i > 7) {
-                if (!(stack2.is(Items.AMETHYST_SHARD) && this.moveItemStackTo(stack2, 0, 1, false))) {
-                    return ItemStack.EMPTY;
-                }
-            } else if (i > 0) {
-                if (!(slot.mayPickup(player) && this.moveItemStackTo(stack2.copy(), 7, 43, true))) {
-                    return ItemStack.EMPTY;
-                }
-                slot.onTake(player, stack2);
-            } else if (!this.moveItemStackTo(stack2, 7, 43, true)) {
+    public ItemStack quickMoveStack(Player player, int index) {
+        if (player.level().isClientSide()) {
+            return ItemStack.EMPTY;
+        }
+        Slot slot = this.slots.get(index);
+        if (!slot.hasItem()) {
+            return ItemStack.EMPTY;
+        }
+
+        if (index >= PLAYER_SLOT_START) {
+            ItemStack stack = slot.getItem();
+            if (!stack.is(Items.AMETHYST_SHARD)) {
                 return ItemStack.EMPTY;
             }
-            if (stack2.isEmpty()) {
-                slot.set(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
+            ItemStack original = stack.copy();
+            if (!this.moveItemStackTo(stack, PAYMENT_SLOT, PAYMENT_SLOT + 1, false)) {
+                return ItemStack.EMPTY;
             }
+            this.finishQuickMove(slot, stack);
+            return original;
         }
-        return stack1;
+
+        if (index == PAYMENT_SLOT) {
+            ItemStack stack = slot.getItem();
+            ItemStack original = stack.copy();
+            if (!this.moveItemStackTo(stack, PLAYER_SLOT_START, PLAYER_SLOT_END, true)) {
+                return ItemStack.EMPTY;
+            }
+            this.finishQuickMove(slot, stack);
+            return original;
+        }
+
+        if (!slot.mayPickup(player)) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack bought = slot.getItem();
+        this.settle(index - TRADE_SLOT_START, player);
+        player.getInventory().placeItemBackInInventory(bought);
+        return bought;
+    }
+
+    private void finishQuickMove(Slot slot, ItemStack moved) {
+        if (moved.isEmpty()) {
+            slot.set(ItemStack.EMPTY);
+        } else {
+            slot.setChanged();
+        }
     }
 
     @Override
     public boolean stillValid(Player player) {
-        return this.entity.isAlive();
+        if (this.entity == null || !this.entity.isAlive()) {
+            return false;
+        }
+        return player.distanceToSqr(this.entity) <= MAX_TRADE_DISTANCE_SQR;
     }
 
     @Override
     public void removed(Player player) {
-        ItemStack stack = container.getItem(0);
-        if (!stack.isEmpty()) {
-            ItemHandlerHelper.giveItemToPlayer(player, stack);
-        }
         super.removed(player);
+        ItemStack remaining = this.payment.removeItemNoUpdate(PAYMENT_SLOT);
+        if (!remaining.isEmpty() && !player.level().isClientSide()) {
+            player.getInventory().placeItemBackInInventory(remaining);
+        }
     }
 
     public static class TradeSlot extends Slot {
-        protected final BlackCatLobbyBoyEntity entity;
+        private final LobbyBoyBackpackContainer menu;
+        private final int offerIndex;
 
-        public TradeSlot(Container container, int slot, BlackCatLobbyBoyEntity entity, int x, int y) {
-            super(container, slot, x, y);
-            this.entity = entity;
+        TradeSlot(LobbyBoyBackpackContainer menu, Container container, int containerSlot, int offerIndex, int x, int y) {
+            super(container, containerSlot, x, y);
+            this.menu = menu;
+            this.offerIndex = offerIndex;
+        }
+
+        public Offer getOffer() {
+            return this.menu.getOffer(this.offerIndex);
         }
 
         @Override
-        public ItemStack getItem() {
-            return getOffer().result;
-        }
-
-        @Override
-        public boolean mayPickup(Player pPlayer) {
-            return container.getItem(0).getCount() >= getOffer().price && getOffer().tradeLimit > 0;
-        }
-
-        @Override
-        public boolean mayPlace(ItemStack pStack) {
+        public boolean mayPlace(ItemStack stack) {
             return false;
         }
 
-        public Optional<ItemStack> tryRemove(int pCount, int pDecrement, Player pPlayer) {
-            pCount = Math.min(pCount, pDecrement);
-            if (pCount < getOffer().result.getCount() || !mayPickup(pPlayer)) {
-                return Optional.empty();
-            }
-            ItemStack itemstack = getOffer().result.copy();
-            return Optional.of(itemstack);
+        @Override
+        public int getMaxStackSize(ItemStack stack) {
+            return 0;
+        }
+
+        public ItemStack getItem() {
+            Offer offer = this.getOffer();
+            return offer.isEmpty() ? ItemStack.EMPTY : offer.stack().copy();
+        }
+
+        public boolean hasItem() {
+            return !this.getOffer().isEmpty();
+        }
+
+        public boolean mayPickup(Player player) {
+            return this.menu.canPurchase(this.offerIndex);
         }
 
         @Override
-        public void onTake(Player pPlayer, ItemStack pStack) {
-            BlackCatLobbyBoyEntity.Offer offer = getOffer();
-            offer.tradeLimit--;
-            if (offer.tradeLimit <= 0) {
-                entity.getOffers().set(this.getSlotIndex() - 1, BlackCatLobbyBoyEntity.Offer.EMPTY);
-            }
-            entity.setPersistenceRequired();
-            container.removeItem(0, offer.price);
-            setChanged();
+        public Optional<ItemStack> tryRemove(int count, int decrement, Player player) {
+            return this.mayPickup(player) ? Optional.of(this.getItem()) : Optional.empty();
         }
 
-        public BlackCatLobbyBoyEntity.Offer getOffer() {
-            return entity.getOffers().get(this.getSlotIndex() - 1);
+        @Override
+        public void onTake(Player player, ItemStack taken) {
+            this.menu.settle(this.offerIndex, player);
         }
     }
 }

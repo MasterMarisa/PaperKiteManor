@@ -43,5 +43,13 @@ public class MixologyRecipeProvider extends ModRecipeProvider {
                 .addIngredient(Items.COCOA_BEANS)
                 .setResult(DrinkRegistry.getItem(DrinkRegistry.DIPLOMATICO_COFFEE))
                 .save(consumer);
+
+        MixologyBuilder.builder()
+                .addIngredient(DrinkRegistry.getItem(DrinkRegistry.BLAZE_WHISKEY))
+                .addIngredient(DrinkRegistry.getItem(DrinkRegistry.FERRY_WHISKEY))
+                .addIngredient(ModItems.WHISKEY_RAW.get())
+                .addIngredient(Items.ICE)
+                .setResult(DrinkRegistry.getItem(DrinkRegistry.BOILERMAKER))
+                .save(consumer);
     }
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_dusty_painting": {
+      "conditions": {
+        "items": [
+          {
+            "items": "papercraft_magic_decoration:dusty_painting"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "papercraft_magic_decoration:stonecutting/painting_no_2_aoao"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_dusty_painting"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "papercraft_magic_decoration:stonecutting/painting_no_2_aoao"
+    ]
+  }
+}

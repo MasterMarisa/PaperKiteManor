@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "papercraft_magic_decoration:dusty_painting"
+  },
+  "result": {
+    "count": 1,
+    "id": "papercraft_magic_decoration:painting_no_2_aoao"
+  }
+}

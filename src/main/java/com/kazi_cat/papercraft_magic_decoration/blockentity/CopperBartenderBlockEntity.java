@@ -1,7 +1,7 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.MixologyRecipe;
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
 import com.kazi_cat.papercraft_magic_decoration.init.ModSounds;
 import com.kazi_cat.papercraft_magic_decoration.inventory.container.CopperBartenderContainer;
@@ -57,7 +57,7 @@ public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBl
     protected int currentTick;
 
     public CopperBartenderBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.COPPER_BARTENDER_BE.get(), pos, state);
+        super(ModBlockEntities.COPPER_BARTENDER_BE.get(), pos, state);
     }
 
     public boolean tryShake(Level level) {
@@ -76,20 +76,23 @@ public class CopperBartenderBlockEntity extends BaseBlockEntity implements GeoBl
         }
         currentTick--;
         if (currentTick <= 0) {
+            currentTick = 0;
+            if (level.isClientSide) {
+                return;
+            }
             quickCheck.getRecipeFor(getContainer(), level).ifPresent(recipe -> {
                 ItemStack result = recipe.value().assemble(getContainer(), level.registryAccess());
                 tryPlaceResult(level, result);
-                if (result.isEmpty()) {
-                    return;
+                if (!result.isEmpty()) {
+                    ItemStack remainder = items.insertItem(4, result, false);
+                    if (!remainder.isEmpty()) {
+                        ItemUtils.spawnItemEntity(level, worldPosition.getCenter(), remainder);
+                    }
                 }
-                ItemStack remainder = items.insertItem(4, result, false);
-                if (!remainder.isEmpty()) {
-                    ItemUtils.spawnItemEntity(level, worldPosition.getCenter(), remainder);
+                for (int i = 0; i < 4; i++) {
+                    this.items.extractItem(i, 1, false);
                 }
             });
-            for (int i = 0; i < 4; i++) {
-                this.items.extractItem(i, 1, false);
-            }
             refresh();
         }
     }

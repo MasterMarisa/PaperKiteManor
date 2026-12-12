@@ -1,6 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.compat.jade.block;
 
-import com.kazi_cat.papercraft_magic_decoration.block.utility.SporesCollectionPlateBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.SporesCollectionPlateBlock;
 import com.kazi_cat.papercraft_magic_decoration.compat.jade.ModPlugin;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import net.minecraft.network.chat.Component;

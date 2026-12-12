@@ -1,11 +1,18 @@
 package com.kazi_cat.papercraft_magic_decoration.api.block;
 
+import com.kazi_cat.papercraft_magic_decoration.blockentity.SmeltableBlockEntity;
+import com.kazi_cat.papercraft_magic_decoration.datamap.data.SmeltableBlockData;
+import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
 import com.kazi_cat.papercraft_magic_decoration.init.tag.TagMod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
@@ -13,6 +20,32 @@ import org.jetbrains.annotations.Nullable;
 
 public interface SmeltableBlock {
     BooleanProperty COOKED = BooleanProperty.create("cooked");
+
+    static boolean isCooked(BlockState state) {
+        return state.hasProperty(COOKED) && state.getValue(COOKED);
+    }
+
+    static BlockState setCooked(BlockState state, boolean cooked) {
+        return state.hasProperty(COOKED) ? state.setValue(COOKED, cooked) : state;
+    }
+
+    static boolean isResultItem(Block block, ItemStack stack) {
+        SmeltableBlockData data = SmeltableBlockDataReloadListener.get(block);
+        return data != null && !stack.isEmpty() && stack.is(data.result());
+    }
+
+    @Nullable
+    static <T extends BlockEntity> BlockEntityTicker<T> ticker(BlockEntityType<T> type,
+                                                               BlockEntityType<? extends SmeltableBlockEntity> expected) {
+        if (type != expected) {
+            return null;
+        }
+        return (level, pos, state, blockEntity) -> {
+            if (blockEntity instanceof SmeltableBlockEntity smeltable) {
+                smeltable.tick(level);
+            }
+        };
+    }
 
     default boolean hasHeatSource(Level level, BlockState state, BlockPos pos) {
         BlockState belowState = level.getBlockState(pos.below());
@@ -30,7 +63,10 @@ public interface SmeltableBlock {
                     pos.getZ() + 0.5,
                     16, 0.25, 0.5, 0.25, 0.03);
         }
-        level.setBlockAndUpdate(pos, state.trySetValue(COOKED, true));
+        BlockState cooked = setCooked(state, true);
+        if (cooked != state) {
+            level.setBlock(pos, cooked, Block.UPDATE_CLIENTS);
+        }
     }
 
     @Nullable

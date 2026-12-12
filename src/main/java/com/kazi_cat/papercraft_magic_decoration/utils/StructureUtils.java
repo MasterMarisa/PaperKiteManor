@@ -14,18 +14,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import java.util.Optional;
 
 public class StructureUtils {
-    /**
-     * 在指定位置放置一个结构
-     *
-     * @param level         服务端世界对象
-     * @param structureId   结构的资源路径
-     * @param pos           结构的中心
-     * @param rotation      旋转角度
-     * @param mirror        是否镜像
-     * @param ignoreAir     是否忽略结构中的空气
-     * @param centered      是否以传入的位置为放置结构的中心位置
-     * @return              如果放置成功返回true，否则返回false
-     */
     public static boolean placeStructure(ServerLevel level, ResourceLocation structureId, BlockPos pos,
                                          Rotation rotation, Mirror mirror, boolean ignoreAir, boolean centered) {
         StructureTemplateManager manager = level.getStructureManager();

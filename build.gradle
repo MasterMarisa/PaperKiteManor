@@ -132,9 +132,14 @@ repositories {
 dependencies {
     // NeoForge dependency is now configured via neoForge { } block
 
-    // Kaleidoscope compatibility (1.21.1 NeoForge builds; was pinned to the Forge 1.20.1 files)
-    implementation "curse.maven:kaleidoscope-cookery-1309203:9788736" // 1.7.0-neoforge+mc1.21.1
-    implementation "curse.maven:kaleidoscope-tavern-1475175:8350856" // 1.2.0-neoforge+mc1.21.1
+    // Kaleidoscope Cookery (1.21.1 NeoForge build)
+    implementation "curse.maven:kaleidoscope-cookery-1309203:9788736"
+
+    // Kaleidoscope Tavern (1.21.1 NeoForge build)
+    implementation "curse.maven:kaleidoscope-tavern-1475175:8350856"
+
+    // geckolib
+    implementation "maven.modrinth:geckolib:4.9.6-neoforge"
 
     // JEI
     compileOnly "mezz.jei:jei-1.21.1-common-api:19.21.2.313"
@@ -150,9 +155,6 @@ dependencies {
 
     // Patchouli
     implementation "curse.maven:patchouli-306770:6842247"
-
-    // geckolib
-    implementation "maven.modrinth:geckolib:4.9.6-neoforge"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -179,10 +181,6 @@ tasks.named('processResources', ProcessResources).configure {
     }
 }
 
-tasks.withType(Jar).configureEach {
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-}
-
 tasks.named('jar', Jar).configure {
     manifest {
         attributes([
@@ -194,6 +192,7 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '500']
 }
 
 java {

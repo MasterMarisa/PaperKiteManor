@@ -1,6 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.compat.ponder.scenes;
 
-import com.kazi_cat.papercraft_magic_decoration.block.utility.CopperStillBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.CopperStillBlock;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.CopperStillBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import net.createmod.catnip.math.Pointing;

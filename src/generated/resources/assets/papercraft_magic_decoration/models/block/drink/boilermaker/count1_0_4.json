@@ -1,0 +1,11 @@
+{
+  "parent": "papercraft_magic_decoration:block/drink/boilermaker/count1",
+  "render_type": "minecraft:cutout",
+  "transform": {
+    "translation": [
+      0.5,
+      0.0,
+      -0.5
+    ]
+  }
+}

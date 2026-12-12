@@ -1,54 +1,35 @@
 package com.kazi_cat.papercraft_magic_decoration.init;
 
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.ChocolateInMoldBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.chocolate.OversizedBoxOfChocolatesBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.crop.CoffeePastinacaSativaCropBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.decoration.*;
+import com.kazi_cat.papercraft_magic_decoration.block.base.decoration.*;
 import com.kazi_cat.papercraft_magic_decoration.block.drink.BottleDrinkBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.DirtHoleBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.FoamBoxWithDirtBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.TemplateSaplingBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.misc.UmbrellaCashewBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.smeltable.*;
-import com.kazi_cat.papercraft_magic_decoration.block.utility.*;
-import com.kazi_cat.papercraft_magic_decoration.blockentity.*;
+import com.kazi_cat.papercraft_magic_decoration.block.food.*;
+import com.kazi_cat.papercraft_magic_decoration.block.functional.*;
+import com.kazi_cat.papercraft_magic_decoration.block.furniture.*;
+import com.kazi_cat.papercraft_magic_decoration.block.plant.*;
 import com.kazi_cat.papercraft_magic_decoration.init.registry.DrinkRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import java.util.Collections;
 import java.util.List;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.common.util.TriState;
 import net.minecraft.world.level.block.Block;
 
 
-
-@SuppressWarnings({"DataFlowIssue","deprecation"})
 public interface ModBlocks {
     DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, PaperKiteManor.MOD_ID);
-    DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, PaperKiteManor.MOD_ID);
 
-    // 可烤制食物
     DeferredHolder<Block, Block> SAUSAGE_MACE_WEAPON_BLOCK = BLOCKS.register("sausage_mace_weapon", () -> new SausageMaceWeaponBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SHROOMLIGHT)
@@ -61,7 +42,7 @@ public interface ModBlocks {
                     .strength(1f, 4f)
                     .noOcclusion()));
 
-    DeferredHolder<Block, Block> SALMON_HEAD = BLOCKS.register("salmon_head", () -> new TwoByOneSmeltableBlock(
+    DeferredHolder<Block, Block> SALMON_HEAD = BLOCKS.register("salmon_head", () -> new SalmonHeadBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SHROOMLIGHT)
                     .strength(1f, 4f)
@@ -81,22 +62,6 @@ public interface ModBlocks {
                     .strength(1f, 4f)
                     .noOcclusion()));
 
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<SmeltableBlockEntity>> SMELTABLE_BE = BLOCK_ENTITIES.register(
-            "smeltable_block", () -> BlockEntityType.Builder
-                    .of(SmeltableBlockEntity::new,
-                            SALMON_HEAD.get(),
-                            CHUNKY_SALMON.get(),
-                            MONSTER_STEAK.get()
-                    ).build(null));
-
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<AnimatedSmeltableBlockEntity>> ANIMATED_SMELTABLE_BE = BLOCK_ENTITIES.register(
-            "animated_smeltable_block", () -> BlockEntityType.Builder
-                    .of(AnimatedSmeltableBlockEntity::new,
-                            SAUSAGE_MACE_WEAPON_BLOCK.get(),
-                            MANGA_MEAT.get()
-                    ).build(null));
-
-    // 炸鸡桶
     DeferredHolder<Block, Block> BUCKET_OF_FRIED_CHICKEN = BLOCKS.register("bucket_of_fried_chicken", () -> new PickableDecorationBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SNOW)
@@ -105,7 +70,6 @@ public interface ModBlocks {
             () -> List.of(new ItemStack(ModItems.FRIED_CHICKEN_LEG.get(), 4)),
             Block.box(2, 0, 2, 14, 14, 14)));
 
-    // 大瓶酒方块
     DeferredHolder<Block, Block> BOTTLE_OF_BLAZE_WHISKEY = BLOCKS.register("bottle_of_blaze_whiskey", () -> new BottleDrinkBlock(
             () -> Collections.singletonList(new ItemStack(DrinkRegistry.getItem(DrinkRegistry.BLAZE_WHISKEY), 4)),
             Block.box(2, 0, 2, 14, 22, 14)));
@@ -130,26 +94,16 @@ public interface ModBlocks {
             () -> Collections.singletonList(new ItemStack(DrinkRegistry.getItem(DrinkRegistry.POISON_RUM), 4)),
             Block.box(2, 0, 2, 14, 20, 14)));
 
-    // 功能方块
     DeferredHolder<Block, Block> COPPER_BARTENDER = BLOCKS.register("copper_bartender", () -> new CopperBartenderBlock());
-
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperBartenderBlockEntity>> COPPER_BARTENDER_BE = BLOCK_ENTITIES.register("copper_bartender_block", () -> BlockEntityType.Builder.of(CopperBartenderBlockEntity::new, COPPER_BARTENDER.get()).build(null));
 
     DeferredHolder<Block, Block> COPPER_STILL = BLOCKS.register("copper_still", () -> new CopperStillBlock());
 
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<CopperStillBlockEntity>> COPPER_STILL_BE = BLOCK_ENTITIES.register("copper_still", () -> BlockEntityType.Builder.of(CopperStillBlockEntity::new, COPPER_STILL.get()).build(null));
-
     DeferredHolder<Block, Block> PAPER_CUTTING_TABLE = BLOCKS.register("paper_cutting_table", () -> new PaperCuttingTableBlock());
-
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<PaperCuttingTableBlockEntity>> PAPER_CUTTING_TABLE_BE = BLOCK_ENTITIES.register("paper_cutting_table", () -> BlockEntityType.Builder.of(PaperCuttingTableBlockEntity::new, PAPER_CUTTING_TABLE.get()).build(null));
 
     DeferredHolder<Block, Block> SPORES_COLLECTION_PLATE = BLOCKS.register("spores_collection_plate", () -> new SporesCollectionPlateBlock());
 
     DeferredHolder<Block, Block> MOCHA_POT = BLOCKS.register("mocha_pot", () -> new MochaPotBlock());
 
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<MochaPotBlockEntity>> MOCHA_POT_BE = BLOCK_ENTITIES.register("mocha_pot", () -> BlockEntityType.Builder.of(MochaPotBlockEntity::new, MOCHA_POT.get()).build(null));
-
-    // 巧克力
     DeferredHolder<Block, Block> TRUFFLE_CHOCOLATE = BLOCKS.register("truffle_chocolate", () -> new PickableDecorationBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
@@ -201,15 +155,6 @@ public interface ModBlocks {
                     .sound(SoundType.BAMBOO_WOOD)
                     .strength(1f, 4f)));
 
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<ChocolateInMoldBlockEntity>> CHOCOLATE_IN_MOLD_BE = BLOCK_ENTITIES.register(
-            "melted_cocoa_in_mold_be", () -> BlockEntityType.Builder
-                    .of(ChocolateInMoldBlockEntity::new,
-                            TRUFFLE_CHOCOLATE_IN_MOLD.get(),
-                            MILK_CHOCOLATE_IN_MOLD.get(),
-                            PRALINE_CHOCOLATE_IN_MOLD.get()
-                    ).build(null));
-
-    // 纸块
     DeferredHolder<Block, Block> WHITE_PAPER_BLOCK = BLOCKS.register("white_paper_block", () -> new Block(
             BlockBehaviour.Properties.of()
                     .instabreak()
@@ -273,10 +218,9 @@ public interface ModBlocks {
                     .sound(SoundType.SNOW)
                     .instabreak()));
 
-    // 咖啡欧防风
-    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA = BLOCKS.register("coffee_pastinaca_sativa", () -> new CoffeePastinacaSativaCropBlock());
+    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA = BLOCKS.register("coffee_pastinaca_sativa", () -> new CoffeeCropBlock());
 
-    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA_FRUITING_STEM = BLOCKS.register("coffee_pastinaca_sativa_fruiting_stem", () -> new SimpleDecorationBlock(
+    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA_FRUITING_STEM = BLOCKS.register("coffee_pastinaca_sativa_fruiting_stem", () -> new CoffeeFruitingStemBlock(
             BlockBehaviour.Properties.of()
                     .instabreak()
                     .replaceable()
@@ -284,15 +228,7 @@ public interface ModBlocks {
                     .ignitedByLava()
                     .sound(SoundType.LILY_PAD)
                     .pushReaction(PushReaction.DESTROY),
-            Block.box(0, 0, 0, 16, 16, 16)) {
-        @Override
-        public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            if (direction == Direction.DOWN && !(neighborState.isFaceSturdy(level, pos, Direction.UP) || neighborState.is(COFFEE_PASTINACA_SATIVA_RIM.get()))) {
-                return Blocks.AIR.defaultBlockState();
-            }
-            return state;
-        }
-    });
+            Block.box(0, 0, 0, 16, 16, 16)));
 
     DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA_CORE = BLOCKS.register("coffee_pastinaca_sativa_core", () -> new Block(
             BlockBehaviour.Properties.of()
@@ -300,32 +236,23 @@ public interface ModBlocks {
                     .ignitedByLava()
                     .strength(2f, 10f)));
 
-    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA_RIM = BLOCKS.register("coffee_pastinaca_sativa_rim", ()-> new TwoByOneDecorationBlock(
+    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA_RIM = BLOCKS.register("coffee_pastinaca_sativa_rim", ()-> new HorizontalPairDecorationBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .strength(2f, 10f),
             Block.box(0, 0, 0, 8, 16, 16),
             Block.box(0, 0, 0, 8, 16, 8)));
 
-    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA_FLOWERS = BLOCKS.register("coffee_pastinaca_sativa_flowers", () -> new WaterloggedOnlyBlock(
+    DeferredHolder<Block, Block> COFFEE_PASTINACA_SATIVA_FLOWERS = BLOCKS.register("coffee_pastinaca_sativa_flowers", () -> new CoffeeFlowersBlock(
             BlockBehaviour.Properties.of()
                     .instabreak()
                     .replaceable()
                     .noCollission()
                     .ignitedByLava()
                     .sound(SoundType.LILY_PAD)
-                    .pushReaction(PushReaction.DESTROY), null) {
-        @Override
-        public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-            if (direction == Direction.DOWN && !neighborState.isFaceSturdy(level, pos, Direction.UP)) {
-                return Blocks.AIR.defaultBlockState();
-            }
-            return state;
-        }
-    });
+                    .pushReaction(PushReaction.DESTROY)));
 
-    // 棕榈树
-    DeferredHolder<Block, Block> MINI_PALM_TREE = BLOCKS.register("mini_palm_tree", () -> new TemplateSaplingBlock(
+    DeferredHolder<Block, Block> MINI_PALM_TREE = BLOCKS.register("mini_palm_tree", () -> new MiniPalmTreeBlock(
             BlockBehaviour.Properties.of()
                     .instabreak()
                     .randomTicks()
@@ -339,11 +266,7 @@ public interface ModBlocks {
             TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_c"), 18, 0),
             TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_d"), 20, 0),
             TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_e"), 22, 0),
-            TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_f"), 23, 0)) {
-        protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-            return super.mayPlaceOn(state, level, pos) || state.is(BlockTags.SAND);
-        }
-    });
+            TemplateSaplingBlock.Entry.of(PaperKiteManor.modLoc("palm_tree_f"), 23, 0)));
 
     DeferredHolder<Block, Block> PALM_TREE_CROWN = BLOCKS.register("palm_tree_crown", () -> new SimpleDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -374,7 +297,7 @@ public interface ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(2f, 10f)));
 
-    DeferredHolder<Block, Block> PALM_TREE_TRUNK = BLOCKS.register("palm_tree_trunk", () -> new WaterloggedOnlyBlock(
+    DeferredHolder<Block, Block> PALM_TREE_TRUNK = BLOCKS.register("palm_tree_trunk", () -> new WaterloggedDecorationBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()
@@ -384,7 +307,7 @@ public interface ModBlocks {
                     .strength(2f, 10f),
             Block.box(3, 0, 3, 13, 16, 13)));
 
-    DeferredHolder<Block, Block> ROUGH_PALM_TREE_TRUNK = BLOCKS.register("rough_palm_tree_trunk", () -> new WaterloggedOnlyBlock(
+    DeferredHolder<Block, Block> ROUGH_PALM_TREE_TRUNK = BLOCKS.register("rough_palm_tree_trunk", () -> new WaterloggedDecorationBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()
@@ -394,7 +317,6 @@ public interface ModBlocks {
                     .strength(2f, 10f),
             Block.box(2, 0, 2, 14, 16, 14)));
 
-    // 阴幕树
     DeferredHolder<Block, Block> UMBRELLA_CASHEW = BLOCKS.register("umbrella_cashew", () -> new UmbrellaCashewBlock());
 
     DeferredHolder<Block, Block> MINI_CANOPY_TREE = BLOCKS.register("mini_canopy_tree", () -> new TemplateSaplingBlock(
@@ -421,32 +343,20 @@ public interface ModBlocks {
                     .mapColor(MapColor.COLOR_BROWN)
                     .instrument(NoteBlockInstrument.BASS)));
 
-    DeferredHolder<Block, Block> CANOPY_TREE_FOLIAGE = BLOCKS.register("canopy_tree_foliage", () -> new Block(
+    DeferredHolder<Block, Block> CANOPY_TREE_FOLIAGE = BLOCKS.register("canopy_tree_foliage", () -> new CanopyFoliageBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .mapColor(MapColor.PLANT)
                     .sound(SoundType.AZALEA_LEAVES)
                     .instrument(NoteBlockInstrument.BASS)
-                    .strength(0.5f, 0.2f)) {
-        @Override
-        public boolean propagatesSkylightDown(BlockState state, BlockGetter reader, BlockPos pos) {
-            return true;
-        }
-    });
+                    .strength(0.5f, 0.2f)));
 
-    DeferredHolder<Block, Block> CANOPY_TREE_FERN = BLOCKS.register("canopy_tree_fern", () -> new MossBlock(
+    DeferredHolder<Block, Block> CANOPY_TREE_FERN = BLOCKS.register("canopy_tree_fern", () -> new CanopyFernBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.MOSS)
                     .strength(0.1F)
                     .mapColor(MapColor.COLOR_GREEN)
-                    .pushReaction(PushReaction.DESTROY)){
-        @Override
-    public TriState canSustainPlant(BlockState state, BlockGetter level, BlockPos soilPosition, Direction facing, BlockState plant) {
-        if (facing.getAxis() != Direction.Axis.Y) return TriState.FALSE;
-        if (plant.is(BlockTags.CROPS)) return TriState.TRUE;
-        return super.canSustainPlant(state, level, soilPosition, facing, plant);
-    }
-});
+                    .pushReaction(PushReaction.DESTROY)));
 
     DeferredHolder<Block, Block> CANOPY_TREE_TRUNK = BLOCKS.register("canopy_tree_trunk", () -> new SimpleDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -476,14 +386,9 @@ public interface ModBlocks {
                     .strength(0.5f, 10f)));
 
 
-    // 装饰方块
     DeferredHolder<Block, Block> DIRT_HOLE = BLOCKS.register("dirt_hole", () -> new DirtHoleBlock());
 
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<DirtHoleBlockEntity>> DIRT_HOLE_BE = BLOCK_ENTITIES.register("dirt_hole", () -> BlockEntityType.Builder.of(DirtHoleBlockEntity::new, DIRT_HOLE.get()).build(null));
-
     DeferredHolder<Block, Block> KAZI_LUCKY_CAT = BLOCKS.register("kazi_lucky_cat", () -> new KaziLuckyCatBlock());
-
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<KaziLuckyCatBlockEntity>> KAZI_LUCKY_CAT_BE = BLOCK_ENTITIES.register("kazi_lucky_cat", () -> BlockEntityType.Builder.of(KaziLuckyCatBlockEntity::new, KAZI_LUCKY_CAT.get()).build(null));
 
     DeferredHolder<Block, Block> TRAY_BLOCK = BLOCKS.register("tray", () -> new VariantDecorationBlock(
             BlockBehaviour.Properties.of()
@@ -543,7 +448,7 @@ public interface ModBlocks {
                     .strength(1.5f, 10f)
                     .requiresCorrectToolForDrops()));
 
-    DeferredHolder<Block, Block> UNDERGROUND_PANELLING = BLOCKS.register("underground_panelling", () -> new HorizontalDirectionalOnlyBlock(
+    DeferredHolder<Block, Block> UNDERGROUND_PANELLING = BLOCKS.register("underground_panelling", () -> new HorizontalDecorationBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -553,7 +458,7 @@ public interface ModBlocks {
                     .noOcclusion(),
             Block.box(0, 0, 1, 16, 16, 16)));
 
-    DeferredHolder<Block, Block> RUSTIC_PANELLING = BLOCKS.register("rustic_panelling", () -> new HorizontalDirectionalOnlyBlock(
+    DeferredHolder<Block, Block> RUSTIC_PANELLING = BLOCKS.register("rustic_panelling", () -> new HorizontalDecorationBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
@@ -572,37 +477,21 @@ public interface ModBlocks {
                     .noOcclusion(),
             Block.box(-7, 8, 12, 23, 32, 16)));
 
-    DeferredHolder<Block, Block> STAR_EMBELLISHED_CEILING = BLOCKS.register("star_embellished_ceiling", () -> new FaceAttachedHorizontalDirectionalBlock(
+    DeferredHolder<Block, Block> STAR_EMBELLISHED_CEILING = BLOCKS.register("star_embellished_ceiling", () -> new StarEmbellishedCeilingBlock(
             BlockBehaviour.Properties.of()
                     .ignitedByLava()
                     .instrument(NoteBlockInstrument.BASS)
                     .sound(SoundType.WOOD)
                     .strength(2f, 10f)
-                    .noOcclusion()){
-        @Override
-        protected com.mojang.serialization.MapCodec<? extends FaceAttachedHorizontalDirectionalBlock> codec() {
-            return com.mojang.serialization.MapCodec.unit(this);
-        }
-        @Override
-        public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-            return true;
-        }
-        @Override
-        protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING, FACE); }
-    });
+                    .noOcclusion()));
 
-    DeferredHolder<Block, Block> ROSES_IN_WATER_BOTTLE = BLOCKS.register("roses_in_water_bottle", () -> new TwoByOneVerticalDecorationBlock(
+    DeferredHolder<Block, Block> ROSES_IN_WATER_BOTTLE = BLOCKS.register("roses_in_water_bottle", () -> new RosesInWaterBottleBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)
                     .sound(SoundType.GLASS),
             Block.box(5.5, 0, 5.5, 10.5, 16, 10.5),
-            Block.box(0, 0, 0, 16, 8, 16)){
-        @Override
-        public VoxelShape getCollisionShape(BlockState state, BlockGetter blockGetter, BlockPos pos, CollisionContext context) {
-            return state.getValue(partProperty) == 0 ? getShape(state, blockGetter, pos, context) : Shapes.empty();
-        }
-    });
+            Block.box(0, 0, 0, 16, 8, 16)));
 
     DeferredHolder<Block, Block> KNITTED_LEOPARD_RUG = BLOCKS.register("knitted_leopard_rug", () -> new KnittedLeopardRugBlock(
             BlockBehaviour.Properties.of()
@@ -613,7 +502,7 @@ public interface ModBlocks {
                     .noOcclusion(),
             Block.box(-16, 0, -16, 32, 0.5, 24)));
 
-    DeferredHolder<Block, Block> FOAM_BOX_WITH_DIRT = BLOCKS.register("foam_box_with_dirt", () -> new FoamBoxWithDirtBlock(
+    DeferredHolder<Block, Block> FOAM_BOX_WITH_DIRT = BLOCKS.register("foam_box_with_dirt", () -> new FoamPlanterBlock(
             BlockBehaviour.Properties.of()
                     .sound(SoundType.SNOW)
                     .strength(0.5f)
@@ -643,7 +532,7 @@ public interface ModBlocks {
                             .strength(2f, 10f),
                     Block.box(0, 0, 0, 16, 15, 16)));
 
-    DeferredHolder<Block, Block> WOODEN_BARREL_BOOKSHELF = BLOCKS.register("wooden_barrel_bookshelf", () -> new AnimatedDecorationBlock(
+    DeferredHolder<Block, Block> WOODEN_BARREL_BOOKSHELF = BLOCKS.register("wooden_barrel_bookshelf", () -> new WoodenBarrelBookshelfBlock(
                     BlockBehaviour.Properties.of()
                             .noOcclusion()
                             .sound(SoundType.WOOD)
@@ -651,7 +540,7 @@ public interface ModBlocks {
                             .strength(2f, 10f),
                     Block.box(0, 0, 0, 14, 16, 16)));
 
-    DeferredHolder<Block, Block> WOODWORKING_TABLE = BLOCKS.register("woodworking_table", () -> new AnimatedOneByTwoBlock(
+    DeferredHolder<Block, Block> WOODWORKING_TABLE = BLOCKS.register("woodworking_table", () -> new WoodworkingTableBlock(
                     BlockBehaviour.Properties.of()
                             .noOcclusion()
                             .sound(SoundType.WOOD)
@@ -660,7 +549,7 @@ public interface ModBlocks {
                     Block.box(1, 0, 0, 16, 16, 16),
                     Block.box(0, 0, 0, 15, 16, 16)));
 
-    DeferredHolder<Block, Block> LONG_STORAGE_TABLE = BLOCKS.register("long_storage_table", () -> new AnimatedOneByThreeBlock(
+    DeferredHolder<Block, Block> LONG_STORAGE_TABLE = BLOCKS.register("long_storage_table", () -> new LongStorageTableBlock(
                     BlockBehaviour.Properties.of()
                             .noOcclusion()
                             .sound(SoundType.WOOD)
@@ -670,14 +559,14 @@ public interface ModBlocks {
                     Block.box(0, 0, 0, 16, 15, 16),
                     Block.box(0, 0, 0, 15, 15, 16)));
 
-    DeferredHolder<Block, Block> EDGED_CHALKBOARD = BLOCKS.register("edged_chalkboard", () -> new AnimatedTwoByThreeVerticalBlock(
+    DeferredHolder<Block, Block> EDGED_CHALKBOARD = BLOCKS.register("edged_chalkboard", () -> new AnimatedWallPanelBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .sound(SoundType.WOOD)
                     .strength(2f, 10f),
             Block.box(0, 0, 13, 16, 16, 16)));
 
-    DeferredHolder<Block, Block> CUPBOARD = BLOCKS.register("cupboard", () -> new TwoByThreeVerticalDecorationBlock(
+    DeferredHolder<Block, Block> CUPBOARD = BLOCKS.register("cupboard", () -> new WallPanelBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()
@@ -687,7 +576,7 @@ public interface ModBlocks {
                     .strength(2f, 10f),
             Block.box(0, 0, 12, 16, 16, 16)));
 
-    DeferredHolder<Block, Block> FIREPLACE_DECORATION = BLOCKS.register("fireplace_decoration", () -> new TwoByThreeVerticalDecorationBlock(
+    DeferredHolder<Block, Block> FIREPLACE_DECORATION = BLOCKS.register("fireplace_decoration", () -> new WallPanelBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .sound(SoundType.WOOD)
@@ -700,20 +589,6 @@ public interface ModBlocks {
             Shapes.or(Block.box(0, 0, 9, 16, 16, 16), Block.box(0, 10, 2, 16, 16, 16)),
             Shapes.or(Block.box(1, 0, 9, 16, 16, 16), Block.box(0, 10, 2, 16, 16, 16))));
 
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<SimpleAnimatedBlockEntity>> SIMPLE_ANIMATED_BE = BLOCK_ENTITIES.register(
-            "simple_animated", () -> BlockEntityType.Builder
-                    .of(SimpleAnimatedBlockEntity::new,
-                            LOUD_BUTTON.get(),
-                            GIFT_FROM_KAZI_MANOR.get(),
-                            KEY_UNDER_THE_LAKE.get(),
-                            LOW_CABINET_WITH_TABLECLOTH.get(),
-                            WOODEN_BARREL_BOOKSHELF.get(),
-                            WOODWORKING_TABLE.get(),
-                            LONG_STORAGE_TABLE.get(),
-                            EDGED_CHALKBOARD.get()
-                    ).build(null)
-    );
-
     DeferredHolder<Block, Block> OLD_ORGAN = BLOCKS.register("old_organ", () -> new OldOrganBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
@@ -722,9 +597,7 @@ public interface ModBlocks {
                     .strength(1f, 10f),
             Block.box(0, 0, 4, 16, 16, 16)));
 
-    DeferredHolder<BlockEntityType<?>, BlockEntityType<OldOrganBlockEntity>> OLD_ORGAN_BE = BLOCK_ENTITIES.register("old_organ", () -> BlockEntityType.Builder.of(OldOrganBlockEntity::new, OLD_ORGAN.get()).build(null));
-
-    DeferredHolder<Block, Block> LARGE_DINING_TABLE = BLOCKS.register("large_dining_table", () -> new ThreeByThreeDecorationBlock(
+    DeferredHolder<Block, Block> LARGE_DINING_TABLE = BLOCKS.register("large_dining_table", () -> new LargeDiningTableBlock(
             BlockBehaviour.Properties.of()
                     .noOcclusion()
                     .ignitedByLava()
@@ -741,7 +614,38 @@ public interface ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(1f, 10f)));
 
-    // 仅用于投掷物
+    DeferredHolder<Block, Block> PAINTING_NO1_BUNNY_MAID = BLOCKS.register("painting_no_1_bunny_maid", () -> new LargePaintingBlock(
+            BlockBehaviour.Properties.of()
+                    .noOcclusion()
+                    .sound(SoundType.WOOD)
+                    .strength(1f, 4f),
+            Block.box(0, 0, 14, 9, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(7, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 9, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(7, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 9, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(7, 0, 14, 16, 16, 16)
+    ));
+
+    DeferredHolder<Block, Block> PAINTING_NO2_AOAO = BLOCKS.register("painting_no_2_aoao", () -> new LargePaintingBlock(
+            BlockBehaviour.Properties.of()
+                    .noOcclusion()
+                    .sound(SoundType.WOOD)
+                    .strength(1f, 4f),
+            Block.box(0, 6, 14, 10, 16, 16),
+            Block.box(0, 6, 14, 16, 16, 16),
+            Block.box(6, 6, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 10, 16, 16),
+            Block.box(0, 0, 14, 16, 16, 16),
+            Block.box(6, 0, 14, 16, 16, 16),
+            Block.box(0, 0, 14, 10, 10, 16),
+            Block.box(0, 0, 14, 16, 10, 16),
+            Block.box(6, 0, 14, 16, 10, 16)
+    ));
+
     DeferredHolder<Block, Block> VODKA = BLOCKS.register("vodka", () -> new Block(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GLASS).strength(1f, 10f).noOcclusion()));
     DeferredHolder<Block, Block> FIRE_WHISKEY = BLOCKS.register("fire_whiskey", () -> new Block(BlockBehaviour.Properties.of().instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.GLASS).strength(1f, 10f).noOcclusion()));
 

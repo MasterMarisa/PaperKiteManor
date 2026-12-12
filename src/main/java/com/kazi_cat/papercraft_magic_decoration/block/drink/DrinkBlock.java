@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
-import org.apache.commons.compress.utils.Lists;
+import com.google.common.collect.Lists;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.EnumMap;
@@ -90,15 +90,17 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
             int count = state.getValue(this.countProperty);
             if (count < this.maxCount) {
                 level.setBlockAndUpdate(pos, state.cycle(this.countProperty));
-                SoundType soundType = state.getSoundType(level, pos, player);
-                SoundEvent sound = soundType.getPlaceSound();
-                level.playSound(
-                        player, pos, sound, SoundSource.BLOCKS,
-                        (soundType.getVolume() + 1) / 2f,
-                        soundType.getPitch() * 0.8f
-                );
-                if (!player.isCreative()) {
-                    itemInHand.shrink(1);
+                if (!level.isClientSide) {
+                    SoundType soundType = state.getSoundType(level, pos, player);
+                    SoundEvent sound = soundType.getPlaceSound();
+                    level.playSound(
+                            player, pos, sound, SoundSource.BLOCKS,
+                            (soundType.getVolume() + 1) / 2f,
+                            soundType.getPitch() * 0.8f
+                    );
+                    if (!player.isCreative()) {
+                        itemInHand.shrink(1);
+                    }
                 }
                 return net.minecraft.world.ItemInteractionResult.SUCCESS;
             }
@@ -115,13 +117,13 @@ public class DrinkBlock extends HorizontalDirectionalBlock implements SimpleWate
 
             int count = state.getValue(this.countProperty);
             if (count > 1) {
-                // 如果数量大于 1，那么就减少数量
                 level.setBlockAndUpdate(pos, state.setValue(this.countProperty, count - 1));
             } else {
-                // 否则就直接破坏
                 level.removeBlock(pos, false);
             }
-            ItemHandlerHelper.giveItemToPlayer(player, this.asItem().getDefaultInstance());
+            if (!level.isClientSide) {
+                ItemHandlerHelper.giveItemToPlayer(player, this.asItem().getDefaultInstance());
+            }
             return net.minecraft.world.ItemInteractionResult.SUCCESS;
         }
 

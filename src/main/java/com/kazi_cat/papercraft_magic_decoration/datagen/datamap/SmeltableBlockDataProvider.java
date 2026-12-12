@@ -8,6 +8,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.stream.JsonWriter;
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
 import com.kazi_cat.papercraft_magic_decoration.datamap.data.SmeltableBlockData;
+import com.kazi_cat.papercraft_magic_decoration.datamap.resources.SmeltableBlockDataReloadListener;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModItems;
 import com.mojang.serialization.JsonOps;
@@ -34,7 +35,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.ToIntFunction;
 
-
 @ParametersAreNonnullByDefault
 @MethodsReturnNonnullByDefault
 public class SmeltableBlockDataProvider implements DataProvider {
@@ -46,8 +46,10 @@ public class SmeltableBlockDataProvider implements DataProvider {
     private final Map<String, SmeltableBlockData> data = Maps.newLinkedHashMap();
     private final PackOutput output;
 
+    @SuppressWarnings("this-escape")
     public SmeltableBlockDataProvider(PackOutput output) {
         this.output = output;
+        this.addEntry();
     }
 
     private void addEntry() {
@@ -87,30 +89,25 @@ public class SmeltableBlockDataProvider implements DataProvider {
         ));
     }
 
-    /**
-     * 使用物品注册名的 path 部分作为文件名
-     */
     public void add(Block key, SmeltableBlockData data) {
         var blockKey = BuiltInRegistries.BLOCK.getKey(key);
         if (blockKey == null) {
             throw new IllegalArgumentException("Block not registered: " + key.getName());
         }
-        this.add(blockKey.getPath(), data);
+        String fileName = PaperKiteManor.MOD_ID.equals(blockKey.getNamespace())
+                ? blockKey.getPath()
+                : blockKey.getNamespace() + "_" + blockKey.getPath();
+        this.add(fileName, data);
     }
 
-    /**
-     * 使用自定义文件名
-     */
     public final void add(String fileName, SmeltableBlockData data) {
         this.data.put(fileName, data);
     }
 
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
-        this.addEntry();
-
         List<CompletableFuture<?>> futures = Lists.newArrayList();
-        var pathProvider = this.output.createPathProvider(PackOutput.Target.DATA_PACK, "datamap/smeltable_block_data");
+        var pathProvider = this.output.createPathProvider(PackOutput.Target.DATA_PACK, SmeltableBlockDataReloadListener.DIRECTORY);
 
         for (var entry : data.entrySet()) {
             SmeltableBlockData.CODEC.codec()
@@ -148,6 +145,6 @@ public class SmeltableBlockDataProvider implements DataProvider {
 
     @Override
     public String getName() {
-        return "Drink Effect Data";
+        return "Smeltable Block Data";
     }
 }

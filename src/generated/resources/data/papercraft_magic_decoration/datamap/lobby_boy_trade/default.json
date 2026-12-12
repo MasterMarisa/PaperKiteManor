@@ -1,0 +1,112 @@
+{
+  "slots": [
+    {
+      "pool": [
+        {
+          "item": "papercraft_magic_decoration:blaze_whiskey",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:ferry_whiskey",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:fly_whiskey",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:land_no1",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:lucky_cactus",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:poison_rum",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:bloody_mary",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:diplomatico_coffee",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:devil_margarita",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:dionysus",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:kaleidoscope_whiskey_sour",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:long_island_popsicle_tea",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:boilermaker",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:nocturnal_cat_coffee",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:gold_medal_coffee",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:white_rabbit_mocha",
+          "limit": 1,
+          "price": 4
+        },
+        {
+          "item": "papercraft_magic_decoration:guang_s",
+          "limit": 1,
+          "price": 4
+        }
+      ]
+    },
+    {
+      "pool": [
+        {
+          "item": "papercraft_magic_decoration:gift_from_kazi_manor",
+          "limit": 16,
+          "price": 8
+        }
+      ]
+    },
+    {
+      "pool": [
+        {
+          "count": 8,
+          "item": "papercraft_magic_decoration:key_under_the_lake",
+          "limit": 16,
+          "price": 8
+        }
+      ]
+    }
+  ]
+}

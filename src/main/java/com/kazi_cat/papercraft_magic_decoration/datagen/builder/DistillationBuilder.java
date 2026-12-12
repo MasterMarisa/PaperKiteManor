@@ -1,20 +1,31 @@
 package com.kazi_cat.papercraft_magic_decoration.datagen.builder;
 
+import com.google.common.collect.Lists;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.kazi_cat.papercraft_magic_decoration.PaperKiteManor;
-import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.DistillationRecipe;
-import net.minecraft.advancements.Criterion;
+import com.kazi_cat.papercraft_magic_decoration.init.ModRecipes;
+import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.core.NonNullList;
 import net.minecraft.data.recipes.RecipeBuilder;
-import net.minecraft.data.recipes.RecipeOutput;
+import com.kazi_cat.papercraft_magic_decoration.crafting.recipe.DistillationRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
-import org.apache.commons.compress.utils.Lists;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
+import net.minecraft.advancements.Criterion;
+import com.mojang.serialization.JsonOps;
+
+
 
 public class DistillationBuilder implements RecipeBuilder {
     private static final String NAME = "distillation";

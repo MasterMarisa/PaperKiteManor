@@ -15,6 +15,7 @@
   "block.papercraft_magic_decoration.dionysus": "酒神",
   "block.papercraft_magic_decoration.kaleidoscope_whiskey_sour": "森庄威士忌酸",
   "block.papercraft_magic_decoration.long_island_popsicle_tea": "长岛棒冰茶",
+  "block.papercraft_magic_decoration.boilermaker" : "锅炉工人",
   "block.papercraft_magic_decoration.nocturnal_cat_coffee": "夜猫子咖啡",
   "block.papercraft_magic_decoration.gold_medal_coffee": "金奖咖啡",
   "block.papercraft_magic_decoration.white_rabbit_mocha": "兔兔摩卡",
@@ -96,6 +97,8 @@
   "block.papercraft_magic_decoration.foam_box_with_dirt": "泡沫种植箱",
   "block.papercraft_magic_decoration.red_velvet_chaise_longue": "红丝绒躺椅",
   "block.papercraft_magic_decoration.tray": "托盘",
+  "block.papercraft_magic_decoration.painting_no_1_bunny_maid": "画作 No 1 白兔女仆",
+  "block.papercraft_magic_decoration.painting_no_2_aoao": "画作 No 2 嗷嗷",
 
   "effect.papercraft_magic_decoration.wines_aroma": "葡萄香气",
   "effect.papercraft_magic_decoration.bloodthirsty_devil": "嗜血恶魔",
@@ -105,6 +108,7 @@
   "effect.papercraft_magic_decoration.love_band_aid": "爱心创可贴",
   "effect.papercraft_magic_decoration.double_ice_shock": "双重冰震",
   "effect.papercraft_magic_decoration.silky_feel": "纵享丝滑",
+  "effect.papercraft_magic_decoration.chunky_boots": "劳保靴",
 
   "entity.papercraft_magic_decoration.aoao": "嗷嗷",
   "entity.papercraft_magic_decoration.white_rabbit_maid": "白兔女佣",
@@ -213,6 +217,7 @@
   "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat": "咔吱招财猫",
   "config.jade.plugin_papercraft_magic_decoration.smeltable_block": "可熏烤方块",
   "config.jade.plugin_papercraft_magic_decoration.chocolate_in_mold": "模具中的巧克力",
+  "config.jade.plugin_papercraft_magic_decoration.kazi_lucky_cat_parts": "咔吱招财猫",
   "jade.papercraft_magic_decoration.mocha_pot.heat_time" : "剩余加热时间: %d",
   "jade.papercraft_magic_decoration.mocha_pot.heat_finished" : "已完成加热",
   "jade.papercraft_magic_decoration.spores_collection_plate.empty" : "空",
@@ -241,5 +246,7 @@
   "papercraft_magic_decoration.ponder.copper_still.text_2": "向左上方的原料仓内放入原料",
   "papercraft_magic_decoration.ponder.copper_still.text_3": "确认无误后，为蒸馏器添加燃料，开始蒸馏",
   "papercraft_magic_decoration.ponder.copper_still.text_4": "接下来，只需要等待一段时间...",
-  "papercraft_magic_decoration.ponder.copper_still.text_5": "...蒸馏就完成了!"
+  "papercraft_magic_decoration.ponder.copper_still.text_5": "...蒸馏就完成了!",
+  "gui.papercraft_magic_decoration.lobby_boy.price": "价格：%s 紫水晶碎片",
+  "gui.papercraft_magic_decoration.lobby_boy.limit": "可购买次数：%s"
 }

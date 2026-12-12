@@ -1,7 +1,9 @@
 package com.kazi_cat.papercraft_magic_decoration.item;
 
-import com.kazi_cat.papercraft_magic_decoration.block.smeltable.ChunkySalmonBlock;
-import com.kazi_cat.papercraft_magic_decoration.block.smeltable.TwoByOneSmeltableBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.base.multipart.MultipartLayouts;
+import com.kazi_cat.papercraft_magic_decoration.block.base.multipart.PartFrame;
+import com.kazi_cat.papercraft_magic_decoration.block.food.ChunkySalmonBlock;
+import com.kazi_cat.papercraft_magic_decoration.block.food.SalmonHeadBlock;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -36,9 +38,9 @@ public class JumboSalmonItem extends Item {
         }
 
         if (!level.isClientSide()) {
-            TwoByOneSmeltableBlock salmonHead = (TwoByOneSmeltableBlock) ModBlocks.SALMON_HEAD.get();
+            SalmonHeadBlock salmonHead = (SalmonHeadBlock) ModBlocks.SALMON_HEAD.get();
             ChunkySalmonBlock chunkySalmon = (ChunkySalmonBlock) ModBlocks.CHUNKY_SALMON.get();
-            for (int i = 0; i < 6; i++) {
+            for (int i = 0; i < parts.size(); i++) {
                 BlockPos part = parts.get(i);
                 FluidState fluidState = level.getFluidState(part);
                 BlockState state = switch (i) {
@@ -65,13 +67,7 @@ public class JumboSalmonItem extends Item {
     }
 
     public static List<BlockPos> getOrderedParts(BlockPos pos, Direction direction) {
-        return List.of(
-                pos.relative(direction.getCounterClockWise()),
-                pos,
-                pos.relative(direction.getClockWise()),
-                pos.relative(direction.getCounterClockWise()).relative(direction),
-                pos.relative(direction),
-                pos.relative(direction.getClockWise()).relative(direction)
-        );
+        PartFrame frame = PartFrame.horizontal(direction.getOpposite());
+        return MultipartLayouts.GRID_XZ_2x3.worldParts(pos, MultipartLayouts.GRID_XZ_2x3.defaultPart(), frame);
     }
 }

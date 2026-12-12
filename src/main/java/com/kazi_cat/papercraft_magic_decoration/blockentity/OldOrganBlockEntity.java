@@ -1,6 +1,6 @@
 package com.kazi_cat.papercraft_magic_decoration.blockentity;
 
-import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
+import com.kazi_cat.papercraft_magic_decoration.init.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.Level;
@@ -14,7 +14,7 @@ public class OldOrganBlockEntity extends SimpleAnimatedBlockEntity {
     protected int cooldown;
 
     public OldOrganBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlocks.OLD_ORGAN_BE.get(), pos, state);
+        super(ModBlockEntities.OLD_ORGAN_BE.get(), pos, state);
     }
 
     public void tick(Level level) {

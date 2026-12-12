@@ -3,6 +3,7 @@ package com.kazi_cat.papercraft_magic_decoration.inventory.container;
 import com.kazi_cat.papercraft_magic_decoration.blockentity.DirtHoleBlockEntity;
 import com.kazi_cat.papercraft_magic_decoration.init.ModBlocks;
 import com.kazi_cat.papercraft_magic_decoration.init.ModContainers;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -16,20 +17,22 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
+import org.jetbrains.annotations.Nullable;
 
 public class DirtHoleContainer extends AbstractContainerMenu {
     public static final MenuType<DirtHoleContainer> TYPE = IMenuTypeExtension.create(DirtHoleContainer::new);
 
+    @Nullable
     protected final DirtHoleBlockEntity blockEntity;
     protected final Level level;
 
     @SuppressWarnings("this-escape")
-    public DirtHoleContainer(int containerId, Inventory playerInv, DirtHoleBlockEntity blockEntity) {
+    public DirtHoleContainer(int containerId, Inventory playerInv, @Nullable DirtHoleBlockEntity blockEntity) {
         super(ModContainers.DIRT_HOLE_CONTAINER.get(), containerId);
         this.blockEntity = blockEntity;
         this.level = playerInv.player.level();
 
-        ItemStackHandler items = blockEntity.getItems();
+        ItemStackHandler items = blockEntity != null ? blockEntity.getItems() : new ItemStackHandler(4);
         this.addSlot(new SlotItemHandler(items, 0, 71, 29));
         this.addSlot(new SlotItemHandler(items, 1, 89, 29));
         this.addSlot(new SlotItemHandler(items, 2, 71, 47));
@@ -39,7 +42,12 @@ public class DirtHoleContainer extends AbstractContainerMenu {
     }
 
     public DirtHoleContainer(int containerId, Inventory playerInv, FriendlyByteBuf extraData) {
-        this(containerId, playerInv, (DirtHoleBlockEntity) playerInv.player.level().getBlockEntity(extraData.readBlockPos()));
+        this(containerId, playerInv, resolveBlockEntity(playerInv, extraData.readBlockPos()));
+    }
+
+    @Nullable
+    private static DirtHoleBlockEntity resolveBlockEntity(Inventory playerInv, BlockPos pos) {
+        return playerInv.player.level().getBlockEntity(pos) instanceof DirtHoleBlockEntity be ? be : null;
     }
 
     protected void addPlayerInv(Inventory playerInv) {
@@ -75,6 +83,7 @@ public class DirtHoleContainer extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.blockEntity != null && stillValid(ContainerLevelAccess.create(level, blockEntity.getBlockPos()), player, ModBlocks.DIRT_HOLE.get());
+        DirtHoleBlockEntity be = this.blockEntity;
+        return be != null && stillValid(ContainerLevelAccess.create(level, be.getBlockPos()), player, ModBlocks.DIRT_HOLE.get());
     }
 }

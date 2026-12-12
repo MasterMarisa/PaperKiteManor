@@ -1,0 +1,89 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made with Blockbench",
+	"render_type": "cutout",
+	"texture_size": [96, 96],
+	"textures": {
+		"0": "papercraft_magic_decoration:block/painting_no_1_bunny_maid",
+		"particle": "papercraft_magic_decoration:block/painting_no_1_bunny_maid"
+	},
+	"elements": [
+		{
+			"from": [7, 0, 14],
+			"to": [9, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [16, 16, 15]},
+			"faces": {
+				"north": {"uv": [11, 5.33333, 11.33333, 8], "texture": "#0"},
+				"east": {"uv": [12, 5.33333, 11.66667, 8], "texture": "#0"},
+				"west": {"uv": [11.33333, 5.33333, 11.66667, 8], "texture": "#0"},
+				"down": {"uv": [11.33333, 8.33333, 11, 8], "texture": "#0"}
+			}
+		},
+		{
+			"from": [9, 0, 14],
+			"to": [16, 2, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [16, 16, 15]},
+			"faces": {
+				"north": {"uv": [9.83333, 7.66667, 11, 8], "texture": "#0"},
+				"up": {"uv": [11, 8.33333, 9.83333, 8.66667], "texture": "#0"},
+				"down": {"uv": [11, 8.33333, 9.83333, 8], "texture": "#0"}
+			}
+		},
+		{
+			"from": [7, 0, 15],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [16, 16, 15]},
+			"faces": {
+				"north": {"uv": [4.16667, 5.33333, 5.66667, 8], "texture": "#0"},
+				"south": {"uv": [0, 13.33333, 1.5, 16], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [45, 0, 0],
+			"translation": [0, 3, 0.75],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [45, 0, 0],
+			"translation": [0, 3, 0.75],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 120, 0],
+			"translation": [2, 2, 0],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 120, 0],
+			"translation": [2, 2, 0],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"ground": {
+			"translation": [0, 4.5, 0],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"gui": {
+			"rotation": [-8, -180, 0],
+			"translation": [0, 0.3, 0],
+			"scale": [0.32, 0.32, 0.32]
+		},
+		"head": {
+			"translation": [0, 18.5, -3.75],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"fixed": {
+			"translation": [0, 0, -7.25]
+		}
+	},
+	"groups": [
+		{
+			"name": "3",
+			"origin": [0, 0, 15],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2]
+		}
+	]
+}

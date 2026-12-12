@@ -17,4 +17,5 @@ public interface ModEffects {
     DeferredHolder<MobEffect, MobEffect> LOVE_BAND_AID = EFFECTS.register("love_band_aid", () -> new BaseEffect(0xFFBDD9));
     DeferredHolder<MobEffect, MobEffect> DOUBLE_ICE_SHOCK = EFFECTS.register("double_ice_shock", () -> new BaseEffect(0xbcfffc));
     DeferredHolder<MobEffect, MobEffect> SILKY_FEEL = EFFECTS.register("silky_feel", () -> new SilkyFeelEffect(0x2a0e08));
+    DeferredHolder<MobEffect, MobEffect> CHUNKY_BOOTS = EFFECTS.register("chunky_boots", () -> new BaseEffect(0xA0522D));
 }

@@ -44,7 +44,7 @@ public class SmeltableBlockCategory implements IRecipeCategory<SmeltableBlockDat
     }
 
     public static List<SmeltableBlockData> getRecipes() {
-        return SmeltableBlockDataReloadListener.INSTANCE.values().stream().toList();
+        return List.copyOf(SmeltableBlockDataReloadListener.all().values());
     }
 
     @Override

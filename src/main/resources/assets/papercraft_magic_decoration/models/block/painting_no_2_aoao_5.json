@@ -1,0 +1,78 @@
+{
+	"format_version": "1.21.6",
+	"credit": "Made with Blockbench",
+	"render_type": "cutout",
+	"texture_size": [96, 96],
+	"textures": {
+		"0": "papercraft_magic_decoration:block/painting_no_2_aoao",
+		"particle": "papercraft_magic_decoration:block/painting_no_2_aoao"
+	},
+	"elements": [
+		{
+			"from": [6, 0, 14],
+			"to": [8, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [24, 8, 16]},
+			"faces": {
+				"north": {"uv": [11.66667, 1.66667, 12, 4.33333], "texture": "#0"},
+				"east": {"uv": [12.66667, 1.66667, 12.33333, 4.33333], "texture": "#0"},
+				"west": {"uv": [12, 1.66667, 12.33333, 4.33333], "texture": "#0"}
+			}
+		},
+		{
+			"from": [6, 0, 15],
+			"to": [16, 16, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [24, 8, 16]},
+			"faces": {
+				"north": {"uv": [4.33333, 1.66667, 6, 4.33333], "texture": "#0"},
+				"south": {"uv": [0, 7.66667, 1.66667, 10.33333], "texture": "#0"}
+			}
+		}
+	],
+	"display": {
+		"thirdperson_righthand": {
+			"rotation": [45, 0, 0],
+			"translation": [0, 3, 0.75],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"thirdperson_lefthand": {
+			"rotation": [45, 0, 0],
+			"translation": [0, 3, 0.75],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"firstperson_righthand": {
+			"rotation": [0, 120, 0],
+			"translation": [2, 2, 0],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"firstperson_lefthand": {
+			"rotation": [0, 120, 0],
+			"translation": [2, 2, 0],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"ground": {
+			"translation": [0, 4.5, 0],
+			"scale": [0.2, 0.2, 0.2]
+		},
+		"gui": {
+			"rotation": [-8, -180, 0],
+			"translation": [0, 0.3, 0],
+			"scale": [0.4, 0.4, 0.4]
+		},
+		"head": {
+			"translation": [0, 15.5, -3.75],
+			"scale": [0.5, 0.5, 0.5]
+		},
+		"fixed": {
+			"translation": [0, 0, -7.25]
+		}
+	},
+	"groups": [
+		{
+			"name": "6",
+			"origin": [8, 8, 16],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1]
+		}
+	]
+}
